@@ -1230,3 +1230,8 @@ html.lb-lock { overflow: hidden; }
 .op-lb-n { position: absolute; left: 0; right: 0; bottom: max(16px, env(safe-area-inset-bottom, 0px)); margin: 0; text-align: center; font: 400 13px/1 var(--font-en); letter-spacing: .12em; color: var(--ink-soft); }
 @media (max-width: 960px) { .op-lb-stage { padding: 56px 12px 48px; } .op-lb-nav { display: none; } }
 @media (prefers-reduced-motion: reduce) { .op-lb, .op-lb-stage img { transition: none; } }
+
+/* 2026-11-29 商品卡底色：白色商品（如彌生）在白底上會糊成一片，改成極淡底色；
+   圖片用 multiply 疊上去，白底會吃進底色、商品本身幾乎不變（黑底的塑膠圖不受影響）。 */
+.oc-img { background: color-mix(in srgb, var(--ink) 5%, var(--white)); }
+.oc-img img, .oc-img .oc-alt { mix-blend-mode: multiply; background: transparent; }
