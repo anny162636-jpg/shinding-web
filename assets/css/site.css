@@ -1048,7 +1048,10 @@ a.card:hover { border-color: var(--accent); }
 }
 @media (hover: none), (max-width: 960px) { .oc-peek { display: none; } }
 @media (max-width: 960px) {
-  .oc-grid, .oc-grid--3 { grid-template-columns: 1fr; gap: 36px; }
+  /* 2026-11-29 Andrea：手機改回一排兩個（原本一排一個） */
+  .oc-grid, .oc-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+  .oc-grid strong { font-size: 14px; }
+  .oc-dim { font-size: 11px; letter-spacing: -0.01em; text-wrap: balance; }
   .oc-text { display: block; }
   .oc-body { gap: 0; padding-top: 0 !important; border-top: 0 !important; }
   .oc-bar { position: sticky; top: 0; z-index: 15; display: flex; align-items: center; gap: 10px; margin: 0 -16px 20px; padding: 10px 16px; background: rgba(255,255,255,.97); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
