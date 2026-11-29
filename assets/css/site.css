@@ -1464,3 +1464,5 @@ html.lb-lock { overflow: hidden; }
 .ab-inds img { mix-blend-mode: normal; transform: none; }
 .ab-inds figure { background: var(--white); }
 @media (max-width: 960px) { .ab-series { grid-template-columns: 1fr 1fr; } }
+.ab-inds figcaption { background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+.ab-note-sm { font-size: 12px; color: var(--ink-soft); margin-top: 10px; }
