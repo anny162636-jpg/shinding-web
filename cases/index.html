@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="icon" type="image/png" href="./favicon.png"><link rel="apple-touch-icon" href="./favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>客製包裝作品案例｜薪鼎包裝 SENIOR DEED</title>
+<meta name="description" content="薪鼎包裝客製作品案例：禮盒、提袋、外帶盒、紙箱與盒型結構，從品牌包裝設計到量產交付一手整合。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#924898;--purple-d:#7a3b80;--plastic:#083B74;--teal:#12A19A;--teal-d:#0E837D;
+    --ink:#231F20;--mute:#6b6760;--line:#e8e5e0;--maxw:1200px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Noto Sans TC',sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  @media(max-width:560px){.container{padding:0 16px}}
+
+  /* ===== top nav (full-bleed, like a normal site) ===== */
+  .nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+  .logo{display:flex;align-items:center;text-decoration:none;line-height:1}
+  .logo img{height:39px;width:auto;display:block}
+  .logo b{font-weight:900;font-size:17px;letter-spacing:1px}
+  .logo span{font:800 9.5px/1 'Poppins',sans-serif;letter-spacing:2.6px;color:var(--purple-d);margin-top:5px}
+  .nav nav{display:flex;align-items:center;gap:22px}
+  .nav nav a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--mute);transition:color .15s}
+  .nav nav a:hover{color:var(--ink)}
+  .nav nav a.cur{color:var(--ink);font-weight:700}
+  .btn-line{background:var(--purple);color:#fff!important;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;transition:background .15s}
+  .btn-line:hover{background:var(--purple-d)}
+  @media(max-width:640px){.nav-in{height:58px}.nav nav a:not(.btn-line){display:none}.logo img{height:32px}}
+
+  /* ===== hero: full-bleed, one work at a time ===== */
+  .hero{position:relative;height:clamp(300px,52vh,520px);overflow:hidden;background:#201e1f}
+  .hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+  .hero .slide.on{opacity:1}
+  .hero .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+  .hero .slide.on img{animation:kb 8.5s linear forwards}
+  @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.10)}}
+  .hero .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,25,25,.8) 0%,rgba(26,25,25,.34) 46%,rgba(26,25,25,.1) 100%)}
+  .hero .inner{position:absolute;inset:auto 0 0 0;padding-bottom:34px;color:#fff;z-index:2}
+  .hero .eyebrow{font:800 11px/1 'Poppins',sans-serif;letter-spacing:3.4px;color:#d9d4d6;text-transform:uppercase}
+  .hero h1{margin:14px 0 0;font-weight:900;font-size:clamp(27px,4.6vw,44px);letter-spacing:2px;line-height:1.16;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+  .hero .lead{margin:11px 0 0;font-size:15px;color:#e3dfe0;max-width:52ch;line-height:1.75}
+  .hero .nowname{position:absolute;right:0;bottom:36px;z-index:2;text-align:right;color:rgba(255,255,255,.66);font:600 10.5px/1 'Poppins',sans-serif;letter-spacing:1.6px}
+  .hero .nowname b{display:block;font-family:'Noto Sans TC',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;color:#fff;margin-top:6px}
+  @media(max-width:700px){.hero .nowname{display:none}.hero .inner{padding-bottom:26px}}
+
+  /* ===== filters ===== */
+  .filters{position:sticky;top:66px;z-index:20;border-bottom:1px solid var(--line);background:rgba(255,255,255,.97);backdrop-filter:blur(10px);padding:18px 0 14px;box-shadow:0 10px 22px -16px rgba(40,30,20,.28)}@media(max-width:640px){.filters{top:58px;padding:12px 0 10px}}
+  .frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .frow+.frow{margin-top:10px}
+  .flabel{font:700 10px/1 'Poppins',sans-serif;letter-spacing:2.2px;color:var(--purple-d);text-transform:uppercase;width:52px;flex:none}
+  @media(max-width:560px){.flabel{width:100%;margin-bottom:2px}}
+  .chip{border:1.5px solid var(--line);background:#fff;color:var(--mute);cursor:pointer;font-family:inherit;font-weight:700;font-size:13.5px;
+        padding:8px 15px;border-radius:999px;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+  .chip .n{font:700 11px/1 'Poppins',sans-serif;color:#aaa39f}
+  .chip:hover{border-color:#c9c3bd;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip[aria-pressed="true"] .n{color:rgba(255,255,255,.72)}
+
+  /* SERVICE＝大分類（底線式分頁）；品項＝小標籤（膠囊） */
+  .frow.svc{gap:30px;border-bottom:1px solid var(--line);align-items:flex-end}
+  .chip.tab{border:0;background:none;border-radius:0;padding:4px 0 12px;font-size:17px;font-weight:900;letter-spacing:.5px;position:relative;gap:7px}
+  .chip.tab .n{font-size:11.5px;color:#b3aca7}
+  .chip.tab:hover{color:var(--ink);border-color:transparent}
+  .chip.tab[aria-pressed="true"]{background:none;border-color:transparent;color:var(--ink)}
+  .chip.tab[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--purple);border-radius:3px 3px 0 0}
+  .chip.tab[aria-pressed="true"] .n{color:var(--purple-d)}
+  .frow.itm{margin-top:14px}
+  .chip.tg{font-size:12.5px;padding:6px 13px;font-weight:700}
+  .chip.tg .n{font-size:10.5px}
+  .flabel.big{font-size:11px;letter-spacing:2.6px;color:var(--ink);align-self:center;padding-bottom:12px}
+  @media(max-width:640px){.frow.svc{gap:20px}.chip.tab{font-size:15.5px}}
+
+  /* ===== grid ===== */
+  main{padding:26px 0 8px}
+  .count{font-size:13px;color:var(--mute);margin:0 0 16px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:1020px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+  @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+  @media(max-width:640px){.grid{grid-template-columns:1fr;gap:14px}}
+
+  .card{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;display:block;text-decoration:none;color:#fff;
+        background:#f1efec;transition:box-shadow .2s ease}
+  .card:hover{box-shadow:0 14px 30px rgba(35,31,32,.16)}
+  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+  .card:hover img{transform:scale(1.045)}
+  .card.soon{cursor:default}
+  .card.soon .meta::after{content:'內頁整理中';position:absolute;right:14px;top:14px;font:600 10px/1 'Noto Sans TC',sans-serif;
+        letter-spacing:.08em;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4)}
+  /* neutral dark-grey overlay, text only on hover */
+  .meta{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;opacity:0;transition:opacity .28s ease;
+        background:linear-gradient(to top,rgba(28,27,27,.92) 0%,rgba(28,27,27,.55) 54%,rgba(28,27,27,.06) 100%)}
+  .card:hover .meta,.card.show .meta{opacity:1}
+  .meta .nm{font-weight:900;font-size:17px;line-height:1.24}
+  .meta .nm span{display:block;font-weight:500;font-size:11.5px;line-height:1.45;color:#c9c4c2;margin-top:5px;letter-spacing:.2px}
+  .meta .tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+  .meta .tg span{font-size:10.5px;font-weight:700;color:#efecea;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.2);padding:3px 8px;border-radius:999px}
+  .meta .items{font-size:11.5px;color:#d8d4d2;line-height:1.55;margin-top:9px}
+
+  .reveal{opacity:0;transform:translateY(14px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none}.card:hover img{transform:none}
+    .hero .slide.on img{animation:none}.hero .slide{transition:none}
+  }
+
+  .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:64px 20px;line-height:1.9}
+  .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:8px}
+
+  /* ===== cta + footer (full-bleed) ===== */
+  .cta{margin-top:40px;background:linear-gradient(130deg,#4A1F52 0%,#7A3B80 48%,#A3569E 100%);color:#fff;padding:52px 0;text-align:center}
+  .cta h2{margin:0;font-weight:900;font-size:clamp(20px,3vw,26px);letter-spacing:1px}
+  .cta p{margin:10px 0 22px;font-size:14.5px;color:#e6d6ea}
+  .cta a{display:inline-block;background:#fff;color:#5E2766;text-decoration:none;font-weight:800;font-size:15px;padding:13px 30px;border-radius:999px;transition:transform .15s}
+  .cta a:hover{transform:translateY(-2px)}
+  footer{background:#f4f2f0;color:#6b6760;padding:34px 0;font-size:13px;line-height:1.8;border-top:1px solid var(--line)}
+  footer .fin{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer b{color:var(--ink);font-weight:700;display:block;margin-bottom:6px}
+  footer b i{font:800 10px/1 'Poppins',sans-serif;font-style:normal;letter-spacing:2.4px;color:var(--purple-d);margin-left:9px;
+        padding-left:10px;border-left:1px solid #d6d0cb}
+  footer a{color:var(--purple-d);text-decoration:none}footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-in">
+    <a class="logo" href="#top"><img src="./sd-logo-pack-horizontal.svg" alt="薪鼎包裝 SENIOR DEED" width="176" height="39"></a>
+    <nav>
+      <a class="cur" href="#works">作品案例</a>
+      <a href="../">線上型錄</a>
+      <a href="https://www.shinding.com" target="_blank" rel="noopener">官方網站</a>
+      <a class="btn-line" href="https://lin.ee/QzvYBN6" target="_blank" rel="noopener">LINE 諮詢</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div id="slides"></div>
+  <div class="scrim"></div>
+  <div class="inner"><div class="container">
+    <div class="eyebrow">Selected Packaging Works</div>
+    <h1>客製包裝作品案例</h1>
+    <p class="lead">從品牌包裝設計到禮盒、提袋、盒型結構與量產交付，薪鼎一手整合設計與生產。</p>
+  </div></div>
+  <div class="container" style="position:absolute;inset:0;pointer-events:none"><div class="nowname" id="nowname"></div></div>
+</section>
+
+<div class="filters" id="works">
+  <div class="container">
+    <div class="frow svc"><span class="flabel big">Service</span><span class="frow" id="f-service" style="margin:0;gap:30px"></span></div>
+    <div class="frow itm"><span class="flabel">品項</span><span class="frow" id="f-item" style="margin:0"></span></div>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<section class="cta" id="line">
+  <div class="container">
+    <h2>想做你自己的客製包裝？</h2>
+    <p>紙盒、塑膠、禮盒、提袋——不分材質，由薪鼎為你規劃設計到量產。</p>
+    <a href="https://lin.ee/QzvYBN6" target="_blank" rel="noopener">加入官方 LINE 諮詢</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container fin">
+    <div><b>薪鼎企業有限公司<i>SENIOR DEED</i></b>彰化縣大村鄉中山路三段 2 巷 412 號｜TEL 04-853-2559</div>
+    <div>作品著作權屬各品牌與薪鼎所有，未經同意請勿轉用。</div>
+  </div>
+</footer>
+
+<script>
+const B="https://www.shineintw.com/assets/img/cases/";
+const W=id=>"https://static.wixstatic.com/media/"+id+"/v1/fill/w_600,h_600,al_c,q_85,enc_auto/file.jpg";
+/* 一個案例可同時掛多個標籤，會出現在各該篩選下，但永遠是同一張卡、不拆開。 */
+const CASES=[
+{slug:"alfredo",nm:"Alfredo",kind:"包裝設計",items:"榴槤巧克力禮盒・小盒・單顆糖果包裝",cover:"./covers/alfredo.webp",o:B+"alfredo/al-cover.webp",tags:["品牌設計包裝", "禮盒"]},
+{slug:"bd",nm:"寶達香 PAO DA SHIANG",kind:"品牌識別・懷舊線與現代線",items:"品牌策略・懷舊線／現代線標誌系統・名片・提袋・禮盒・夾鏈袋・摺頁・官網",cover:"./covers/bd.webp",o:B+"bd/bd-cover2.webp",tags:["品牌設計包裝", "禮盒", "提袋", "袋類", "品牌識別"]},
+{slug:"berry",nm:"不能莓有妳",kind:"品牌識別・標誌優化・手提盒包裝",items:"品牌識別・標誌優化・色彩計畫・品牌應用・手提盒包裝",cover:"./covers/berry.webp",o:B+"berry/bf-cover.webp",tags:["品牌設計包裝","公版套版客製","外帶盒","品牌識別"]},
+{slug:"bibi",nm:"比比炸雞 BiBi Chicken",kind:"韓式炸雞外帶包裝",items:"平放盒（大／小）・手提盒（大／小）・盒型結構",cover:"./covers/bibi.webp",o:B+"bibi/bb-cover2.webp",tags:["品牌設計包裝", "外帶盒", "盒型結構"]},
+{slug:"congge",nm:"聰哥團長",kind:"品牌識別・包裝設計・實體應用",items:"品牌形象優化・色彩計畫・禮盒包裝・店卡",cover:"./covers/congge.webp",o:B+"congge/cg-cover.webp",tags:["品牌設計包裝","公版套版客製","禮盒","品牌識別"]},
+{slug:"dx",nm:"東興市魯肉義",kind:"經典魯肉・辣椒小魚乾 包裝設計",items:"經典魯肉 3／5 入盒・2 入辣椒小魚乾禮盒・罐標・宅配箱貼紙",cover:"./covers/dx.webp",o:B+"dx/dx-cover.webp",tags:["品牌設計包裝", "禮盒", "紙箱", "貼紙標籤"]},
+{slug:"fan",nm:"FÂN PÂTISSERIE",kind:"品牌識別",items:"Logo 設計・色彩計畫・輔助圖形・字型規範・品牌應用・品牌影片",cover:"./covers/fan.webp",o:B+"fan/fan-cover.webp",tags:["品牌設計包裝", "品牌識別"]},
+{slug:"fulcon",nm:"富爾康",kind:"護具包裝設計・品牌識別",items:"包裝設計・刀模結構・Logo 優化・CIS",cover:"./covers/fulcon.webp",o:B+"fulcon/fulcon-cover3.webp",tags:["品牌設計包裝", "盒型結構", "品牌識別"]},
+{slug:"hs",nm:"紅山農產 MOUNTAIN JAMBU",kind:"品牌策略・品牌識別・禮盒包裝",items:"市場分析・品牌定位・品牌故事・標誌設計・色彩・字型・招牌・3／5／10 斤禮盒",cover:"./covers/hs.webp",o:B+"hs/hs-cover2.webp",tags:["品牌設計包裝", "禮盒", "品牌識別"]},
+{slug:"lee",nm:"李的綠意花園",kind:"品牌識別・實體應用",items:"品牌識別・實體應用",cover:"./covers/lee.webp",o:B+"lee/lee-cover-sb.webp",tags:["品牌設計包裝", "品牌識別"]},
+{slug:"lj",nm:"老井極上燒肉 GOKUJO YAKINIKU",kind:"禮盒・提袋 包裝結構設計",items:"禮盒結構・提袋・湯品與啤酒組合包裝",cover:"./covers/lj.webp",o:B+"lj/lj-cover.webp",tags:["品牌設計包裝", "禮盒", "提袋", "盒型結構"]},
+{slug:"lw",nm:"樂玟甜品工作室 LOVE・WHEN WORKSHOP",kind:"品牌識別・禮盒包裝設計",items:"標誌優化・色彩計畫・字型・輔助圖形・品牌應用・禮盒包裝 A–E 款",cover:"./covers/lw.webp",o:B+"lw/lw-cover.webp",tags:["品牌設計包裝", "禮盒", "品牌識別"]},
+{slug:"mofa",nm:"魔法香腸 MAGIC SAUSAGE",kind:"品牌識別・包裝設計",items:"CIS・標誌・色彩計畫・禮盒・提袋・招牌・周邊應用",cover:"./covers/mofa.webp?v=2",tags:["品牌設計包裝","禮盒","提袋","品牌識別"]},
+{slug:"mijiou",nm:"MIJIOU 咪玖",kind:"品牌識別・包裝設計",items:"商標優化・禮盒封套・提袋腰封・酥餅盒・宅配箱",cover:"./covers/mijiou.webp",o:B+"mijiou/mij-cover8.webp",tags:["品牌設計包裝", "禮盒", "提袋", "紙箱", "品牌識別"]},
+{slug:"mimi",nm:"覓蜜甜點",kind:"品牌識別・禮盒包裝",items:"Logo・品牌色彩・禮盒包裝",cover:"./covers/mimi.webp",o:B+"mimi/mimi-cover3.webp",tags:["品牌設計包裝", "禮盒", "品牌識別"]},
+{slug:"noodle",nm:"製麵先生",kind:"品牌識別・包裝設計・數位應用・實體應用",items:"品牌識別・包裝設計・數位應用・實體應用",cover:"./covers/noodle.webp",o:B+"noodle/noodle-cover2.webp",tags:["品牌設計包裝", "品牌識別"]},
+{slug:"pine",nm:"鳳梨大亨",kind:"品牌識別・紙箱包裝・社群平台建置",items:"Logo・色彩計畫・紙箱包裝・社群平台建置",cover:"./covers/pine.webp",o:B+"pine/pine-cover.webp",tags:["品牌設計包裝", "紙箱", "品牌識別"]},
+{slug:"pj",nm:"啵啵香酸菜魚 UBona × 老井",kind:"聯名酸菜魚 包裝設計",items:"聯名酸菜魚 外盒・提袋・品牌情境",cover:"./covers/pj.webp",o:B+"pj/pj-1.webp",tags:["品牌設計包裝", "提袋", "外帶盒"]},
+{slug:"scone",nm:"尷尬司康 Embarrassing Scone",kind:"手提緞帶飛機盒 包裝設計",items:"手提緞帶飛機盒・打凸＋印刷 三款提案",cover:"./covers/scone.webp",o:B+"scone/gg-cover.webp",tags:["品牌設計包裝"]},
+{slug:"sochill",nm:"敘丘食品 SOCHILL",kind:"品牌識別・果茶包裝",items:"品牌識別・標誌設計・色彩計畫・品牌應用・果茶夾鏈袋包裝",cover:"./covers/sochill.webp",o:B+"sochill/so-cover3.webp",tags:["品牌設計包裝", "袋類", "品牌識別"]},
+{slug:"ubona",nm:"UBona 啵啵香",kind:"麻辣臭豆腐・麻辣鴨血 包裝設計",items:"麻辣臭豆腐・麻辣鴨血 外盒與提袋",cover:"./covers/ubona.webp",o:B+"ubona/ub-cover5.webp",tags:["品牌設計包裝", "提袋", "外帶盒"]},
+{slug:"wumi",nm:"五麋人 WOO CHARMING",kind:"標誌優化・吉祥物優化・禮盒包裝",items:"標誌優化・吉祥物優化・色彩計畫・中秋禮盒包裝・品牌應用",cover:"./covers/wumi.webp",o:B+"wumi/wm-cover.webp",tags:["品牌設計包裝","公版套版客製","禮盒","品牌識別"]},
+{slug:"xiong",nm:"雄二家",kind:"品牌識別・包裝設計",items:"Logo 優化・色彩計畫・字體與輔助圖形・禮盒包裝",cover:"./covers/xiong.webp",o:B+"xiong/xiong-cover6.webp",tags:["品牌設計包裝","公版套版客製","禮盒","品牌識別"]},
+{slug:"yg",nm:"鶯格格手工伴手禮 YING GE-GE",kind:"品牌識別・夾鏈袋與禮盒包裝",items:"標誌設計・色彩計畫・字型・輔助圖形・名片・提袋・夾鏈袋三款・禮盒三款",cover:"./covers/yg.webp",o:B+"yg/yg-cover.webp",tags:["品牌設計包裝", "禮盒", "提袋", "袋類", "品牌識別"]},
+{slug:"yuyou",nm:"魚有王",kind:"品牌識別・包裝設計",items:"品牌識別・禮盒・提袋・單入盒",cover:"./covers/yuyou.webp",o:B+"yuyou/yuyou-cover2.webp",tags:["品牌設計包裝", "禮盒", "提袋", "品牌識別"]},
+{slug:"zhiyue",nm:"指月亭",kind:"品牌識別・包裝設計",items:"Logo 優化・色彩計畫・包裝設計",cover:"./covers/zhiyue.webp",o:B+"zhiyue/zhiyue-cover2.webp",tags:["品牌設計包裝", "品牌識別"]},
+{slug:"zhong",nm:"鍾師父",kind:"品牌識別・禮盒包裝",items:"Logo・禮盒包裝・延伸應用",cover:"./covers/zhong.webp",o:B+"zhong/zhong-cover-v2.webp",tags:["品牌設計包裝", "禮盒", "品牌識別"]},
+{slug:"fangzhou",nm:"方舟啟智教養院",kind:"包裝提案",items:"",cover:"./covers/fangzhou.webp?v=3",tags:["公版套版客製"]},
+{slug:"falemi",nm:"法叻米食品",kind:"包裝設計",items:"",cover:"./covers/falemi.webp?v=4",tags:["公版套版客製"]},
+{slug:"mantou",nm:"饅頭君",kind:"",items:"",cover:"./covers/mantou.webp?v=3",tags:["公版套版客製"]},
+{slug:"bitian",nm:"碧田家",kind:"包裝提案・菜單設計・廣告看板",items:"",cover:"./covers/bitian.webp?v=3",tags:["公版套版客製"]},
+{slug:"dadi",nm:"大地良帖",kind:"禮盒・茶包包裝設計",items:"",cover:"./covers/dadi.webp?v=4",tags:["公版套版客製"]},
+{slug:"willy",nm:"威利與查理",kind:"",items:"",cover:"./covers/willy.webp?v=3",tags:["公版套版客製"]},
+{slug:"malaya",nm:"馬來亞餐廳月餅",kind:"月餅禮盒包裝設計",items:"",cover:"./covers/malaya.webp?v=3",tags:["品牌設計包裝","禮盒"]},
+{slug:"danta",nm:"蛋塔男",kind:"蛋塔盒包裝設計",items:"",cover:"./covers/danta.webp?v=3",tags:["公版套版客製"]},
+{slug:"shouniang",nm:"手釀日記",kind:"包裝提案",items:"",cover:"./covers/shouniang.webp?v=3",tags:["品牌設計包裝"]},
+{slug:"xiaohuanghua",nm:"小黃花",kind:"手提瑞士捲盒包裝設計",items:"",cover:"./covers/xiaohuanghua.webp?v=3",tags:["公版套版客製"]},
+{slug:"guoyu",nm:"果予日抱",kind:"品牌策略・吉祥物・包裝・社群經營",items:"",cover:"./covers/guoyu.webp?v=3",tags:["品牌設計包裝"]},
+{slug:"donazqueen",nm:"DONAZQUEEN",kind:"包裝設計",items:"",cover:"./covers/donazqueen.webp?v=3",tags:["公版套版客製"]},
+{slug:"caotun",nm:"草屯手工麻糬｜方愫馨",kind:"品牌規劃・禮盒包裝設計",items:"禮盒系列・提袋・內襯結構・燙金與局部上光",cover:"./covers/caotun.webp?v=2",tags:["品牌設計包裝","禮盒","提袋"]},
+{slug:"mingming",nm:"明明有蔚工作室",kind:"包裝設計提案",items:"",cover:"./covers/mingming.webp?v=3",tags:["公版套版客製"]},
+{slug:"vitt",nm:"VITT",kind:"包裝設計",items:"",cover:"./covers/vitt.webp?v=3",tags:["公版套版客製"]},
+{slug:"jinfang",nm:"錦芳油飯",kind:"品牌識別・包裝設計",items:"",cover:"./covers/jinfang.webp?v=4",tags:["品牌設計包裝","品牌識別"]},
+{slug:"shengfu",nm:"笙富食品",kind:"CIS・包裝設計",items:"",cover:"./covers/shengfu.webp?v=3",tags:["品牌設計包裝","品牌識別"]},
+{slug:"ami",nm:"阿米手作蛋糕",kind:"套用公版設計・公版盒型",items:"蛋糕提盒・業主 LOGO 套用",cover:"./covers/ami.webp",tags:["公版套版客製","外帶盒"]},
+{slug:"coco",nm:"CoCo 手工麻糬",kind:"套用公版設計・公版盒型",items:"麻糬提盒・業主 LOGO 套用",cover:"./covers/coco.webp",tags:["公版套版客製","禮盒","提袋"]},
+{slug:"senxiang",nm:"森巷手作烘焙",kind:"品牌設計包裝・客戶自行設計",items:"蛋糕禮盒・緞帶包裝",cover:"./covers/senxiang.webp",tags:["品牌設計包裝","禮盒"]},
+{slug:"xiangchi",nm:"饗吃麵",kind:"品牌設計包裝・客戶自行設計",items:"麵條盒・客戶插畫",cover:"./covers/xiangchi.webp",tags:["品牌設計包裝"]},
+{slug:"hailong",nm:"海隆國際",kind:"包裝設計",items:"麵條禮盒・內盒結構",cover:"./covers/hailong.webp?v=3",tags:["品牌設計包裝", "禮盒"]},
+{slug:"ladymama",nm:"Lady Mama",kind:"套用公版設計・公版盒型",items:"喜餅盒・手提盒・提袋",cover:"./covers/ladymama.webp?v=3",tags:["公版套版客製","禮盒","提袋"]},
+{slug:"subaozhai",nm:"素寶齋",kind:"提袋包裝設計",items:"提袋",cover:"./covers/subaozhai.webp?v=3",tags:["品牌設計包裝", "提袋", "袋類"]},
+{slug:"zhuang",nm:"SUN",kind:"品牌設計包裝・客戶自行設計",items:"生巧克力禮盒・打凸燙金",cover:"./covers/zhuang.webp?v=4",tags:["品牌設計包裝","禮盒"]},
+{slug:"deguo",nm:"德國零企 Remiex",kind:"珍珠奶茶包裝設計提案",items:"A／B 兩款外盒",cover:"./covers/deguo.webp?v=3",tags:["品牌設計包裝"]},
+{slug:"dajing",nm:"大井震波烘焙 coffee",kind:"咖啡禮盒包裝設計",items:"咖啡禮盒・抽屜盒・提袋",cover:"./covers/dajing.webp?v=3",tags:["品牌設計包裝","禮盒","提袋"]},
+{slug:"luganfsx",nm:"方愫馨（鹿港店）",kind:"6入麻糬禮盒・平放袋包裝設計",items:"6入麻糬小禮盒・內襯・平放提袋",cover:"./covers/luganfsx.webp?v=3",tags:["品牌設計包裝", "禮盒", "提袋"]},
+{slug:"xiangyuan",nm:"香園紀念教養院 KAORI",kind:"公版盒型・公版設計",items:"6規平放盒・9規天地盒・6規平放袋・中秋禮盒提袋",cover:"./covers/xiangyuan.webp?v=2",tags:["公版套版客製","禮盒","提袋"]},
+{slug:"gemalan",nm:"葛瑪蘭之星飯店｜星之坊",kind:"公版盒型・客戶自行設計",items:"4／6／8 吋蛋糕盒・花瓣盒",cover:"./covers/gemalan.webp?v=2",tags:["公版套版客製", "外帶盒"]},
+{slug:"jiaba",nm:"甲八碗 米糕油飯",kind:"公版盒型・客戶自行設計",items:"彌月油飯盒・提袋",cover:"./covers/jiaba.webp?v=3",tags:["公版套版客製", "禮盒", "提袋"]},
+{slug:"levy",nm:"LeVy",kind:"提袋包裝設計",items:"飛機盒手提袋",cover:"./covers/levy.webp?v=3",tags:["品牌設計包裝","提袋","袋類"]}
+];
+const SERVICE=["品牌設計包裝","公版套版客製"];
+const ITEMS=["禮盒","提袋","外帶盒","紙箱","袋類","貼紙標籤","盒型結構","品牌識別"];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* hero: one at a time, slow */
+(function(){
+  const host=document.getElementById('slides'),now=document.getElementById('nowname');
+  const list=CASES.filter(c=>c.o).slice(0,6);
+  host.innerHTML=list.map((c,i)=>'<div class="slide'+(i===0?' on':'')+'"><img src="'+(c.o||c.cover)+'" alt="'+c.nm+'"'+(i>1?' loading="lazy"':'')+'></div>').join('');
+  const sl=[...host.children],setName=i=>now.innerHTML='Selected Work<b>'+list[i].nm+'</b>';
+  setName(0); if(reduce)return;
+  let i=0;setInterval(()=>{sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on');setName(i);},6200);
+})();
+
+const grid=document.getElementById('grid'),countEl=document.getElementById('count');
+const io=reduce?null:new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.05,rootMargin:'0px 0px -24px 0px'});
+let active="全部";
+try{const hf=decodeURIComponent((location.hash.match(/^#f=(.+)$/)||[])[1]||'');const sf=sessionStorage.getItem('sd_cases_f');const want=hf||sf||'';if(want&&(want==='全部'||CASES.some(c=>c.tags.includes(want))))active=want;}catch(e){}
+const saveState=()=>{try{sessionStorage.setItem('sd_cases_f',active);sessionStorage.setItem('sd_cases_y',String(scrollY));history.replaceState(null,'',active==='全部'?location.pathname+location.search:'#f='+encodeURIComponent(active));}catch(e){}};
+const countOf=t=>t==="全部"?CASES.length:CASES.filter(c=>c.tags.includes(t)).length;
+const chip=(t,k)=>'<button class="chip '+k+'" data-tag="'+t+'" aria-pressed="'+(t===active)+'">'+t+' <span class="n">'+countOf(t)+'</span></button>';
+function buildFilters(){
+  document.getElementById('f-service').innerHTML=['全部'].concat(SERVICE).map(t=>chip(t,'tab')).join('');
+  document.getElementById('f-item').innerHTML=ITEMS.map(t=>chip(t,'tg')).join('');
+  document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+    active=b.dataset.tag;
+    document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tag===active));
+    render();saveState();
+  }));
+}
+function card(c){
+  const tg=c.tags.filter(t=>!SERVICE.includes(t));
+  const T=c.soon?'span':'a', H=c.soon?'':' href="./'+c.slug+'.html"';
+  return '<'+T+' class="card reveal'+(c.soon?' soon':'')+'"'+H+'>'
+    +'<img src="'+c.cover+'" alt="'+c.nm+' 包裝作品" width="600" height="600" loading="lazy" decoding="async">'
+    +'<span class="meta"><span class="nm">'+c.nm+'<span>'+(c.kind||'')+'</span></span>'
+    +(tg.length?'<span class="tg">'+tg.map(t=>'<span>'+t+'</span>').join('')+'</span>':'')
+    +(c.items?'<span class="items">'+c.items+'</span>':'')+'</span></'+T+'>';
+}
+function observe(){const els=grid.querySelectorAll('.reveal:not(.in)');if(reduce){els.forEach(e=>e.classList.add('in'));return;}els.forEach((el,i)=>{el.style.transitionDelay=Math.min(i*35,300)+'ms';io.observe(el);});}
+function render(){
+  const arr=(active==="全部")?CASES.slice():CASES.filter(c=>c.tags.includes(active));
+  countEl.textContent=(active==="全部"?'全部作品':active)+'　'+arr.length+' 件';
+  if(!arr.length){grid.innerHTML='<div class="empty"><b>「'+active+'」的案例整理中</b>這個分類的實績即將補上，敬請期待。</div>';return;}
+  grid.innerHTML=arr.map(card).join('');observe();
+}
+buildFilters();render();
+(function(){let y=0;try{y=+sessionStorage.getItem('sd_cases_y')||0}catch(e){}
+  const back=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type==='back_forward'||/^#f=/.test(location.hash);
+  if(back&&y>0){if('scrollRestoration' in history)history.scrollRestoration='manual';grid.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>scrollTo(0,y),250);}
+})();
+grid.addEventListener('click',e=>{if(e.target.closest('a.card'))saveState();},true);
+addEventListener('pagehide',saveState);
+if(matchMedia('(hover: none)').matches){
+  grid.addEventListener('click',e=>{
+    const c=e.target.closest('.card');if(!c)return;
+    if(c.classList.contains('show'))return;   // 第二下才進入內頁
+    e.preventDefault();
+    grid.querySelectorAll('.card.show').forEach(x=>x.classList.remove('show'));
+    c.classList.add('show');
+  });
+}
+</script>
+</body>
+</html>
