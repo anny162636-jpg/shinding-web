@@ -1433,3 +1433,34 @@ html.lb-lock { overflow: hidden; }
   .ab-choose a { min-width: 0; width: 100%; } .ab-story-pics { padding: 0 0 18% 0; } .ab-pic-sub { width: 56%; }
 }
 @media (prefers-reduced-motion: reduce) { .ab-hero-bg { display: none; } }
+/* 關於薪鼎：紙類區＋服務產業暫用炭灰底 */
+.ab-paperband { background: var(--purple-10); }
+.ab-paper { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.ab-points--light li::before { color: var(--brand-purple); }
+.ab-points--light span { color: var(--ink-soft); }
+.ab-paper-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ab-paper-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.ab-paper-grid img:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.ab-inds figure { background: var(--ink); }
+@media (max-width: 960px) { .ab-paper { grid-template-columns: 1fr; } }
+.ab-ppoints { list-style: none; margin: 8px 0 8px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ab-ppoints li { background: var(--white); padding: 18px 18px 20px; display: grid; gap: 4px; min-width: 0; }
+.ab-ppoints i { font: 600 22px/1.2 var(--font-en); font-style: normal; color: var(--brand-purple); }
+.ab-ppoints b { font-size: 16px; }
+.ab-ppoints span { font-size: 14px; line-height: 1.75; color: var(--ink-soft); }
+@media (max-width: 560px) { .ab-ppoints { grid-template-columns: 1fr; } }
+/* 塑膠系列方塊（取代紫底食物條）；服務產業等情境圖 */
+.ab-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-bottom: 26px; }
+.ab-head-row .ab-h2 { margin: 0; }
+.ab-series { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ab-tile { display: grid; gap: 4px; color: var(--ink); text-decoration: none; min-width: 0; }
+.ab-tile-img { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 6px; border: 1px solid var(--line); }
+.ab-tile-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s; }
+.ab-tile:hover .ab-tile-img img { transform: scale(1.05); }
+.ab-tile b { margin-top: 10px; font-size: 17px; }
+.ab-tile small { font-size: 13px; color: var(--ink-soft); }
+.ab-inds figure.is-empty { background: var(--purple-10); border: 1px dashed var(--purple-30); }
+.ab-inds figure.is-empty figcaption { background: none; color: var(--ink); }
+.ab-inds img { mix-blend-mode: normal; transform: none; }
+.ab-inds figure { background: var(--white); }
+@media (max-width: 960px) { .ab-series { grid-template-columns: 1fr 1fr; } }
