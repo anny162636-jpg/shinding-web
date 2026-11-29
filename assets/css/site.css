@@ -1235,3 +1235,18 @@ html.lb-lock { overflow: hidden; }
    圖片用 multiply 疊上去，白底會吃進底色、商品本身幾乎不變（黑底的塑膠圖不受影響）。 */
 .oc-img { background: color-mix(in srgb, var(--ink) 5%, var(--white)); }
 .oc-img img, .oc-img .oc-alt { mix-blend-mode: multiply; background: transparent; }
+
+/* 2026-11-29 關於薪鼎：公司介紹（story）與大事紀（timeline） */
+.story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.story-title { margin: 0; font-size: clamp(26px, 3vw, 40px); line-height: 1.35; letter-spacing: .04em; color: var(--ink-strong, var(--ink)); text-wrap: balance; }
+.story-title::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 22px; background: var(--accent-teal, var(--brand-purple)); }
+.story-values { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.story-values li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; letter-spacing: .08em; color: var(--ink); }
+.story-body p { margin: 0 0 1.1em; line-height: 1.95; color: var(--ink); max-width: 38em; }
+.story-body p:first-child { font-size: 1.08em; color: var(--ink-strong, var(--ink)); }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.timeline li { display: grid; gap: 6px; padding: 22px 20px 26px 0; border-bottom: 1px solid var(--line); }
+.tl-year { font: 600 clamp(28px, 3vw, 40px)/1 var(--font-en); color: var(--brand-purple); letter-spacing: .02em; }
+.tl-text { font-size: 15px; line-height: 1.7; color: var(--ink); }
+@media (max-width: 960px) { .story { grid-template-columns: 1fr; } .timeline { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .timeline { grid-template-columns: 1fr; } }
