@@ -1244,9 +1244,53 @@ html.lb-lock { overflow: hidden; }
 .story-values li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; letter-spacing: .08em; color: var(--ink); }
 .story-body p { margin: 0 0 1.1em; line-height: 1.95; color: var(--ink); max-width: 38em; }
 .story-body p:first-child { font-size: 1.08em; color: var(--ink-strong, var(--ink)); }
-.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .timeline li { display: grid; gap: 6px; padding: 22px 20px 26px 0; border-bottom: 1px solid var(--line); }
 .tl-year { font: 600 clamp(28px, 3vw, 40px)/1 var(--font-en); color: var(--brand-purple); letter-spacing: .02em; }
 .tl-text { font-size: 15px; line-height: 1.7; color: var(--ink); }
 @media (max-width: 960px) { .story { grid-template-columns: 1fr; } .timeline { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .timeline { grid-template-columns: 1fr; } }
+
+/* 2026-11-29 關於薪鼎 v2：頁首口號與定位、數字列、影片、做事方式、服務產業、照片、二選一 CTA */
+.ph-slogan { margin: 4px 0 6px; font-weight: 700; color: var(--brand-purple); letter-spacing: .06em; }
+.ph-slogan span { margin-left: 12px; font: 500 13px/1 var(--font-en); letter-spacing: .14em; opacity: .8; }
+.ph-pos { margin: 0 0 12px; font-size: clamp(22px, 2.8vw, 30px); font-weight: 700; line-height: 1.5; color: var(--ink); text-wrap: balance; }
+.statbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.statbar div { padding: 22px 14px; border-left: 1px solid var(--line); min-width: 0; display: grid; gap: 4px; }
+.statbar div:first-child { border-left: 0; }
+.statbar b { font: 600 clamp(26px, 3vw, 38px)/1.1 var(--font-en); color: var(--brand-purple); }
+.statbar b small { font-size: .45em; margin-left: 3px; font-family: var(--font-zh); }
+.statbar span { font-size: 14px; color: var(--ink-soft); }
+.card-big { display: block; font: 600 36px/1 var(--font-en); color: var(--brand-purple); margin-bottom: 12px; }
+.card-big small { font: 500 15px var(--font-zh); margin-left: 4px; }
+.card-n { display: block; font: 600 13px/1 var(--font-en); color: var(--brand-purple); letter-spacing: .1em; margin-bottom: 10px; }
+.story-certs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+.story-certs li { font: 500 13px/1 var(--font-en); padding: 9px 12px; background: var(--deep-blue); color: var(--white); letter-spacing: .04em; }
+.story-img { margin: 26px 0 0; }
+.story-img img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.story-img figcaption, .photos figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
+.vid { aspect-ratio: 16 / 9; background: #000; }
+.vid video { width: 100%; height: 100%; display: block; }
+.vals2 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.vals2 li { border-top: 3px solid var(--brand-purple); padding-top: 14px; min-width: 0; }
+.vals2 b { display: block; font-size: 19px; margin-bottom: 4px; }
+.vals2 p { margin: 0; font-size: 15px; }
+.vals2 small { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .1em; color: var(--ink-soft); }
+.scenes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.scene { position: relative; margin: 0; aspect-ratio: 4 / 3; background: linear-gradient(135deg, var(--purple-10), #e9eef6); overflow: hidden; }
+.scene img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scene figcaption { position: absolute; left: 0; bottom: 0; padding: 12px 14px; font-weight: 700; color: var(--ink); }
+.scene img + figcaption { color: var(--white); text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+.photos { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; align-items: start; }
+.photos figure { margin: 0; min-width: 0; }
+.photos img { width: 100%; display: block; }
+.choose { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.choose-btn { display: block; min-width: 260px; padding: 18px 24px; border: 1.5px solid var(--brand-purple); color: var(--brand-purple); background: var(--white); text-decoration: none; transition: background-color .2s, color .2s; }
+.choose-btn b { display: block; font-size: 18px; }
+.choose-btn span { font-size: 13px; opacity: .85; }
+.choose-btn.is-pri, .choose-btn:hover { background: var(--brand-purple); color: var(--white); }
+.choose-note { text-align: center; margin: 22px auto 0; font-size: 14px; color: var(--ink-soft); }
+.section:has(.choose) .section-head { text-align: center; margin-inline: auto; }
+.section:has(.choose) .section-head .lead { margin-inline: auto; }
+@media (max-width: 960px) { .statbar { grid-template-columns: repeat(3, minmax(0, 1fr)); } .statbar div:nth-child(4) { border-left: 0; } .vals2 { grid-template-columns: 1fr 1fr; } .scenes { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .statbar { grid-template-columns: 1fr 1fr; } .statbar div { border-left: 0; border-top: 1px solid var(--line); } .vals2, .scenes, .photos { grid-template-columns: 1fr; } .choose-btn { min-width: 0; width: 100%; } }
