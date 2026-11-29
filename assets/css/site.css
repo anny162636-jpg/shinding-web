@@ -1466,3 +1466,20 @@ html.lb-lock { overflow: hidden; }
 @media (max-width: 960px) { .ab-series { grid-template-columns: 1fr 1fr; } }
 .ab-inds figcaption { background: linear-gradient(transparent, rgba(0,0,0,.55)); }
 .ab-note-sm { font-size: 12px; color: var(--ink-soft); margin-top: 10px; }
+
+/* 2026-11-30 公版設計系列入口：先看系列圖，再看單品 */
+.oc-series { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-left, 0px)) 0; }
+.oc-series-head { margin: 24px 0 22px; }
+.oc-series-head h2 { margin: 0 0 6px; font-size: clamp(22px, 2.4vw, 28px); }
+.oc-series-head p { margin: 0; color: var(--ink-soft); }
+.oc-series-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 16px; }
+.oc-series-grid a { display: grid; gap: 2px; color: var(--ink); text-decoration: none; }
+.oc-series-img { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; background: var(--purple-10); }
+.oc-series-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s; }
+.oc-series-grid a:hover img { transform: scale(1.05); }
+.oc-series-img em { position: absolute; left: 10px; top: 10px; font: 600 11px/1 var(--font-en); font-style: normal; padding: 5px 8px; background: var(--brand-purple); color: var(--white); letter-spacing: .1em; }
+.oc-series-grid b { margin-top: 10px; font-size: 16px; }
+.oc-series-grid small { font-size: 13px; color: var(--ink-soft); }
+.oc-series-all { margin: 56px 0 0; padding-top: 28px; border-top: 1px solid var(--line); font-size: 20px; }
+@media (max-width: 960px) { .oc-series-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .oc-series-grid { grid-template-columns: 1fr 1fr; gap: 18px 10px; } .oc-series-grid b { font-size: 14px; } }
