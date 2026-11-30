@@ -589,6 +589,33 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 .tb-vals-list li { transition: opacity .3s; }
 .tb-vals-list li:not(.on) { opacity: .45; }
 @media (max-width: 960px) { .tb-glass-certs li { height: 56px; } .tb-glass-certs img { max-height: 48px; } .tb-vals-list li:not(.on) { opacity: 1; } }
+
+/* v9 */
+.tb-glass-certs { background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.7); backdrop-filter: blur(16px) saturate(1.2); }
+.tb-glass-certs li + li { border-left-color: rgba(255,255,255,.7); }
+.tb-docs { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.tb-docs li { text-align: center; }
+.tb-doc { position: relative; display: grid; place-items: center; aspect-ratio: 210 / 297; border-radius: 6px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 14px 30px rgba(8,59,116,.10); transform: rotate(-1.5deg); transition: transform .3s; }
+.tb-docs li:nth-child(even) .tb-doc { transform: rotate(1.5deg); }
+.tb-docs li:hover .tb-doc { transform: rotate(0) translateY(-6px); }
+.tb-doc img { width: 38%; opacity: .25; }
+.tb-doc em { position: absolute; bottom: 14px; left: 0; right: 0; font-style: normal; font-size: 12px; color: var(--brand-purple); }
+.tb-docs b { display: block; margin-top: 14px; font: 600 15px var(--font-en); color: var(--deep-blue); }
+.tb-qual-vis { min-height: 420px; }
+.tb-tl-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--deep-blue); }
+.tb-tl-list li { position: relative; padding: 22px 20px 26px 0; }
+.tb-tl-list li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--white); border: 2px solid var(--deep-blue); }
+.tb-tl-list li:nth-child(n+7) b { color: var(--brand-purple); }
+.tb-tl-list b { display: block; font: 600 28px/1 var(--font-en); color: var(--deep-blue); margin-bottom: 10px; }
+.tb-tl-list span { font-size: 15px; line-height: 1.75; }
+.tb-expo { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.3fr; gap: 12px; margin-top: 36px; }
+.tb-expo figure { margin: 0; position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; }
+.tb-expo figure:nth-child(1), .tb-expo figure:nth-child(4) { aspect-ratio: auto; }
+.tb-expo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s; }
+.tb-expo figure:hover img { transform: scale(1.05); }
+.tb-expo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 12px; color: var(--white); font-size: 13px; background: linear-gradient(transparent, color-mix(in srgb, var(--deep-blue) 85%, transparent)); }
+.tb-expo figcaption b { display: block; font: 600 20px var(--font-en); }
+@media (max-width: 960px) { .tb-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tb-tl-list { grid-template-columns: 1fr 1fr; } .tb-expo { grid-template-columns: 1fr 1fr; } .tb-expo figure { aspect-ratio: 4 / 5 !important; } }
 </style>
 
 <div class="tb">
@@ -643,8 +670,10 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
       </div>
       <div class="tb-qual-vis tb-rv">
         <video class="tb-qual-photo" autoplay muted loop playsinline preload="metadata" poster="/assets/video/about-line-poster.jpg?v=2" aria-label="薪鼎熱成型產線與成型品"><source src="/assets/video/about-line.mp4?v=2" type="video/mp4"></video>
-        <ul class="tb-certbar"><li><img src="/assets/img/about/cert-01_ISO-22000-trim.webp" alt="ISO 22000" loading="lazy"></li><li><img src="/assets/img/about/cert-02_HACCP-trim.webp" alt="HACCP" loading="lazy"></li><li><img src="/assets/img/about/cert-03_SEDEX-trim.webp" alt="Sedex" loading="lazy"></li><li><img src="/assets/img/about/cert-04_SMETA-trim.webp" alt="SMETA" loading="lazy"></li></ul>
       </div>
+    </div>
+    <div class="tb-wrap">
+      <ul class="tb-docs"><li class="tb-rv"><span class="tb-doc"><img src="/assets/img/about/cert-01_ISO-22000-trim.webp" alt=""><em>證書掃描檔待補</em></span><b>ISO 22000</b></li><li class="tb-rv"><span class="tb-doc"><img src="/assets/img/about/cert-02_HACCP-trim.webp" alt=""><em>證書掃描檔待補</em></span><b>HACCP</b></li><li class="tb-rv"><span class="tb-doc"><img src="/assets/img/about/cert-03_SEDEX-trim.webp" alt=""><em>證書掃描檔待補</em></span><b>Sedex</b></li><li class="tb-rv"><span class="tb-doc"><img src="/assets/img/about/cert-04_SMETA-trim.webp" alt=""><em>證書掃描檔待補</em></span><b>SMETA</b></li></ul>
     </div>
   </section>
 
@@ -687,6 +716,20 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
         <span class="tb-pill">HOW WE WORK</span>
         <h2 class="tb-h2 tb-scrolltext">我們做事的方式</h2>
         <ol class="tb-vals-list" id="tbValsList"><li class="tb-rv on"><span class="n">01</span><div><b>說到做到</b><p>答應的規格與交期，就照著做。</p></div><small>誠信正直</small></li><li class="tb-rv"><span class="n">02</span><div><b>每一批都穩</b><p>第一箱和第一千箱，品質一樣。</p></div><small>品質卓越</small></li><li class="tb-rv"><span class="n">03</span><div><b>一直在升級</b><p>設備、流程和設計，持續往前走。</p></div><small>創新求進</small></li><li class="tb-rv"><span class="n">04</span><div><b>對環境負責</b><p>從塑膠走向紙，也為下一代著想。</p></div><small>永續經營</small></li></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="tb-sec tb-tl">
+    <div class="tb-wrap">
+      <span class="tb-pill">MILESTONES</span>
+      <h2 class="tb-h2 tb-scrolltext">薪鼎大事紀</h2>
+      <ol class="tb-tl-list"><li class="tb-rv"><b>1995</b><span>從食品塑膠嵌盒起家</span></li><li class="tb-rv"><b>2002</b><span>成立紙類包裝部門，塑膠與紙開始一起搭配</span></li><li class="tb-rv"><b>2006</b><span>薪鼎新廠落成</span></li><li class="tb-rv"><b>2013</b><span>取得 ISO 22000、HACCP 認證</span></li><li class="tb-rv"><b>2023</b><span>品牌全面升級：先把自己做好，才能把客戶的品牌照顧好</span></li><li class="tb-rv"><b>2025</b><span>積極拓展海外市場</span></li><li class="tb-rv"><b>2026</b><span>啟動廠區升級與倉儲擴建</span></li><li class="tb-rv"><b>2027</b><span>智慧製造全面升級，產線自動化與數位管理同步到位</span></li></ol>
+      <div class="tb-expo">
+        <figure class="tb-rv"><img src="/assets/img/about/expo-2023.webp" alt="薪鼎 2023 台北國際食品展攤位" loading="lazy"><figcaption><b>2023</b>台北國際食品展</figcaption></figure>
+        <figure class="tb-rv"><img src="/assets/img/about/expo-2023-2.webp" alt="薪鼎 2023 台北國際食品展洽談區" loading="lazy"><figcaption><b>2023</b>台北國際食品展・洽談區</figcaption></figure>
+        <figure class="tb-rv"><img src="/assets/img/about/expo-2025.webp" alt="SENIOR DEED 2025 美國 PACK EXPO 攤位" loading="lazy"><figcaption><b>2025</b>美國 PACK EXPO</figcaption></figure>
+        <figure class="tb-rv"><img src="/assets/img/about/expo-2025-2.webp" alt="SENIOR DEED 團隊於 2025 美國 PACK EXPO" loading="lazy"><figcaption><b>2025</b>美國 PACK EXPO・團隊</figcaption></figure>
       </div>
     </div>
   </section>
