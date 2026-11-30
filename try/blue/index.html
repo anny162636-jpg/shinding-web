@@ -557,6 +557,13 @@
 .tb-prof-dl .todo { color: var(--brand-purple); }
 .tb-prof-dl a { color: var(--deep-blue); }
 @media (max-width: 960px) { .tb-prof-in { grid-template-columns: 1fr; } .tb-prof-dl > div { grid-template-columns: 6.5em 1fr; } }
+
+.tb-export { position: relative; overflow: hidden; color: var(--white); min-height: min(72vh, 620px); display: flex; align-items: flex-end; isolation: isolate; margin-bottom: clamp(72px, 9vw, 128px); }
+.tb-export video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.tb-export::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 85%, transparent) 0%, color-mix(in srgb, var(--deep-blue) 40%, transparent) 55%, transparent 85%); }
+.tb-export-in { padding-block: 72px; max-width: var(--container); width: 100%; }
+.tb-export .tb-h2 { color: var(--white); }
+.tb-export p { max-width: 30em; margin: 16px 0 28px; line-height: 1.9; color: rgba(255,255,255,.9); }
 </style>
 
 <div class="tb">
@@ -649,7 +656,7 @@
   <section class="tb-sec tb-vals">
     <div class="tb-wrap tb-vals-in">
       <div class="tb-vals-media tb-rv">
-        <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-banner-poster.jpg" aria-label="薪鼎熱成型產線"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
+        <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/about-line-poster.jpg" aria-label="薪鼎熱成型包裝與裝箱"><source src="/assets/video/about-line.mp4" type="video/mp4"></video>
         <span class="tb-vals-cap">MADE IN TAIWAN・自有產線</span>
       </div>
       <div>
@@ -665,11 +672,21 @@
       <span class="tb-pill">合作流程</span>
       <h2 class="tb-h2 tb-scrolltext">從詢價到出貨，四步完成</h2>
       <div class="tb-steps" style="text-align:left">
-        <div class="tb-step tb-rv"><img src="/assets/img/about/expo-2023-2.webp" alt="薪鼎展場洽談區"><b>01 需求諮詢</b><span>告訴我們產品、尺寸和數量，推薦合適的公版或客製方向。</span></div>
-        <div class="tb-step tb-rv"><img src="/assets/img/about/samples-paper.webp" alt="薪鼎公版紙盒樣品"><b>02 選樣與打樣</b><span>公版可索樣確認；客製款依需求打樣、調整結構。</span></div>
-        <div class="tb-step tb-rv"><img src="/assets/img/about/line.webp" alt="薪鼎熱成型產線"><b>03 量產製造</b><span>自有產線熱成型與包裝，品質與交期直接管理。</span></div>
-        <div class="tb-step tb-rv"><img src="/assets/img/about/ship.webp" alt="薪鼎廠區出貨"><b>04 品管出貨</b><span>出貨前檢驗，交到你手上就能上架使用。</span></div>
+        <div class="tb-step tb-rv"><img src="/assets/img/about/step-01.webp" alt="薪鼎客服團隊"><b>01 需求諮詢</b><span>告訴我們產品、尺寸和數量，推薦合適的公版或客製方向。</span></div>
+        <div class="tb-step tb-rv"><img src="/assets/img/about/step-02.webp" alt="薪鼎盒型結構設計"><b>02 選樣與打樣</b><span>公版可索樣確認；客製款依需求打樣、調整結構。</span></div>
+        <div class="tb-step tb-rv"><img src="/assets/img/about/step-03.webp" alt="熱成型塑膠盒"><b>03 量產製造</b><span>自有產線熱成型與包裝，品質與交期直接管理。</span></div>
+        <div class="tb-step tb-rv"><img src="/assets/img/about/step-04.webp" alt="薪鼎廠區出貨"><b>04 品管出貨</b><span>出貨前檢驗，交到你手上就能上架使用。</span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="tb-export">
+    <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/about-export-poster.jpg" aria-hidden="true"><source src="/assets/video/about-export.mp4" type="video/mp4"></video>
+    <div class="tb-wrap tb-export-in tb-rv">
+      <span class="tb-pill tb-pill--glass">MADE IN TAIWAN</span>
+      <h2 class="tb-h2">台灣製造，交付全球</h2>
+      <p>以 SENIOR DEED 品牌服務海外食品品牌與通路，從小量訂單到大量生產都能彈性配合；提供規格、樣品與認證文件的溝通，交期穩定，讓海外客戶也能安心合作。</p>
+      <a class="tb-btn" href="https://www.seniordeed.com/">SENIOR DEED 國際站 <i>→</i></a>
     </div>
   </section>
 
