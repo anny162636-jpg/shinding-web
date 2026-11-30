@@ -1483,3 +1483,38 @@ html.lb-lock { overflow: hidden; }
 .oc-series-all { margin: 56px 0 0; padding-top: 28px; border-top: 1px solid var(--line); font-size: 20px; }
 @media (max-width: 960px) { .oc-series-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .oc-series-grid { grid-template-columns: 1fr 1fr; gap: 18px 10px; } .oc-series-grid b { font-size: 14px; } }
+
+/* 2026-11-30 關於薪鼎首屏：滿版公司照片＋巨大半透明字（參考 Zello 版式）＋底部資訊列 */
+.ab-cover { position: relative; overflow: hidden; height: min(88vh, 860px); min-height: 520px; color: var(--white); background: var(--ink); isolation: isolate; }
+.ab-cover-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transform: scale(1.04); animation: abCoverIn 1.6s cubic-bezier(.2,.7,.2,1) both; }
+.ab-cover::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.12) 35%, rgba(0,0,0,.18) 60%, rgba(0,0,0,.62) 100%); }
+.ab-cover-crumbs { position: absolute; top: 20px; left: max(16px, calc((100% - var(--wrap, 1200px)) / 2)); margin: 0; }
+.ab-cover-crumbs, .ab-cover-crumbs a { color: rgba(255,255,255,.85); }
+.ab-cover-word { position: absolute; left: 0; right: 0; bottom: clamp(84px, 12vh, 130px); margin: 0; text-align: center; line-height: .8; pointer-events: none; }
+.ab-cover-word span { display: inline-block; font-family: var(--font-en); font-size: clamp(84px, 16vw, 250px); font-weight: 600; letter-spacing: -.02em; color: rgba(255,255,255,.62); mix-blend-mode: soft-light; text-shadow: 0 0 1px rgba(255,255,255,.4); animation: abWordIn 1.4s .2s cubic-bezier(.2,.7,.2,1) both; }
+.ab-cover-word::after { content: "Senior Deed"; position: absolute; left: 0; right: 0; bottom: 0; font-family: var(--font-en); font-size: clamp(84px, 16vw, 250px); font-weight: 600; letter-spacing: -.02em; color: rgba(255,255,255,.34); animation: abWordIn 1.4s .2s cubic-bezier(.2,.7,.2,1) both; }
+.ab-cover-meta { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 0 max(16px, calc((100% - var(--wrap, 1200px)) / 2)) 22px; display: grid; grid-template-columns: 1fr 1fr 2fr 1fr; gap: 12px 24px; }
+.ab-cover-meta div { min-width: 0; }
+.ab-cover-meta dt { font: 400 12px/1.4 var(--font-en); color: rgba(255,255,255,.6); }
+.ab-cover-meta dd { margin: 2px 0 0; font-size: 14px; color: var(--white); }
+.ab-cover-meta div:last-child { text-align: right; }
+@keyframes abCoverIn { from { transform: scale(1.12); } to { transform: scale(1.04); } }
+@keyframes abWordIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.ab-intro-band { background: var(--white); padding-block: clamp(56px, 7vw, 96px) 0; }
+.ab-intro-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 72px); align-items: end; padding-bottom: clamp(40px, 5vw, 64px); }
+.ab-intro-band .ab-h1 { color: var(--ink); font-size: clamp(30px, 4vw, 50px); }
+.ab-intro-band .ab-slogan { color: var(--brand-purple); }
+.ab-intro-band .ab-lead { color: var(--ink); }
+.ab-intro-band .ab-btn { border-color: var(--brand-purple); color: var(--brand-purple); }
+.ab-intro-band .ab-btn.is-pri, .ab-intro-band .ab-btn:hover { background: var(--brand-purple); color: var(--white); }
+.ab-intro-band .ab-stats { box-shadow: none; border: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .ab-cover { height: 78vh; min-height: 480px; }
+  .ab-cover-word { line-height: .9; bottom: 175px; }
+  .ab-cover-word::after { display: none; }
+  .ab-cover-word span { width: 100%; font-size: 30vw; color: rgba(255,255,255,.5); mix-blend-mode: normal; }
+  .ab-cover-meta { grid-template-columns: 1fr 1fr; }
+  .ab-cover-meta div:last-child { text-align: left; }
+  .ab-intro-in { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .ab-cover-bg, .ab-cover-word span, .ab-cover-word::after { animation: none; } }
