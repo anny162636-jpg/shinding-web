@@ -572,7 +572,7 @@
   <p class="tb-note">這是首頁試作頁（參考 Ecoriz 版式），不在選單裡，正式首頁沒有動。</p>
 
   <section class="tb-hero">
-    <img class="tb-hero-bg tb-hero-still" src="/assets/video/about-aerial-poster.jpg?v=5" alt="薪鼎彰化廠區外觀"><video class="tb-hero-vid" id="tbHeroVid" muted playsinline preload="auto" poster="/assets/video/about-aerial-poster.jpg?v=5" aria-hidden="true"><source src="/assets/video/about-aerial.mp4?v=5" type="video/mp4"></video>
+    <img class="tb-hero-bg tb-hero-still" src="/assets/video/about-aerial-poster.jpg?v=6" alt="薪鼎彰化廠區外觀"><video class="tb-hero-vid" id="tbHeroVid" muted loop playsinline preload="auto" poster="/assets/video/about-aerial-poster.jpg?v=6" aria-hidden="true"><source src="/assets/video/about-aerial.mp4?v=6" type="video/mp4"></video>
     <div class="tb-wrap tb-hero-in">
       <div>
         <span class="tb-pill tb-pill--glass">SINCE 1995・台灣食品包裝製造</span>
@@ -754,10 +754,6 @@
   var hv = document.getElementById('tbHeroVid');
   if (hv && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     hv.play().catch(function(){});
-    hv.addEventListener('ended', function(){
-      setTimeout(function(){ hv.classList.add('is-fade'); }, 600);
-      setTimeout(function(){ hv.currentTime = 0; hv.classList.remove('is-fade'); hv.play().catch(function(){}); }, 1600);
-    });
   }
 })();
 </script>
