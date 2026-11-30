@@ -337,10 +337,11 @@
 .tb-pill--glass { color: var(--white); border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.12); backdrop-filter: blur(8px); }
 .tb-h2 { margin: 18px 0 0; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.3; letter-spacing: .02em; text-wrap: balance; }
 .tb-sec { padding-block: clamp(72px, 9vw, 128px); }
-.tb-btn { display: inline-flex; align-items: center; gap: 12px; padding: 8px 8px 8px 22px; border-radius: 999px; background: var(--white); color: var(--tb-ink); font-weight: 700; text-decoration: none; transition: transform .25s; }
-.tb-btn i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--tb-ink); color: var(--white); font-style: normal; transition: transform .25s; }
+.tb-btn { display: inline-flex; align-items: center; gap: 12px; padding: 8px 8px 8px 22px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-weight: 700; text-decoration: none; transition: background-color .25s; }
+.tb-btn:hover { background: var(--purple-90); }
+.tb-btn i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--white); color: var(--brand-purple); font-style: normal; transition: transform .25s; }
 .tb-btn:hover i { transform: rotate(-45deg); }
-.tb-btn--dark { background: var(--tb-ink); color: var(--white); padding: 12px 22px; }
+.tb-btn--dark { background: var(--brand-purple); color: var(--white); padding: 12px 22px; }
 /* reveal */
 .tb-rv { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
 .tb-rv.in { opacity: 1; transform: none; }
@@ -348,7 +349,9 @@
 /* 1 hero */
 .tb-hero { position: relative; min-height: min(92vh, 860px); color: var(--white); overflow: hidden; display: flex; align-items: flex-end; isolation: isolate; }
 .tb-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.tb-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 92%, transparent) 0%, color-mix(in srgb, var(--deep-blue) 55%, transparent) 48%, color-mix(in srgb, var(--deep-blue) 15%, transparent) 100%); }
+.tb-hero video { filter: grayscale(1) contrast(1.05); }
+.tb-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--deep-blue) 0%, color-mix(in srgb, var(--deep-blue) 82%, transparent) 45%, color-mix(in srgb, var(--deep-blue) 45%, transparent) 100%); mix-blend-mode: multiply; }
+.tb-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 70%, transparent) 0%, transparent 60%); }
 .tb-hero-in { width: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px; align-items: end; padding-block: 120px 64px; }
 .tb-hero h1 { margin: 20px 0 18px; font-size: clamp(30px, 4.6vw, 64px); line-height: 1.18; letter-spacing: .02em; }
 .tb-hero h1 .w { display: inline-block; opacity: .18; transition: opacity .5s; }
@@ -436,8 +439,8 @@
 .tb-step span { color: var(--ink-soft); font-size: 14px; line-height: 1.75; }
 /* 8 cta */
 .tb-cta { position: relative; overflow: hidden; color: var(--white); text-align: center; padding-block: clamp(96px, 12vw, 160px); isolation: isolate; }
-.tb-cta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transform: scale(var(--z, 1.15)); }
-.tb-cta::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--deep-blue) 45%, transparent), color-mix(in srgb, var(--deep-blue) 92%, transparent)); }
+.tb-cta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transform: scale(var(--z, 1.15)); filter: grayscale(1); }
+.tb-cta::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--deep-blue) 78%, transparent), var(--deep-blue)); }
 .tb-cta h2 { margin: 0 0 16px; font-size: clamp(30px, 4vw, 50px); }
 .tb-cta p { margin: 0 auto 30px; max-width: 32em; color: rgba(255,255,255,.88); }
 .tb-note { padding: 14px; text-align: center; font-size: 13px; color: var(--ink-soft); background: var(--tb-tint); }
@@ -452,13 +455,32 @@
   .tb-wc { position: relative; left: auto; top: auto; transform: none; opacity: 1; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .tb-rv { opacity: 1; transform: none; } .tb-marq-track { animation: none; } }
+
+.tb-hero .tb-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; z-index: -3; animation: tbKen 18s ease-out both; }
+@keyframes tbKen { from { transform: scale(1.12) translateX(1.5%); } to { transform: scale(1); } }
+.tb-tone { position: absolute; inset: 0; z-index: -2; background: var(--deep-blue); mix-blend-mode: color; opacity: .55; pointer-events: none; }
+.tb-cta .tb-tone { opacity: .8; }
+.tb-cta img { z-index: -3; }
+@media (prefers-reduced-motion: reduce) { .tb-hero .tb-hero-bg { animation: none; } }
+
+.tb-pill { color: var(--brand-purple); border-color: var(--purple-30); background: var(--purple-10); font-weight: 600; }
+.tb-pill--glass { color: var(--white); border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.12); font-weight: 500; }
+.tb-pill--glass::before { background: var(--accent-yellow); }
+
+.tb-qual-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.tb-qual-p { margin: 18px 0 0; line-height: 1.9; color: var(--ink-soft); }
+.tb-certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tb-certs li { border-radius: 16px; background: var(--tb-tint); padding: 22px 12px 16px; text-align: center; }
+.tb-certs img { width: 100%; max-width: 96px; aspect-ratio: 1; object-fit: contain; display: block; margin: 0 auto 10px; }
+.tb-certs span { font: 600 14px var(--font-en); color: var(--deep-blue); }
+@media (max-width: 960px) { .tb-qual-in { grid-template-columns: 1fr; } .tb-certs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 
 <div class="tb">
   <p class="tb-note">這是首頁試作頁（參考 Ecoriz 版式），不在選單裡，正式首頁沒有動。</p>
 
   <section class="tb-hero">
-    <video autoplay muted loop playsinline poster="/assets/video/hero-banner-poster.jpg"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
+    <img class="tb-hero-bg" src="/assets/img/about/factory-wide.webp" alt="薪鼎彰化廠區外觀"><span class="tb-tone" aria-hidden="true"></span>
     <div class="tb-wrap tb-hero-in">
       <div>
         <span class="tb-pill tb-pill--glass">SINCE 1995・台灣食品包裝製造</span>
@@ -500,13 +522,24 @@
     </div>
   </section>
 
+  <section class="tb-sec tb-qual" style="padding-top:0">
+    <div class="tb-wrap tb-qual-in">
+      <div>
+        <span class="tb-pill">品質與認證</span>
+        <h2 class="tb-h2 tb-scrolltext">以食品安全與責任供應鏈為標準</h2>
+        <p class="tb-qual-p">2013 年取得 ISO 22000 與 HACCP 認證，並通過 Sedex／SMETA 社會責任稽核。從原料進廠、生產到成品出貨，每個環節都有檢驗與紀錄。</p>
+      </div>
+      <ul class="tb-certs"><li class="tb-rv"><img src="/assets/img/about/cert-01_ISO-22000.webp" alt="ISO 22000" loading="lazy"><span>ISO 22000</span></li><li class="tb-rv"><img src="/assets/img/about/cert-02_HACCP.webp" alt="HACCP" loading="lazy"><span>HACCP</span></li><li class="tb-rv"><img src="/assets/img/about/cert-03_SEDEX.webp" alt="Sedex" loading="lazy"><span>Sedex</span></li><li class="tb-rv"><img src="/assets/img/about/cert-04_SMETA.webp" alt="SMETA" loading="lazy"><span>SMETA</span></li></ul>
+    </div>
+  </section>
+
   <section class="tb-sec" style="padding-top:0">
     <div class="tb-wrap tb-svc">
       <div>
         <span class="tb-pill">服務項目</span>
         <h2 class="tb-h2 tb-scrolltext">從第一次試賣，到品牌規模化生產</h2>
         <p style="margin:18px 0 26px"><a class="tb-btn tb-btn--dark" href="/collections/全部產品/">看全部產品</a></p>
-        <div class="tb-svc-pics"><img class="tb-rv" src="/assets/img/about/catalog-plastic.webp" alt=""><img class="tb-rv" src="/assets/img/about/catalog-paper.webp" alt=""></div>
+        <div class="tb-svc-pics"><img class="tb-rv" src="/assets/img/about/catalog-plastic.webp" alt=""><img class="tb-rv" src="/assets/img/c/291952459934.webp" alt="薪鼎公版聖誕紙盒系列"></div>
       </div>
       <ul class="tb-svc-list">
         <li class="tb-rv"><a href="/collections/complete-range-of-plastic-packaging/"><span class="ic">01</span><span><b>塑膠包裝</b><span>食品級熱成型容器、托盤、餐盒與禮盒內襯，多種公版規格現貨供應。</span></span><span class="ar">↗</span></a></li>
@@ -555,7 +588,7 @@
   </section>
 
   <section class="tb-cta" id="tbCta">
-    <img src="/assets/img/about/factory-wide.webp" alt="">
+    <img src="/assets/img/about/factory-wide.webp" alt=""><span class="tb-tone" aria-hidden="true"></span>
     <div class="tb-wrap">
       <h2>你的下一款包裝，<br>交給薪鼎一定搞定</h2>
       <p>新品上市、節慶禮盒，或品牌專屬包裝開發，告訴我們產品、尺寸和數量，一起找到適合的方案。</p>
