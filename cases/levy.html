@@ -18,14 +18,20 @@
 .lv .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 .lv h2{font-family:'Noto Serif TC',serif;font-weight:600;line-height:1.5;letter-spacing:1px;color:#5A403C;margin:14px 0 0;font-size:clamp(25px,3.6vw,40px)}
 .lv .lead{margin:18px 0 0;font-size:15px;line-height:2;color:var(--ink);max-width:40ch}
-/* hero */
-.lv-hero{background:var(--milk);overflow:hidden}
-.lv-hero .in{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;max-width:1120px;margin:0 auto;padding:72px 28px 64px}
-.lv-hero .tx .mk{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(46px,7vw,86px);line-height:1;color:var(--rose);margin:0}
+/* hero — 情境主視覺 */
+.lv-hero{position:relative;overflow:hidden;background:var(--milk)}
+.lv-hero .scene{display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:cover}
+.lv-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(253,231,225,.9) 0%,rgba(253,231,225,.55) 30%,rgba(253,231,225,0) 52%)}
+.lv-hero .tx{position:absolute;left:clamp(26px,7%,112px);top:50%;transform:translateY(-50%);max-width:min(42%,440px);z-index:2}
+.lv-hero .tx .mk{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(46px,7vw,84px);line-height:1;color:var(--rose);margin:6px 0 0}
+.lv-hero .tx .lead{color:#5A403C;max-width:30ch}
 .lv-hero .tx .tl{margin:22px 0 0;font:500 13px/1 'Poppins',sans-serif;letter-spacing:5px;color:var(--sub)}
-.lv-hero .tx .sub{margin:12px 0 0;font:400 12px/1 'Poppins',sans-serif;letter-spacing:4px;color:var(--sub)}
-.lv-hero .ph{display:flex;justify-content:center}
-.lv-hero .ph img{width:min(360px,80%);height:auto;filter:drop-shadow(0 30px 50px rgba(150,90,80,.18))}
+@media(max-width:720px){
+  .lv-hero::before{display:none}
+  .lv-hero .scene{aspect-ratio:4/3;object-position:74% center}
+  .lv-hero .tx{position:static;transform:none;max-width:none;padding:26px 28px 36px;text-align:center}
+  .lv-hero .tx .lead{max-width:36ch;margin-left:auto;margin-right:auto}
+}
 /* generic section */
 .lv-sec{padding:clamp(56px,8vw,92px) 0}
 .lv-sec.cream{background:var(--cream)}
@@ -94,15 +100,15 @@
 </header>
 
 <!-- HERO（先用現有提袋合成；之後可換成生成的生活情境圖） -->
-<section class="lv-hero"><div class="in">
+<section class="lv-hero">
+  <img class="scene" src="./old/levy/hero.webp?v=261130s" alt="LeVy 粉色緞帶提袋 情境主視覺" loading="eager">
   <div class="tx">
     <p class="eb">SOFT ELEGANCE</p>
     <p class="mk">LeVy</p>
     <p class="lead">一個以「柔」為核心的女性風格品牌——乾燥玫瑰粉、細緻襯線、蝴蝶結與山茶花，第一眼就說出溫柔而不甜膩的優雅。</p>
     <p class="tl">TIMELESS FEMININE STYLE</p>
   </div>
-  <div class="ph"><img src="./old/levy/01.webp?v=261127n" alt="LeVy 粉彩緞帶提袋" loading="eager"></div>
-</div></section>
+</section>
 
 <!-- 色彩故事 -->
 <section class="lv-sec cream"><div class="wrap ct">
@@ -137,8 +143,8 @@
   <h2>把這份柔，變成提著走的樣子。</h2>
   <p class="lead">粉彩紙袋搭白緞帶提把，標誌壓在正中央——拿在手上，就是一張會走動的品牌名片。</p>
   <div class="lv-bag">
-    <figure><img src="./old/levy/01.webp?v=261127n" alt="LeVy 提袋 正面" loading="lazy"></figure>
-    <figure><img src="./old/levy/02.webp?v=261127n" alt="LeVy 提袋 側面" loading="lazy"></figure>
+    <figure><img src="./old/levy/01.webp?v=261130r" alt="LeVy 提袋 正面" loading="lazy"></figure>
+    <figure><img src="./old/levy/02.webp?v=261130r" alt="LeVy 提袋 側面" loading="lazy"></figure>
   </div>
   <p class="lv-spec">粉彩紙袋 ・ 白緞帶提把 ・ 單色印刷</p>
 </div></section>

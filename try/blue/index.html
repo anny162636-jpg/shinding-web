@@ -508,13 +508,37 @@
 .tb-bi { margin-top: auto; max-height: 230px; object-fit: contain; }
 .tb-hero::after { background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 82%, transparent) 0%, color-mix(in srgb, var(--deep-blue) 55%, transparent) 40%, transparent 68%), linear-gradient(0deg, color-mix(in srgb, var(--deep-blue) 45%, transparent) 0%, transparent 35%); }
 @media (max-width: 960px) { .tb-bento .tb-card { height: 440px; } }
+
+/* hero 運鏡影片（Higgsfield B 側移） */
+.tb-hero .tb-hero-still { animation: none; object-position: 50% 50%; }
+.tb-hero .tb-hero-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; z-index: -2; filter: none; transition: opacity .9s ease; }
+.tb-hero .tb-hero-vid.is-fade { opacity: 0; }
+
+.tb-hero { min-height: 0; height: clamp(440px, 44vw, 620px); }
+.tb-hero-in { padding-block: 72px 48px; }
+@media (max-width: 960px) { .tb-hero { height: auto; min-height: 560px; } .tb-hero-in { padding-block: 96px 40px; } }
+
+.tb-mtrack img { background: var(--white); }
+@media (max-width: 960px) { .tb-hero::after { background: linear-gradient(180deg, color-mix(in srgb, var(--deep-blue) 35%, transparent) 0%, color-mix(in srgb, var(--deep-blue) 78%, transparent) 55%, color-mix(in srgb, var(--deep-blue) 88%, transparent) 100%); } }
+
+.tb-certbar { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 1; list-style: none; margin: 0; padding: 18px 8px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; border-radius: 999px; background: rgba(255,255,255,.9); backdrop-filter: blur(12px); box-shadow: 0 12px 32px rgba(8,59,116,.22); }
+.tb-certbar li { display: grid; place-items: center; height: 84px; }
+.tb-certbar li + li { border-left: 1px solid var(--line); }
+.tb-certbar img { max-height: 84px; max-width: 78%; width: auto; object-fit: contain; }
+@media (max-width: 960px) { .tb-certbar { border-radius: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; padding: 16px 8px; } .tb-certbar li:nth-child(3) { border-left: 0; } .tb-certbar li { height: 72px; } .tb-certbar img { max-height: 72px; } }
+
+.tb-qual-vis { min-height: 480px; }
+.tb-certbar { padding: 22px 16px; }
+.tb-certbar li { height: 104px; padding: 0 10px; }
+.tb-certbar img { max-height: 96px; max-width: 100%; }
+@media (max-width: 960px) { .tb-certbar li { height: 80px; } .tb-certbar img { max-height: 72px; } }
 </style>
 
 <div class="tb">
   <p class="tb-note">這是首頁試作頁（參考 Ecoriz 版式），不在選單裡，正式首頁沒有動。</p>
 
   <section class="tb-hero">
-    <img class="tb-hero-bg" src="/assets/img/about/factory-wide.webp" alt="薪鼎彰化廠區外觀">
+    <img class="tb-hero-bg tb-hero-still" src="/assets/img/about/factory-16x9.jpg" alt="薪鼎彰化廠區外觀"><video class="tb-hero-vid" id="tbHeroVid" muted playsinline preload="auto" poster="/assets/img/about/factory-16x9.jpg" aria-hidden="true"><source src="https://d8j0ntlcm91z4.cloudfront.net/user_3KV3IPJmtzP5RGN4upS3ET4NFZd/hf_20261130_102938_c24ae035-fb3a-4226-9fd3-f39d40d0533a.mp4" type="video/mp4"></video>
     <div class="tb-wrap tb-hero-in">
       <div>
         <span class="tb-pill tb-pill--glass">SINCE 1995・台灣食品包裝製造</span>
@@ -550,7 +574,7 @@
         </div>
         <div class="tb-card tb-card--blue tb-rv">
           <div class="tb-blue-txt"><div class="num">近 500<small>款</small></div><h3>現貨供應，快速上市</h3><p>多種公版規格現貨供應，許多品項今天下單、隔天交貨，節慶旺季也來得及上架。</p></div>
-          <div class="tb-mosaic" aria-hidden="true"><div class="tb-mcol"><div class="tb-mtrack"><img src="/assets/img/p/7031351148702/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014725976222/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7025442226334/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019900895390/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019981242526/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008510017694/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7031351148702/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014725976222/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7025442226334/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019900895390/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019981242526/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008510017694/1.webp" alt="" loading="lazy"></div></div><div class="tb-mcol"><div class="tb-mtrack"><img src="/assets/img/p/7008466501790/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7020160090270/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7006050386078/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7025493934238/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7020073418910/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008830324894/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008466501790/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7020160090270/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7006050386078/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7025493934238/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7020073418910/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008830324894/1.webp" alt="" loading="lazy"></div></div><div class="tb-mcol"><div class="tb-mtrack"><img src="/assets/img/p/7022564212894/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7040960069790/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8522848108702/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7057526325406/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7022617329822/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7022622277790/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7022564212894/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7040960069790/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8522848108702/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7057526325406/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7022617329822/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7022622277790/1.webp" alt="" loading="lazy"></div></div></div>
+          <div class="tb-mosaic" aria-hidden="true"><div class="tb-mcol"><div class="tb-mtrack"><img src="/assets/img/p/7031439098014/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7031351148702/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7005851222174/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014725976222/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7002508918942/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7025442226334/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7031439098014/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7031351148702/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7005851222174/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014725976222/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7002508918942/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7025442226334/1.webp" alt="" loading="lazy"></div></div><div class="tb-mcol"><div class="tb-mtrack"><img src="/assets/img/p/8617275621534/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019900895390/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8682330980510/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019981242526/1.webp" alt="" loading="lazy"><img src="/assets/img/p/6999296868510/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008510017694/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8617275621534/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019900895390/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8682330980510/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019981242526/1.webp" alt="" loading="lazy"><img src="/assets/img/p/6999296868510/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008510017694/1.webp" alt="" loading="lazy"></div></div><div class="tb-mcol"><div class="tb-mtrack"><img src="/assets/img/p/7005705765022/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008466501790/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8682309746846/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7020160090270/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7138906931358/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7006050386078/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7005705765022/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008466501790/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8682309746846/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7020160090270/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7138906931358/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7006050386078/1.webp" alt="" loading="lazy"></div></div></div>
         </div>
       </div>
     </div>
@@ -565,7 +589,7 @@
       </div>
       <div class="tb-qual-vis tb-rv">
         <img class="tb-qual-photo" src="/assets/img/about/line.webp" alt="薪鼎熱成型產線" loading="lazy">
-        <ul class="tb-certs"><li><img src="/assets/img/about/cert-01_ISO-22000.webp" alt="ISO 22000" loading="lazy"><span>ISO 22000</span></li><li><img src="/assets/img/about/cert-02_HACCP.webp" alt="HACCP" loading="lazy"><span>HACCP</span></li><li><img src="/assets/img/about/cert-03_SEDEX.webp" alt="Sedex" loading="lazy"><span>Sedex</span></li><li><img src="/assets/img/about/cert-04_SMETA.webp" alt="SMETA" loading="lazy"><span>SMETA</span></li></ul>
+        <ul class="tb-certbar"><li><img src="/assets/img/about/cert-01_ISO-22000-trim.webp" alt="ISO 22000" loading="lazy"></li><li><img src="/assets/img/about/cert-02_HACCP-trim.webp" alt="HACCP" loading="lazy"></li><li><img src="/assets/img/about/cert-03_SEDEX-trim.webp" alt="Sedex" loading="lazy"></li><li><img src="/assets/img/about/cert-04_SMETA-trim.webp" alt="SMETA" loading="lazy"></li></ul>
       </div>
     </div>
   </section>
@@ -660,6 +684,14 @@
   dots.forEach(function(d,k){ d.addEventListener('click', function(){ go(k); }); });
   sl.querySelectorAll('.tb-arrows button').forEach(function(b){ b.addEventListener('click', function(){ go(idx + Number(b.dataset.d)); }); });
   go(0);
+  var hv = document.getElementById('tbHeroVid');
+  if (hv && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hv.play().catch(function(){});
+    hv.addEventListener('ended', function(){
+      setTimeout(function(){ hv.classList.add('is-fade'); }, 600);
+      setTimeout(function(){ hv.currentTime = 0; hv.classList.remove('is-fade'); hv.play().catch(function(){}); }, 1600);
+    });
+  }
 })();
 </script>
 
