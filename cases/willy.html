@@ -12,13 +12,18 @@
 <link rel="stylesheet" href="./case-engine.css?v=20261129">
 <link rel="stylesheet" href="./sd-shell.css?v=20261129">
 <style>
-.wl-eq{background:#fff;border-bottom:1px solid #ece6dd;padding:60px 24px}
-.wl-eq .eq-eb{margin:0 0 22px;font:600 12px/1 'Poppins',sans-serif;letter-spacing:3px;color:#B0894A;text-align:center}
-.wl-eq .eq-row{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,40px);flex-wrap:wrap}
-.wl-eq .eq-t{font-family:'Noto Serif TC',serif;font-weight:700;font-size:clamp(21px,3.3vw,36px);color:#2E2A28;line-height:1.3}
-.wl-eq .eq-op{font-family:'Poppins',sans-serif;font-weight:300;font-size:clamp(24px,3.6vw,42px);color:#B0894A;line-height:1}
-.wl-eq .eq-sub{margin:24px 0 0;font-size:13.5px;letter-spacing:3px;color:#8C857C;text-align:center}
-@media(max-width:560px){.wl-eq{padding:46px 18px}.wl-eq .eq-t{font-size:20px}}
+.wl-eq{background:#fff;border-bottom:1px solid #ece6dd;padding:clamp(52px,7vw,84px) 24px}
+.wl-eq .eq-eb{margin:0 0 clamp(30px,5vw,48px);font:600 12px/1 'Poppins',sans-serif;letter-spacing:3px;color:#B0894A;text-align:center}
+.wl-eq .eq-grid{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:clamp(6px,1.6vw,22px);align-items:start;justify-items:center}
+.wl-eq .eq-col{display:flex;flex-direction:column;align-items:center;text-align:center}
+.wl-eq .eq-circ{position:relative;width:clamp(108px,15vw,170px);height:clamp(108px,15vw,170px);border-radius:50%;background:#A8844C;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-weight:500;font-size:clamp(21px,2.3vw,31px);letter-spacing:3px;line-height:1.24;text-align:center}
+.wl-eq .eq-op{align-self:start;margin-top:clamp(38px,5.4vw,64px);font-family:'Noto Serif TC',serif;font-weight:400;font-size:clamp(26px,3.2vw,42px);color:#A8844C;line-height:1}
+.wl-eq .eq-col h4{margin:clamp(20px,2.6vw,30px) 0 0;font-family:'Noto Serif TC',serif;font-weight:700;font-size:clamp(16px,1.7vw,20px);letter-spacing:1px;color:#2E2A28}
+.wl-eq .eq-col p{margin:12px 0 0;max-width:19ch;font-size:13.5px;line-height:1.95;color:#7A7268}
+.wl-eq .eq-star::before,.wl-eq .eq-star::after{content:"\2726";position:absolute;color:#16244E;line-height:1}
+.wl-eq .eq-star::before{top:-4px;right:-10px;font-size:clamp(16px,1.8vw,24px)}
+.wl-eq .eq-star::after{bottom:10px;right:-20px;font-size:clamp(10px,1.2vw,15px)}
+@media(max-width:680px){.wl-eq .eq-grid{grid-template-columns:1fr;gap:clamp(30px,8vw,42px)}.wl-eq .eq-op{display:none}.wl-eq .eq-col p{max-width:26ch}}
 </style>
 <style>
 .sd-stockintro{background:#FBF8F3;border-bottom:1px solid #ece6dd;padding:64px 0 58px}
@@ -69,8 +74,7 @@
   <div class="rl-meta2"><div><small>Client</small><b>威利與查理</b></div><div><small>Scope</small><b>公版花色・客製盒型＋印刷生產</b></div><div><small>Agency</small><b>薪鼎包裝 Senior Deed</b></div></div>
 </header>
 <figure class="rl-hero"><img class="rl-pg" src="./old/willy/01.webp?v=261126f" alt="威利與查理 France 法式禮盒 主視覺" loading="eager"></figure>
-<section class="sd-stockintro"><div class="container"><p class="si-eb">WHY STOCK PACKAGING</p><h2>公版盒型，<em>也能做出品牌的樣子。</em></h2><p class="si-lead">盒型已開好刀模，印刷與加工依品牌調整——省下開模成本與等待時間。</p><ul class="si-pts"><li><i class="si-ic" style="color:#924898"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="6" width="18.8" height="12" rx="2"/><circle cx="12" cy="12" r="2.7"/><path d="M3.6 20.4 20.4 3.6"/></svg></i><b>免開模費用</b><span>盒型與刀模已完成，不必為單一品牌重新開模，前期成本大幅降低。</span></li><li><i class="si-ic" style="color:#3A6FB0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="12" r="7.5"/><path d="M13 7.6V12l3 1.9"/><path d="M1.8 8.6h4M1.8 12h2.8M1.8 15.4h4"/></svg></i><b>交期更快</b><span>省去開模與打樣的來回，確認印刷稿後即可安排生產。</span></li><li><i class="si-ic" style="color:#2E8B74"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.2 7v10L12 21.2 3.8 17V7z"/><path d="m8.4 11.9 2.6 2.6 4.6-4.9"/></svg></i><b>結構已驗證</b><span>承重、組裝與裝箱都經過量產驗證，不必承擔新盒型的試錯風險。</span></li></ul></div></section>
-<section class="wl-eq"><p class="eq-eb">STOCK PATTERN ＋ CUSTOM BOX</p><div class="eq-row"><span class="eq-t">公版花色</span><span class="eq-op">＋</span><span class="eq-t">客製盒型</span><span class="eq-op">＝</span><span class="eq-t">專屬禮盒</span></div><p class="eq-sub">提高效率　・　符合需求　・　省時快速</p></section>
+<section class="wl-eq"><p class="eq-eb">STOCK PATTERN ＋ CUSTOM BOX</p><div class="eq-grid"><div class="eq-col"><div class="eq-circ">公版<br>花色</div><h4>提高效率</h4><p>我們有多種花色提供選擇，可以省去設計時間提高效率，並提早預期呈現的風格及氛圍。</p></div><div class="eq-op">＋</div><div class="eq-col"><div class="eq-circ">客製<br>盒型</div><h4>符合需求</h4><p>依據商品尺寸、特性協助規劃盒型，量身訂做符合預算及需求的專屬盒子。</p></div><div class="eq-op">＝</div><div class="eq-col"><div class="eq-circ eq-star">專屬<br>禮盒</div><h4>省時快速</h4><p>不需要花大把的時間在溝通及反覆確認，我們可以把事情變簡單但擁有一樣漂亮的專屬禮盒。</p></div></div></section>
 <div class="rl-prog" aria-hidden="true"><i></i></div><div class="rl-cnt" aria-hidden="true"><b>01</b><span>/ 02</span></div>
 <section class="rl-reel">
 <figure class="rl-ai cs-io" style="--W:2400"><div class="rl-st"><img class="rl-pg" src="./old/willy/04.webp?v=261126f" alt="威利與查理 France 法式手提禮盒" loading="lazy" decoding="async"><div class="rl-hv"></div></div></figure>
