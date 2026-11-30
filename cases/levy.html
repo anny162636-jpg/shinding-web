@@ -4,13 +4,65 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="icon" type="image/png" href="./favicon.png"><link rel="apple-touch-icon" href="./favicon.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LeVy｜薪鼎包裝 SENIOR DEED</title>
-<meta name="description" content="LeVy｜提袋包裝設計｜薪鼎包裝 SENIOR DEED">
+<title>LeVy｜品牌識別・提袋設計｜薪鼎包裝 SENIOR DEED</title>
+<meta name="description" content="LeVy 柔美女性風格品牌｜品牌識別與提袋設計｜薪鼎包裝 SENIOR DEED">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@200;300;400;500;700;900&family=Noto+Serif+TC:wght@400;500;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./case-engine.css?v=20261129">
 <link rel="stylesheet" href="./sd-shell.css?v=20261129">
+<style>
+.lv{--rose:#C68B84;--rose2:#D9AAA4;--blush:#F2DCD8;--cream:#FBF4F1;--milk:#FDE7E1;--ink:#6B4E4A;--sub:#A68884;--line:#E8D2CC;
+  font-family:'Noto Sans TC',sans-serif;color:var(--ink)}
+.lv .eb{margin:0;font:600 12px/1 'Poppins',sans-serif;letter-spacing:4px;color:var(--rose)}
+.lv .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.lv h2{font-family:'Noto Serif TC',serif;font-weight:600;line-height:1.5;letter-spacing:1px;color:#5A403C;margin:14px 0 0;font-size:clamp(25px,3.6vw,40px)}
+.lv .lead{margin:18px 0 0;font-size:15px;line-height:2;color:var(--ink);max-width:40ch}
+/* hero */
+.lv-hero{background:var(--milk);overflow:hidden}
+.lv-hero .in{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;max-width:1120px;margin:0 auto;padding:72px 28px 64px}
+.lv-hero .tx .mk{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(46px,7vw,86px);line-height:1;color:var(--rose);margin:0}
+.lv-hero .tx .tl{margin:22px 0 0;font:500 13px/1 'Poppins',sans-serif;letter-spacing:5px;color:var(--sub)}
+.lv-hero .tx .sub{margin:12px 0 0;font:400 12px/1 'Poppins',sans-serif;letter-spacing:4px;color:var(--sub)}
+.lv-hero .ph{display:flex;justify-content:center}
+.lv-hero .ph img{width:min(360px,80%);height:auto;filter:drop-shadow(0 30px 50px rgba(150,90,80,.18))}
+/* generic section */
+.lv-sec{padding:clamp(56px,8vw,92px) 0}
+.lv-sec.cream{background:var(--cream)}
+.lv-sec.blush{background:var(--blush)}
+.lv-sec .ct{text-align:center}
+.lv-sec .ct .lead{margin-left:auto;margin-right:auto;text-align:center;max-width:46ch}
+/* color palette */
+.lv-pal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:46px auto 0;max-width:860px}
+.lv-sw{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(150,90,80,.07)}
+.lv-sw .chip{height:120px}
+.lv-sw .meta{padding:14px 16px 18px}
+.lv-sw .meta b{display:block;font-family:'Noto Serif TC',serif;font-weight:600;font-size:15px;color:#5A403C}
+.lv-sw .meta .hex{font:500 12px/1.6 'Poppins',sans-serif;letter-spacing:1px;color:var(--sub)}
+.lv-sw .meta .role{margin-top:6px;font-size:12px;color:var(--sub);line-height:1.6}
+/* logo elements */
+.lv-logo{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,64px);align-items:center;margin-top:44px}
+.lv-logo .lg{text-align:center}
+.lv-logo .lg img{width:min(300px,78%);height:auto}
+.lv-el{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.lv-el li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.lv-el .n{font-family:'EB Garamond',serif;font-style:italic;font-size:26px;color:var(--rose2);line-height:1;min-width:30px}
+.lv-el b{font-family:'Noto Serif TC',serif;font-weight:600;font-size:16px;color:#5A403C}
+.lv-el span{display:block;margin-top:4px;font-size:13.5px;line-height:1.8;color:var(--sub)}
+/* bag */
+.lv-bag{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:44px auto 0;max-width:900px}
+.lv-bag figure{margin:0;background:var(--milk);border-radius:16px;overflow:hidden}
+.lv-bag img{width:100%;height:100%;object-fit:cover;display:block}
+.lv-spec{margin:26px auto 0;text-align:center;font:400 13px/1 'Poppins',sans-serif;letter-spacing:2px;color:var(--sub)}
+@media(max-width:760px){
+  .lv-hero .in{grid-template-columns:1fr;text-align:center;padding:52px 24px}
+  .lv-hero .tx .lead{margin-left:auto;margin-right:auto}
+  .lv-pal{grid-template-columns:repeat(2,1fr)}
+  .lv-logo{grid-template-columns:1fr;text-align:center}
+  .lv-el li{text-align:left}
+  .lv-bag{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 <header class="nav">
@@ -25,22 +77,68 @@
   </div>
 </header>
 
-<main class="sd-case"><article class="cs">
+<main class="sd-case"><article class="cs lv">
 <header class="rl-head2 cs-io on">
-  <p class="rl-eb">SELECTED WORK</p>
+  <p class="rl-eb">SELECTED WORK · FROM SCRATCH</p>
   <h1><span class="rl-lw" style="--lg:url(./old/levy/logo.png?v=261127n);width:min(150px,62vw)"><img class="rl-logo" src="./old/levy/logo.png?v=261127n" alt="LeVy Logo"></span><span class="sr">LeVy</span></h1>
-  <p class="rl-kind">提袋包裝設計</p>
-  <p class="rl-en">LeVy — Shopping Bag Design</p>
-  <div class="rl-meta2"><div><small>Client</small><b>LeVy</b></div><div><small>Scope</small><b>提袋包裝設計</b></div><div><small>Agency</small><b>薪鼎包裝 Senior Deed</b></div></div>
+  <p class="rl-kind">品牌識別・提袋設計</p>
+  <p class="rl-en">LeVy — Feminine Brand Identity &amp; Shopping Bag</p>
+  <div class="rl-meta2"><div><small>Client</small><b>LeVy</b></div><div><small>Scope</small><b>品牌識別・提袋設計</b></div><div><small>Agency</small><b>薪鼎包裝 Senior Deed</b></div></div>
 </header>
-<figure class="rl-hero"><img class="rl-pg" src="./old/levy/01.webp?v=261127n" alt="LeVy 01" loading="eager"></figure>
-<section class="rl-reel">
-  <img class="rl-pg" src="./old/levy/02.webp?v=261127n" alt="LeVy 02" loading="lazy" decoding="async">
-</section>
+
+<!-- HERO（先用現有提袋合成；之後可換成生成的生活情境圖） -->
+<section class="lv-hero"><div class="in">
+  <div class="tx">
+    <p class="eb">SOFT ELEGANCE</p>
+    <p class="mk">LeVy</p>
+    <p class="lead">一個以「柔」為核心的女性風格品牌——乾燥玫瑰粉、細緻襯線、蝴蝶結與山茶花，第一眼就說出溫柔而不甜膩的優雅。</p>
+    <p class="tl">TIMELESS FEMININE STYLE</p>
+  </div>
+  <div class="ph"><img src="./old/levy/01.webp?v=261127n" alt="LeVy 粉彩緞帶提袋" loading="eager"></div>
+</div></section>
+
+<!-- 色彩故事 -->
+<section class="lv-sec cream"><div class="wrap ct">
+  <p class="eb">COLOR</p>
+  <h2>為什麼，是這個粉？</h2>
+  <p class="lead">乾燥玫瑰粉介於粉紅與裸色之間——夠柔，卻不甜膩；親膚、耐看，剛好對上品牌想說的「永恆的女性感」。整套只用一個粉的深淺，加上緞帶白，乾淨而有記憶點。</p>
+  <div class="lv-pal">
+    <div class="lv-sw"><div class="chip" style="background:#D9AAA4"></div><div class="meta"><b>乾燥玫瑰</b><span class="hex">#D9AAA4</span><span class="role">主色・標誌與主視覺</span></div></div>
+    <div class="lv-sw"><div class="chip" style="background:#EFD6D3"></div><div class="meta"><b>淺粉</b><span class="hex">#EFD6D3</span><span class="role">輔助・層次過渡</span></div></div>
+    <div class="lv-sw"><div class="chip" style="background:#FDE5DF"></div><div class="meta"><b>奶粉</b><span class="hex">#FDE5DF</span><span class="role">背景・大面積留白</span></div></div>
+    <div class="lv-sw"><div class="chip" style="background:#FFFFFF;box-shadow:inset 0 0 0 1px #Eee"></div><div class="meta"><b>緞帶白</b><span class="hex">#FFFFFF</span><span class="role">提把・留白與呼吸</span></div></div>
+  </div>
+</div></section>
+
+<!-- LOGO 元素 -->
+<section class="lv-sec blush"><div class="wrap">
+  <div class="ct"><p class="eb">LOGOMARK</p><h2>一個標誌，四個細節。</h2></div>
+  <div class="lv-logo">
+    <div class="lg"><img src="./old/levy/logo.png?v=261127n" alt="LeVy 標誌"></div>
+    <ul class="lv-el">
+      <li><span class="n">01</span><div><b>蝴蝶結</b><span>禮物與被珍待的感覺，呼應提袋「送禮、犒賞自己」的場景。</span></div></li>
+      <li><span class="n">02</span><div><b>山茶花</b><span>經典而優雅的女性花語，讓柔美有一個具體的象徵。</span></div></li>
+      <li><span class="n">03</span><div><b>襯線字 LeVy</b><span>細緻的襯線與對比筆畫，給品牌永恆、不過時的質地。</span></div></li>
+      <li><span class="n">04</span><div><b>圓框與閃點</b><span>把元素收進一個完整的圓——像一枚印記，也像一份儀式感。</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- 提袋 -->
+<section class="lv-sec"><div class="wrap ct">
+  <p class="eb">PACKAGING</p>
+  <h2>把這份柔，變成提著走的樣子。</h2>
+  <p class="lead">粉彩紙袋搭白緞帶提把，標誌壓在正中央——拿在手上，就是一張會走動的品牌名片。</p>
+  <div class="lv-bag">
+    <figure><img src="./old/levy/01.webp?v=261127n" alt="LeVy 提袋 正面" loading="lazy"></figure>
+    <figure><img src="./old/levy/02.webp?v=261127n" alt="LeVy 提袋 側面" loading="lazy"></figure>
+  </div>
+  <p class="lv-spec">粉彩紙袋 ・ 白緞帶提把 ・ 單色印刷</p>
+</div></section>
+
 <div class="rl-end"><a href="./"><i>←</i>回到全部作品</a></div>
 </article></main>
 
-<nav class="sd-back" aria-label="返回作品案例" style="text-align:center;padding:56px 20px 64px"><a href="./" onclick="if(document.referrer.indexOf('/cases/')>-1&&history.length>1){history.back();return false}" style="display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border:1.5px solid #924898;border-radius:999px;color:#924898;font:700 15px/1 'Noto Sans TC',sans-serif;letter-spacing:1px;text-decoration:none">← 回作品案例</a></nav>
 <section class="cta" id="line">
   <div class="container">
     <h2>想做你自己的客製包裝？</h2>
@@ -55,14 +153,5 @@
     <div>作品著作權屬各品牌與薪鼎所有，未經同意請勿轉用。</div>
   </div>
 </footer>
-<script>
-(function(){
-  var r=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var els=document.querySelectorAll('.rl-reel > .rl-pg');
-  if(r){els.forEach(function(e){e.classList.add('in')});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-  els.forEach(function(e){io.observe(e)});
-})();
-</script>
 </body>
 </html>
