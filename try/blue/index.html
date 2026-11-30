@@ -474,13 +474,47 @@
 .tb-certs img { width: 100%; max-width: 96px; aspect-ratio: 1; object-fit: contain; display: block; margin: 0 auto 10px; }
 .tb-certs span { font: 600 14px var(--font-en); color: var(--deep-blue); }
 @media (max-width: 960px) { .tb-qual-in { grid-template-columns: 1fr; } .tb-certs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* v3 */
+.tb-hero::before { display: none; }
+.tb-hero::after { mix-blend-mode: normal; background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 72%, transparent) 0%, color-mix(in srgb, var(--deep-blue) 35%, transparent) 42%, transparent 70%), linear-gradient(0deg, color-mix(in srgb, var(--deep-blue) 45%, transparent) 0%, transparent 35%); }
+.tb-hero .tb-hero-bg, .tb-hero video { filter: none; }
+.tb-hero h1, .tb-hero p { text-shadow: 0 2px 18px rgba(8,59,116,.35); }
+.tb-card .num small { font: 500 16px var(--font-zh); margin-left: 6px; }
+.tb-card h3 { margin-top: 10px; }
+.tb-card--tint { justify-content: flex-start; gap: 8px; }
+.tb-bi { display: block; width: 100%; margin-top: auto; mix-blend-mode: multiply; }
+.tb-card--blue { padding: 0; display: grid; grid-template-rows: auto 1fr; }
+.tb-blue-txt { padding: 26px 26px 6px; position: relative; z-index: 1; }
+.tb-mosaic { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 14px; overflow: hidden; min-height: 190px; -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.tb-mcol { overflow: hidden; }
+.tb-mtrack { display: flex; flex-direction: column; gap: 8px; animation: tbUp 26s linear infinite; }
+.tb-mcol:nth-child(2) .tb-mtrack { animation-direction: reverse; animation-duration: 30s; }
+.tb-mcol:nth-child(3) .tb-mtrack { animation-duration: 22s; }
+.tb-mtrack img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; background: #000; }
+@keyframes tbUp { to { transform: translateY(-50%); } }
+.tb-qual-vis { position: relative; border-radius: 18px; overflow: hidden; min-height: 420px; }
+.tb-qual-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tb-qual-vis::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, color-mix(in srgb, var(--deep-blue) 85%, transparent)); }
+.tb-qual-vis .tb-certs { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 1; }
+.tb-qual-vis .tb-certs li { background: rgba(255,255,255,.88); backdrop-filter: blur(10px); padding: 16px 8px 12px; }
+.tb-qual-vis .tb-certs img { max-width: 64px; }
+@media (max-width: 960px) { .tb-qual-vis { min-height: 520px; } }
+@media (prefers-reduced-motion: reduce) { .tb-mtrack { animation: none; } }
+
+.tb-bento .tb-card { height: 460px; min-height: 0; }
+.tb-card--blue { grid-template-rows: auto minmax(0, 1fr); }
+.tb-mosaic { min-height: 0; height: 100%; }
+.tb-bi { margin-top: auto; max-height: 230px; object-fit: contain; }
+.tb-hero::after { background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 82%, transparent) 0%, color-mix(in srgb, var(--deep-blue) 55%, transparent) 40%, transparent 68%), linear-gradient(0deg, color-mix(in srgb, var(--deep-blue) 45%, transparent) 0%, transparent 35%); }
+@media (max-width: 960px) { .tb-bento .tb-card { height: 440px; } }
 </style>
 
 <div class="tb">
   <p class="tb-note">這是首頁試作頁（參考 Ecoriz 版式），不在選單裡，正式首頁沒有動。</p>
 
   <section class="tb-hero">
-    <img class="tb-hero-bg" src="/assets/img/about/factory-wide.webp" alt="薪鼎彰化廠區外觀"><span class="tb-tone" aria-hidden="true"></span>
+    <img class="tb-hero-bg" src="/assets/img/about/factory-wide.webp" alt="薪鼎彰化廠區外觀">
     <div class="tb-wrap tb-hero-in">
       <div>
         <span class="tb-pill tb-pill--glass">SINCE 1995・台灣食品包裝製造</span>
@@ -489,7 +523,7 @@
         <a class="tb-btn" href="/contact/">聯絡詢價 <i>→</i></a>
       </div>
       <div class="tb-glass tb-rv">
-        <img src="/assets/img/p/8768740655262/2.webp" alt="">
+        <img src="/assets/img/p/7019900895390/2.webp" alt="SD-003A 小圓盒裝泡芙">
         <div><b>10,000+</b><span>上萬家品牌的包裝隊友<br>交給薪鼎，一定搞定</span></div>
       </div>
     </div>
@@ -506,17 +540,17 @@
       </div>
       <div class="tb-bento">
         <div class="tb-card tb-card--tint tb-rv">
-          <div><h3>紙盒與內襯，<br>直接配對</h3><p>公版紙盒都有對應的塑膠內襯，尺寸對得上，不用分頭找廠商。</p></div>
-          <div class="num">78<small>款紙盒有對應內襯</small></div>
+          <div><div class="num">78<small>款</small></div><h3>紙盒與內襯，直接配對</h3><p>公版紙盒都有對應的塑膠內襯，尺寸對得上，不用分頭找廠商、反覆確認尺寸。</p></div>
+          <img class="tb-bi" src="/assets/img/about/box-insert.webp" alt="中秋手提禮盒與對應的 6 入蛋黃酥內襯">
         </div>
         <div class="tb-card tb-card--photo tb-rv">
           <img src="/assets/img/about/scene-cake.webp" alt="">
-          <div><h3>先試賣，<br>再客製</h3><p>新品先用公版上市，賣得好再開發專屬尺寸與造型。</p></div>
+          <div><h3>先試賣，再客製</h3><p>新品先用公版上市、測試市場反應，賣得好再開發專屬尺寸與造型，降低第一次投入的風險。</p></div>
           <span class="tag">37 個公版設計系列</span>
         </div>
         <div class="tb-card tb-card--blue tb-rv">
-          <div><div class="num">近 500</div><p>款公版規格現貨，許多品項今天下單、隔天交貨。</p></div>
-          <div class="tb-bars"><i style="--h:55%"></i><i style="--h:72%"></i><i style="--h:40%"></i><i style="--h:85%"></i><i class="hi" style="--h:100%"></i><i style="--h:78%"></i></div>
+          <div class="tb-blue-txt"><div class="num">近 500<small>款</small></div><h3>現貨供應，快速上市</h3><p>多種公版規格現貨供應，許多品項今天下單、隔天交貨，節慶旺季也來得及上架。</p></div>
+          <div class="tb-mosaic" aria-hidden="true"><div class="tb-mcol"><div class="tb-mtrack"><img src="/assets/img/p/7031351148702/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014725976222/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7025442226334/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019900895390/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019981242526/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008510017694/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7031351148702/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014725976222/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7025442226334/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019900895390/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019981242526/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008510017694/1.webp" alt="" loading="lazy"></div></div><div class="tb-mcol"><div class="tb-mtrack"><img src="/assets/img/p/7008466501790/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7020160090270/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7006050386078/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7025493934238/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7020073418910/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008830324894/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008466501790/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7020160090270/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7006050386078/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7025493934238/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7020073418910/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008830324894/1.webp" alt="" loading="lazy"></div></div><div class="tb-mcol"><div class="tb-mtrack"><img src="/assets/img/p/7022564212894/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7040960069790/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8522848108702/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7057526325406/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7022617329822/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7022622277790/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7022564212894/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7040960069790/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8522848108702/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7057526325406/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7022617329822/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7022622277790/1.webp" alt="" loading="lazy"></div></div></div>
         </div>
       </div>
     </div>
@@ -529,7 +563,10 @@
         <h2 class="tb-h2 tb-scrolltext">以食品安全與責任供應鏈為標準</h2>
         <p class="tb-qual-p">2013 年取得 ISO 22000 與 HACCP 認證，並通過 Sedex／SMETA 社會責任稽核。從原料進廠、生產到成品出貨，每個環節都有檢驗與紀錄。</p>
       </div>
-      <ul class="tb-certs"><li class="tb-rv"><img src="/assets/img/about/cert-01_ISO-22000.webp" alt="ISO 22000" loading="lazy"><span>ISO 22000</span></li><li class="tb-rv"><img src="/assets/img/about/cert-02_HACCP.webp" alt="HACCP" loading="lazy"><span>HACCP</span></li><li class="tb-rv"><img src="/assets/img/about/cert-03_SEDEX.webp" alt="Sedex" loading="lazy"><span>Sedex</span></li><li class="tb-rv"><img src="/assets/img/about/cert-04_SMETA.webp" alt="SMETA" loading="lazy"><span>SMETA</span></li></ul>
+      <div class="tb-qual-vis tb-rv">
+        <img class="tb-qual-photo" src="/assets/img/about/line.webp" alt="薪鼎熱成型產線" loading="lazy">
+        <ul class="tb-certs"><li><img src="/assets/img/about/cert-01_ISO-22000.webp" alt="ISO 22000" loading="lazy"><span>ISO 22000</span></li><li><img src="/assets/img/about/cert-02_HACCP.webp" alt="HACCP" loading="lazy"><span>HACCP</span></li><li><img src="/assets/img/about/cert-03_SEDEX.webp" alt="Sedex" loading="lazy"><span>Sedex</span></li><li><img src="/assets/img/about/cert-04_SMETA.webp" alt="SMETA" loading="lazy"><span>SMETA</span></li></ul>
+      </div>
     </div>
   </section>
 
@@ -539,7 +576,7 @@
         <span class="tb-pill">服務項目</span>
         <h2 class="tb-h2 tb-scrolltext">從第一次試賣，到品牌規模化生產</h2>
         <p style="margin:18px 0 26px"><a class="tb-btn tb-btn--dark" href="/collections/全部產品/">看全部產品</a></p>
-        <div class="tb-svc-pics"><img class="tb-rv" src="/assets/img/about/catalog-plastic.webp" alt=""><img class="tb-rv" src="/assets/img/c/291952459934.webp" alt="薪鼎公版聖誕紙盒系列"></div>
+        <div class="tb-svc-pics"><img class="tb-rv" src="/assets/img/about/catalog-plastic.webp" alt=""><img class="tb-rv" src="/assets/img/c/292690264222.webp" alt="薪鼎公版設計暮光系列"></div>
       </div>
       <ul class="tb-svc-list">
         <li class="tb-rv"><a href="/collections/complete-range-of-plastic-packaging/"><span class="ic">01</span><span><b>塑膠包裝</b><span>食品級熱成型容器、托盤、餐盒與禮盒內襯，多種公版規格現貨供應。</span></span><span class="ar">↗</span></a></li>
