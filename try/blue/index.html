@@ -532,6 +532,31 @@
 .tb-certbar li { height: 104px; padding: 0 10px; }
 .tb-certbar img { max-height: 96px; max-width: 100%; }
 @media (max-width: 960px) { .tb-certbar li { height: 80px; } .tb-certbar img { max-height: 72px; } }
+
+/* 我們做事的方式 v5 */
+.tb-vals-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.tb-vals-media { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--deep-blue); }
+.tb-vals-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tb-vals-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--deep-blue) 80%, transparent)); }
+.tb-vals-cap { position: absolute; left: 22px; bottom: 20px; z-index: 1; color: var(--white); font: 600 13px var(--font-en); letter-spacing: .12em; }
+.tb-vals-list { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.tb-vals-list li { display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.tb-vals-list .n { font: 600 15px var(--font-en); color: var(--brand-purple); letter-spacing: .06em; }
+.tb-vals-list b { display: block; font-size: 22px; letter-spacing: .02em; }
+.tb-vals-list p { margin: 6px 0 0; color: var(--ink-soft); line-height: 1.8; }
+.tb-vals-list small { font-size: 13px; color: var(--ink-soft); letter-spacing: .12em; }
+.tb-vals-list li:nth-child(2) { transition-delay: .08s; } .tb-vals-list li:nth-child(3) { transition-delay: .16s; } .tb-vals-list li:nth-child(4) { transition-delay: .24s; }
+@media (max-width: 960px) { .tb-vals-in { grid-template-columns: 1fr; } .tb-vals-media { aspect-ratio: 16 / 10; } .tb-vals-list li { grid-template-columns: 44px 1fr; } .tb-vals-list small { grid-column: 2; } }
+
+.tb-prof-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.tb-prof-dl { margin: 0; border-top: 2px solid var(--deep-blue); }
+.tb-prof-dl > div { display: grid; grid-template-columns: 9em 1fr; gap: 16px; padding: 18px 4px; border-bottom: 1px solid var(--line); }
+.tb-prof-dl dt { color: var(--deep-blue); font-weight: 700; font-size: 15px; }
+.tb-prof-dl dd { margin: 0; line-height: 1.8; font-size: 15px; min-width: 0; }
+.tb-prof-dl dd span { display: block; color: var(--ink-soft); font: 500 13px var(--font-en); letter-spacing: .04em; }
+.tb-prof-dl .todo { color: var(--brand-purple); }
+.tb-prof-dl a { color: var(--deep-blue); }
+@media (max-width: 960px) { .tb-prof-in { grid-template-columns: 1fr; } .tb-prof-dl > div { grid-template-columns: 6.5em 1fr; } }
 </style>
 
 <div class="tb">
@@ -621,16 +646,16 @@
     </div></div>
   </section>
 
-  <section class="tb-sec tb-why">
-    <div class="tb-wrap">
-      <span class="tb-pill">我們做事的方式</span>
-      <h2 class="tb-h2">好包裝，不必那麼複雜。</h2>
-      <div class="tb-why-stage" id="tbWhy">
-        <div class="tb-why-mid"><video autoplay muted loop playsinline poster="/assets/video/snap-on-poster.jpg"><source src="/assets/video/snap-on.mp4" type="video/mp4"></video></div>
-        <div class="tb-wc" style="--x:-360px;--y:-120px"><span class="ic">01</span><b>說到做到</b><span>答應的規格與交期，就照著做。</span></div>
-        <div class="tb-wc" style="--x:-360px;--y:120px"><span class="ic">02</span><b>每一批都穩</b><span>第一箱和第一千箱，品質一樣。</span></div>
-        <div class="tb-wc" style="--x:360px;--y:-120px"><span class="ic">03</span><b>一直在升級</b><span>設備、流程和設計，持續往前走。</span></div>
-        <div class="tb-wc" style="--x:360px;--y:120px"><span class="ic">04</span><b>對環境負責</b><span>從塑膠走向紙，也為下一代著想。</span></div>
+  <section class="tb-sec tb-vals">
+    <div class="tb-wrap tb-vals-in">
+      <div class="tb-vals-media tb-rv">
+        <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-banner-poster.jpg" aria-label="薪鼎熱成型產線"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
+        <span class="tb-vals-cap">MADE IN TAIWAN・自有產線</span>
+      </div>
+      <div>
+        <span class="tb-pill">HOW WE WORK</span>
+        <h2 class="tb-h2 tb-scrolltext">我們做事的方式</h2>
+        <ol class="tb-vals-list"><li class="tb-rv"><span class="n">01</span><div><b>說到做到</b><p>答應的規格與交期，就照著做。</p></div><small>誠信正直</small></li><li class="tb-rv"><span class="n">02</span><div><b>每一批都穩</b><p>第一箱和第一千箱，品質一樣。</p></div><small>品質卓越</small></li><li class="tb-rv"><span class="n">03</span><div><b>一直在升級</b><p>設備、流程和設計，持續往前走。</p></div><small>創新求進</small></li><li class="tb-rv"><span class="n">04</span><div><b>對環境負責</b><p>從塑膠走向紙，也為下一代著想。</p></div><small>永續經營</small></li></ol>
       </div>
     </div>
   </section>
@@ -640,11 +665,34 @@
       <span class="tb-pill">合作流程</span>
       <h2 class="tb-h2 tb-scrolltext">從詢價到出貨，四步完成</h2>
       <div class="tb-steps" style="text-align:left">
-        <div class="tb-step tb-rv"><img src="/assets/img/about/scene-bakery.webp" alt=""><b>01 需求諮詢</b><span>告訴我們產品、尺寸和數量，推薦合適的公版或客製方向。</span></div>
-        <div class="tb-step tb-rv"><img src="/assets/img/about/catalog-plastic.webp" alt=""><b>02 選樣與打樣</b><span>公版可索樣確認；客製款依需求打樣、調整結構。</span></div>
-        <div class="tb-step tb-rv"><img src="/assets/img/about/line.webp" alt=""><b>03 量產製造</b><span>自有產線熱成型與包裝，品質與交期直接管理。</span></div>
-        <div class="tb-step tb-rv"><img src="/assets/img/about/scene-catering.webp" alt=""><b>04 品管出貨</b><span>出貨前檢驗，交到你手上就能上架使用。</span></div>
+        <div class="tb-step tb-rv"><img src="/assets/img/about/expo-2023-2.webp" alt="薪鼎展場洽談區"><b>01 需求諮詢</b><span>告訴我們產品、尺寸和數量，推薦合適的公版或客製方向。</span></div>
+        <div class="tb-step tb-rv"><img src="/assets/img/about/samples-paper.webp" alt="薪鼎公版紙盒樣品"><b>02 選樣與打樣</b><span>公版可索樣確認；客製款依需求打樣、調整結構。</span></div>
+        <div class="tb-step tb-rv"><img src="/assets/img/about/line.webp" alt="薪鼎熱成型產線"><b>03 量產製造</b><span>自有產線熱成型與包裝，品質與交期直接管理。</span></div>
+        <div class="tb-step tb-rv"><img src="/assets/img/about/ship.webp" alt="薪鼎廠區出貨"><b>04 品管出貨</b><span>出貨前檢驗，交到你手上就能上架使用。</span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="tb-sec tb-prof" style="padding-top:0">
+    <div class="tb-wrap tb-prof-in">
+      <div>
+        <span class="tb-pill">COMPANY PROFILE</span>
+        <h2 class="tb-h2 tb-scrolltext">公司概要</h2>
+      </div>
+      <dl class="tb-prof-dl tb-rv">
+        <div><dt>公司名稱</dt><dd>薪鼎企業有限公司<span>SENIOR DEED INDUSTRY CO., LTD.</span></dd></div>
+        <div><dt>品牌</dt><dd>薪鼎包裝 SENIOR DEED</dd></div>
+        <div><dt>成立</dt><dd>1995 年 10 月</dd></div>
+        <div><dt>負責人</dt><dd class="todo">［待補］</dd></div>
+        <div><dt>資本額</dt><dd class="todo">［待補］</dd></div>
+        <div><dt>員工人數</dt><dd class="todo">［待補］</dd></div>
+        <div><dt>營業項目</dt><dd>食品級塑膠熱成型容器、托盤、餐盒與禮盒內襯／公版紙盒、設計系列與提袋／塑膠與紙類客製開發、OEM／ODM</dd></div>
+        <div><dt>認證與稽核</dt><dd>ISO 22000、HACCP（2013 年取得）／Sedex、SMETA 社會責任稽核</dd></div>
+        <div><dt>廠區</dt><dd>台灣彰化<span class="todo">地址與廠區面積［待補］</span></dd></div>
+        <div><dt>電話</dt><dd>04-8532559</dd></div>
+        <div><dt>Email</dt><dd>info@shinding.com</dd></div>
+        <div><dt>國際站</dt><dd><a href="https://www.seniordeed.com/">seniordeed.com</a></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -663,7 +711,7 @@
   function split(el){ el.innerHTML = [...el.textContent].map(function(c){ return c === '|' ? '<br>' : '<span class="w">'+c+'</span>'; }).join(''); }
   var h1 = document.getElementById('tbH1'); split(h1);
   h1.querySelectorAll('.w').forEach(function(w,i){ setTimeout(function(){ w.classList.add('on'); }, 200 + i*45); });
-  document.querySelectorAll('.tb-scrolltext').forEach(split);
+  document.querySelectorAll('.tb-scrolltext').forEach(function(el){ el.classList.add('tb-rv'); });
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .2 });
   document.querySelectorAll('.tb-rv').forEach(function(el){ io.observe(el); });
   var why = document.getElementById('tbWhy'), cta = document.getElementById('tbCta');
