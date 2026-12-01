@@ -875,6 +875,28 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 .tb-why6t h3 { margin: 22px 0 8px; font-size: 20px; }
 .tb-why6t p { margin: 0; font-size: 14.5px; line-height: 1.85; color: var(--ink-soft); }
 @media (max-width: 960px) { .tb-why6p, .tb-why6t { grid-template-columns: 1fr; } .tb-why6p .tb-wp:nth-child(n) { margin-top: 0; } }
+
+/* HOW WE HELP 改版：階段 → 方案 一眼看懂 */
+.tb-help2 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; counter-reset: st; position: relative; }
+.tb-help2::before { content: ""; position: absolute; left: 4%; right: 4%; top: 46px; height: 2px; background: linear-gradient(90deg, var(--plastic-blue), var(--brand-purple)); z-index: 0; }
+.tb-help2 li { position: relative; z-index: 1; }
+.tb-help2 a { display: flex; flex-direction: column; height: 100%; border-radius: 22px; overflow: hidden; background: var(--white); text-decoration: none; color: var(--ink); box-shadow: 0 10px 30px rgba(8,59,116,.08); transition: translate .35s, box-shadow .35s; }
+.tb-help2 a:hover { translate: 0 -6px; box-shadow: 0 22px 44px rgba(8,59,116,.16); }
+.tb-help2 .lab { display: block; font: 700 11px var(--font-en); letter-spacing: .14em; margin-bottom: 8px; }
+.tb-help2 .stage { padding: 22px 26px 20px; background: var(--deep-blue); color: var(--white); }
+.tb-help2 .stage .lab { color: color-mix(in srgb, var(--white) 70%, transparent); }
+.tb-help2 .stage strong { font-size: clamp(20px, 1.9vw, 24px); }
+.tb-help2 li:nth-child(2) .stage { background: color-mix(in srgb, var(--deep-blue) 55%, var(--brand-purple)); }
+.tb-help2 li:nth-child(3) .stage { background: var(--brand-purple); }
+.tb-help2 .sol { position: relative; padding: 18px 26px; background: var(--purple-10); }
+.tb-help2 .sol::before { content: ""; position: absolute; left: 34px; top: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: transparent; }
+.tb-help2 .sol .lab { color: var(--brand-purple); }
+.tb-help2 .sol strong { font-size: 20px; color: var(--brand-purple); }
+.tb-help2 .bd { padding: 20px 26px 26px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.tb-help2 .bd b { font-size: 17px; color: var(--deep-blue); }
+.tb-help2 .bd p { margin: 0; line-height: 1.85; color: var(--ink-soft); font-size: 14.5px; }
+.tb-help2 .bd u { margin-top: auto; padding-top: 10px; text-decoration: none; font-weight: 700; color: var(--deep-blue); }
+@media (max-width: 960px) { .tb-help2 { grid-template-columns: 1fr; } .tb-help2::before { display: none; } }
 </style>
 <div class="tb">
   <p class="tb-note">這是「關於薪鼎」試作 B 版（五階段架構），用來跟 A 版 /try/blue/ 比較，不在選單裡。</p>
@@ -919,7 +941,19 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
   <section class="tb-sec tb-help-sec">
     <div class="tb-wrap">
       <div class="tb-sec-head"><span class="tb-stage">03 HOW WE HELP</span><br><span class="tb-pill">PACKAGING SOLUTIONS</span><h2 class="tb-h2 tb-scrolltext">不論品牌在哪個階段，<br>都有適合你的包裝方案。</h2></div>
-      <div class="tb-help"><a class="tb-rv" href="/collections/全部產品/"><small>01｜日常採購・新品試賣</small><b>想快速找到合適的包裝？</b><p>從近 500 款公版現貨中選擇，不必開模、不必從零設計，小量也能採購。</p><u>公版現貨採購 →</u></a><a class="tb-rv" href="/custom-paper/"><small>02｜品牌成長・包裝升級</small><b>想有自己的品牌包裝，又希望控制成本？</b><p>運用既有公版盒型，透過套版與品牌視覺設計，兼顧開發成本與品牌形象。</p><u>公版套版客製 →</u></a><a class="tb-rv" href="/contact/"><small>03｜品牌差異化・專屬開發</small><b>想打造市場上獨一無二的品牌包裝？</b><p>從品牌策略、包裝設計、結構開發到客製生產，依照商品與品牌需求規劃專屬方案。</p><u>品牌與包裝客製 →</u></a></div>
+      <ol class="tb-help2"><li class="tb-rv"><a href="/collections/全部產品/">
+          <div class="stage"><span class="lab">STAGE 01・品牌階段</span><strong>日常採購・新品試賣</strong></div>
+          <div class="sol"><span class="lab">對應方案</span><strong>公版現貨採購</strong></div>
+          <div class="bd"><b>想快速找到合適的包裝？</b><p>從近 500 款公版現貨中選擇，不必開模、不必從零設計，小量也能採購。</p><u>了解公版現貨採購 →</u></div>
+        </a></li><li class="tb-rv"><a href="/custom-paper/">
+          <div class="stage"><span class="lab">STAGE 02・品牌階段</span><strong>品牌成長・包裝升級</strong></div>
+          <div class="sol"><span class="lab">對應方案</span><strong>公版套版客製</strong></div>
+          <div class="bd"><b>想有自己的品牌包裝，又希望控制成本？</b><p>運用既有公版盒型，透過套版與品牌視覺設計，兼顧開發成本與品牌形象。</p><u>了解公版套版客製 →</u></div>
+        </a></li><li class="tb-rv"><a href="/contact/">
+          <div class="stage"><span class="lab">STAGE 03・品牌階段</span><strong>品牌差異化・專屬開發</strong></div>
+          <div class="sol"><span class="lab">對應方案</span><strong>品牌與包裝客製</strong></div>
+          <div class="bd"><b>想打造市場上獨一無二的品牌包裝？</b><p>從品牌策略、包裝設計、結構開發到客製生產，依照商品與品牌需求規劃專屬方案。</p><u>了解品牌與包裝客製 →</u></div>
+        </a></li></ol>
     </div>
   </section>
 
