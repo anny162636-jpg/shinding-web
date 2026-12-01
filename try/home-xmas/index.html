@@ -511,7 +511,7 @@ MANUFACTURER</p>
 </script>
 
 <style>
-.so { position: absolute; inset: 0; z-index: 6; transition: opacity .9s, visibility .9s; }
+.so { position: absolute; inset: 0; z-index: 4; transition: opacity .9s, visibility .9s; }
 .so.off { opacity: 0; visibility: hidden; }
 .so-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s, visibility 1s; background: var(--white); }
 .so-slide.on { opacity: 1; visibility: visible; }
@@ -520,7 +520,7 @@ MANUFACTURER</p>
 .so-slide::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, color-mix(in srgb, var(--white) 80%, transparent) 0%, color-mix(in srgb, var(--white) 45%, transparent) 30%, transparent 50%); }
 .so-tx { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; }
 .so-tx .wrap { width: 100%; }
-.so-box { max-width: min(420px, 36vw); padding: 32px 34px; border-radius: 22px; background: color-mix(in srgb, var(--white) 62%, transparent); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 20px 50px -30px color-mix(in srgb, var(--deep-blue) 60%, transparent); }
+.so-box { max-width: min(380px, 32vw); }
 .so-box > * { opacity: 0; transform: translateY(18px); transition: opacity .8s, transform .8s cubic-bezier(.2,.7,.2,1); }
 .so-slide.on .so-box > * { opacity: 1; transform: none; }
 .so-slide.on .so-box > :nth-child(2) { transition-delay: .12s; } .so-slide.on .so-box > :nth-child(3) { transition-delay: .24s; }
@@ -540,8 +540,26 @@ MANUFACTURER</p>
 .so-snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .so-snow i { position: absolute; top: -10px; border-radius: 50%; background: var(--white); box-shadow: 0 0 6px color-mix(in srgb, var(--white) 80%, transparent); animation: soFall linear infinite; }
 @keyframes soFall { to { transform: translate(var(--dx, 30px), 100vh); } }
+
+/* 主打圖本身已經排好字（設計好的整張 Banner）：season 填 art:true，就不疊文字，整張可點 */
+.so-art { position: absolute; inset: 0; z-index: 2; }
+.so-slide--art::before { display: none; }
+/* 季節版的數字列：跟 Banner 一起換。蓋在原本白色數字列的同一個位置，切回機台那張就換回原本的 */
+.theme-core .hx-stats { position: relative; }
+.so-dock { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 0 clamp(20px, 3vw, 40px); overflow: hidden; color: var(--white); background: var(--deep-blue); box-shadow: 0 20px 44px rgba(14, 36, 64, 0.18); transition: opacity .7s, visibility .7s; }
+.so-dock.off { opacity: 0; visibility: hidden; }
+.so-dock video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.so-dock::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 92%, transparent) 30%, color-mix(in srgb, var(--deep-blue) 60%, transparent)); }
+.so-dock > div { position: relative; z-index: 1; }
+.so-id small { display: block; font: 700 12px var(--font-en); letter-spacing: .2em; color: color-mix(in srgb, var(--white) 65%, transparent); }
+.so-id b { display: block; margin-top: 4px; font-size: 20px; }
+.so-id span { display: block; margin-top: 2px; font-size: 13px; color: color-mix(in srgb, var(--white) 75%, transparent); }
+.so-stats { display: flex; gap: clamp(24px, 4vw, 60px); }
+.so-stats b { display: block; font: 700 clamp(26px, 2.6vw, 38px)/1 var(--font-en); }
+.so-stats b small { font-size: .45em; margin-left: 2px; }
+.so-stats span { display: block; margin-top: 6px; font-size: 13px; color: color-mix(in srgb, var(--white) 75%, transparent); }
 /* 輪播控制：一直在最上層，兩種 Banner 都看得到 */
-.so-nav { position: absolute; z-index: 7; right: max(16px, calc((100vw - var(--container)) / 2 + 16px)); top: 22px; display: flex; align-items: center; gap: 10px; }
+.so-nav { position: absolute; z-index: 4; right: max(16px, calc((100vw - var(--container)) / 2 + 16px)); top: 22px; display: flex; align-items: center; gap: 10px; }
 .so-dot { position: relative; min-width: 96px; padding: 0 0 8px; border: 0; background: none; text-align: left; font: inherit; font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--ink) 55%, transparent); cursor: pointer; }
 .so-dot i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--ink) 18%, transparent); overflow: hidden; }
 .so-dot i::after { content: ""; position: absolute; inset: 0; background: var(--brand-purple); transform: scaleX(0); transform-origin: left; }
@@ -559,23 +577,26 @@ MANUFACTURER</p>
   .so-slide::before { background: linear-gradient(0deg, color-mix(in srgb, var(--white) 92%, transparent) 40%, transparent 75%); }
   .so-slide > img { object-position: 75% 0 !important; height: 55%; }
   .so-tx { align-items: flex-end; padding-bottom: 96px; }
-  .so-box { max-width: none; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+  .so-box { max-width: none; }
   .so-nav { top: auto; right: auto; left: 16px; bottom: calc(var(--dock, 64px) + 12px); }
   .so-h { font-size: 36px; }
   .so-btns a { padding: 12px 20px; }
 }
+@media (max-width: 760px) { .so-id { display: none; } .so-stats { width: 100%; justify-content: space-between; } .so-stats span { font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { .so-snow { display: none; } }
 </style>
 <div class="so" id="so" aria-roledescription="carousel" aria-label="本月主打">
   
   <div class="so-slide on">
-    <img src="/assets/img/c/291952459934.webp" alt="" fetchpriority="high">
+    <img src="/assets/img/c/291952459934.webp" alt="聖誕系列" fetchpriority="high">
+    
     <div class="so-snow" aria-hidden="true"></div>
     <div class="so-tx"><div class="wrap"><div class="so-box">
       <span class="so-k">本月主打</span><span class="so-en">CHRISTMAS COLLECTION</span>
       <h2 class="so-h">聖誕系列</h2><p class="so-p">掌握當季銷售商機，提前準備合適的食品包裝。</p>
       <div class="so-btns"><a class="so-b1" href="/collections/聖誕盒系列/">看聖誕系列 →</a><a class="so-b2" href="#promo">本季包裝精選 <i>↓</i></a></div>
     </div></div></div>
+    
   </div>
   
 </div>
@@ -584,11 +605,17 @@ MANUFACTURER</p>
   <button type="button" class="so-dot on"><span>聖誕主打</span><i></i></button><button type="button" class="so-dot"><span>薪鼎製造</span><i></i></button>
   <button type="button" class="so-arr" data-d="1" aria-label="下一張">›</button>
 </div>
+<div class="so-dock" id="soDock">
+  <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-banner-poster.jpg" aria-hidden="true"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
+  <div class="so-id"><small>SINCE 1995</small><b>食品包裝製造專家</b><span>塑膠容器・外帶包裝・客製紙盒</span></div>
+  <div class="so-stats"><div><b>31<small>年</small></b><span>包裝製造經驗</span></div><div><b>10,000<small>+</small></b><span>服務客戶</span></div><div><b>95<small>%</small></b><span>準時交貨</span></div></div>
+</div>
 <script>
 (function(){
   var hx = document.getElementById('hx'), so = document.getElementById('so'), nav = document.getElementById('soNav');
   if (!hx || !so) return;
   hx.appendChild(so); hx.appendChild(nav);
+  var dock = document.getElementById('soDock'), stats = document.querySelector('.hx-stats'); if (stats && dock) stats.appendChild(dock);
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
   var slides = so.querySelectorAll('.so-slide'), dots = nav.querySelectorAll('.so-dot'), n = dots.length, k = 0, t, t0 = 0;
   var dur = (parseFloat(nav.style.getPropertyValue('--dur')) || 8) * 1000, left = dur;
@@ -598,7 +625,7 @@ MANUFACTURER</p>
     k = (i + n) % n;
     var core = k >= slides.length;
     slides.forEach(function(s, j){ s.classList.toggle('on', j === k); });
-    so.classList.toggle('off', core); nav.classList.toggle('so-dark', core);
+    so.classList.toggle('off', core); nav.classList.toggle('so-dark', core); if (dock) dock.classList.toggle('off', core);
     dots.forEach(function(d, j){ d.classList.remove('on'); void d.offsetWidth; d.classList.toggle('on', j === k); });
     if (core) replayCore();
     left = dur; arm();

@@ -657,7 +657,7 @@ a.card:hover { border-color: var(--accent); }
 @property --hs { syntax: "<number>"; inherits: true; initial-value: 1; }
 .theme-core .hx-c { --d: 0.9s; --tone: #1e4d81; --bw: clamp(220px, min(30vw, 46svh), 460px); --bx: 76%; --by: 44%; --hs: 0; --sy: 0px; --dock: 64px;
   --hole: radial-gradient(ellipse calc(var(--bw) * 0.47 * var(--hs)) calc(var(--bw) * 0.31 * var(--hs)) at var(--bx) var(--by), transparent 0, transparent 62%, #000 100%);
-  overflow: hidden; background: #0e2440; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--chamfer) * 1.6), calc(100% - var(--chamfer) * 1.6) 100%, 0 100%); transition: --hs 0.9s var(--press); }
+  overflow: hidden; background: #0e2440; transition: --hs 0.9s var(--press); }
 /* 已否決：包裝後面開一個洞讓原色產線透出來、滑過數字時洞變大（在全透明的盒子上效果不好）。平常整片影片都壓色。 */
 .theme-core .hx-c-media { position: absolute; inset: 0; }
 .theme-core .hx-c-tone { position: absolute; inset: 0; background: var(--tone); mix-blend-mode: color; -webkit-mask: var(--hole); mask: var(--hole); }
@@ -732,7 +732,7 @@ a.card:hover { border-color: var(--accent); }
 .theme-core .hx-dock { position: relative; z-index: 5; margin-top: -64px; padding-bottom: 20px; }
 .theme-core .hx-certs { padding-bottom: clamp(40px, 5vw, 72px); background: var(--white); }
 .theme-core .hx-certs .certs { margin-top: 0; }
-.theme-core .hx-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--white); border-top: 3px solid var(--ink-strong); box-shadow: 0 20px 44px rgba(14, 36, 64, 0.12); }
+.theme-core .hx-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--white); box-shadow: 0 20px 44px rgba(14, 36, 64, 0.12); }
 .theme-core .hx-stat { display: grid; gap: 4px; padding: clamp(14px, 1.6vw, 22px) clamp(16px, 2.6vw, 36px); border: 0; border-left: 1px solid var(--line); background: none; color: var(--ink); font: inherit; text-align: left; cursor: default; transition: background 0.3s, color 0.3s; } /* 游標不變手指：這三格滑過只會聯動 Banner，點了不會去別頁。之後要連到內頁再改成連結。 */
 .theme-core .hx-stat:first-child { border-left: 0; }
 .theme-core .hx-stat .stat-num i { font-style: normal; }
