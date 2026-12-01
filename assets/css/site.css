@@ -1519,3 +1519,9 @@ html.lb-lock { overflow: hidden; }
   .ab-intro-in { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .ab-cover-bg, .ab-cover-word span, .ab-cover-word::after { animation: none; } }
+
+/* 2026-12-01 hover 修正：第二張圖原本用 multiply 疊在第一張上，黑底塑膠圖會互乘變暗。滑過時把第一張淡出，第二張只跟底色混合。 */
+.oc-img img:not(.oc-alt) { transition: opacity .28s cubic-bezier(.4, 0, .2, 1); }
+@media (hover: hover) and (min-width: 961px) {
+  .oc-card:hover .oc-img:has(.oc-alt) img:not(.oc-alt), .oc-card:focus-visible .oc-img:has(.oc-alt) img:not(.oc-alt) { opacity: 0; }
+}
