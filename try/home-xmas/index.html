@@ -563,6 +563,10 @@ MANUFACTURER</p>
 .so-stats b { display: block; font: 700 clamp(26px, 2.6vw, 38px)/1 var(--font-en); }
 .so-stats b small { font-size: .45em; margin-left: 2px; }
 .so-stats span { display: block; margin-top: 6px; font-size: 13px; color: color-mix(in srgb, var(--white) 75%, transparent); }
+/* credits 條：深灰（2026-12-01 試色，原本深藍） */
+.so-dock--cred { background: var(--ink); }
+.so-dock--cred video { opacity: .28; filter: grayscale(1); }
+.so-dock--cred::after { background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 94%, transparent) 30%, color-mix(in srgb, var(--ink) 72%, transparent)); }
 .so-dock:not(.so-dock--cred) { padding: 0; gap: 0; justify-content: stretch; }
 .so-it { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 14px; height: 100%; padding: 0 clamp(16px, 2vw, 28px); color: var(--white); text-decoration: none; border-left: 1px solid rgba(255,255,255,.16); transition: background .3s; }
 .so-it:first-of-type { border-left: 0; }
