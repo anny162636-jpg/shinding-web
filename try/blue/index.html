@@ -648,6 +648,7 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 .tb-ps b { display: block; margin-top: 12px; font-size: 16px; }
 .tb-ps small { font-size: 13px; color: rgba(255,255,255,.7); }
 .tb-center { text-align: center; margin: 40px 0 0; }
+.tb-plastic .tb-center { text-align: left; }
 .tb-plastic .tb-pill--glass { color: var(--white); }
 .tb-paper-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 .tb-paper-p { margin: 16px 0 0; line-height: 1.9; color: var(--ink-soft); }
@@ -683,6 +684,12 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 .tb-quote figcaption { font-size: 14px; color: var(--ink-soft); }
 .tb-quote figcaption b { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--deep-blue); color: var(--white); font-family: var(--font-en); margin-right: 10px; }
 @media (max-width: 960px) { .tb-review-in { grid-template-columns: 1fr; } }
+
+.tb-docs { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 980px; margin-inline: auto; gap: 32px; }
+.tb-doc { overflow: hidden; display: block; }
+.tb-doc img { width: 100%; height: 100%; object-fit: cover; opacity: 1; display: block; }
+.tb-docs small { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+@media (max-width: 960px) { .tb-docs { grid-template-columns: 1fr 1fr; } }
 </style>
 
 <div class="tb">
@@ -758,7 +765,6 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
         </div>
         <ol class="tb-plastic-pts"><li class="tb-rv"><b>食品級材料</b><span>OPS、PET、PP、PS，依透明度、耐熱性、結構強度與成本建議合適的材料。</span></li><li class="tb-rv"><b>自扣式與上下蓋</b><span>自扣式一壓就扣緊、不用訂書針；上下蓋好開好拿，依產品與門市需求選擇。</span></li><li class="tb-rv"><b>模具到量產</b><span>自有模具開發與產線，從打樣、開模到量產交付，在台灣完成。</span></li></ol>
       </div>
-      <div class="tb-pseries"><a class="tb-ps tb-rv" href="/collections/專業烘焙系列/"><span class="tb-ps-img"><img src="/assets/img/p/8768740655262/2.webp" alt="烘焙系列" loading="lazy"></span><b>烘焙系列</b><small>蛋糕、切片蛋糕、三明治</small></a><a class="tb-ps tb-rv" href="/collections/塑膠中秋系列/"><span class="tb-ps-img"><img src="/assets/img/p/7040960069790/2.webp" alt="中秋系列" loading="lazy"></span><b>中秋系列</b><small>蛋黃酥、月餅、鳳梨酥</small></a><a class="tb-ps tb-rv" href="/collections/萬用盒系列/"><span class="tb-ps-img"><img src="/assets/img/p/7022640660638/2.webp" alt="萬用盒系列" loading="lazy"></span><b>萬用盒系列</b><small>萬用、拜拜</small></a><a class="tb-ps tb-rv" href="/collections/蔬果盒系列/"><span class="tb-ps-img"><img src="/assets/img/p/7034382516382/2.webp" alt="蔬果盒系列" loading="lazy"></span><b>蔬果盒系列</b><small>水果拼盤</small></a><a class="tb-ps tb-rv" href="/collections/壽司盒系列/"><span class="tb-ps-img"><img src="/assets/img/p/7008510017694/2.webp" alt="壽司盒系列" loading="lazy"></span><b>壽司盒系列</b><small>壽司、烤魚、定食</small></a><a class="tb-ps tb-rv" href="/collections/外燴盒系列/"><span class="tb-ps-img"><img src="/assets/img/p/8735845056670/2.webp" alt="外燴盒系列" loading="lazy"></span><b>外燴盒系列</b><small>拼盤、小點心、料理</small></a><a class="tb-ps tb-rv" href="/collections/生鮮托盤系列/"><span class="tb-ps-img"><img src="/assets/img/p/7393341669534/2.webp" alt="生鮮托盤系列" loading="lazy"></span><b>生鮮托盤系列</b><small>海鮮、肉品、蔬果</small></a><a class="tb-ps tb-rv" href="/collections/li-he-nei-chen-zhuan-qu/"><span class="tb-ps-img"><img src="/assets/img/p/7031351148702/2.webp" alt="禮盒內襯系列" loading="lazy"></span><b>禮盒內襯系列</b><small>6 規到 20 規禮盒內襯</small></a></div>
       <p class="tb-center"><a class="tb-btn" href="/collections/complete-range-of-plastic-packaging/">看全部塑膠包裝 <i>→</i></a></p>
     </div>
   </section>
@@ -788,7 +794,11 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
       </div>
     </div>
     <div class="tb-wrap">
-      <ul class="tb-docs"><li class="tb-rv"><span class="tb-doc"><img src="/assets/img/about/cert-01_ISO-22000-trim.webp" alt=""><em>證書掃描檔待補</em></span><b>ISO 22000</b></li><li class="tb-rv"><span class="tb-doc"><img src="/assets/img/about/cert-02_HACCP-trim.webp" alt=""><em>證書掃描檔待補</em></span><b>HACCP</b></li><li class="tb-rv"><span class="tb-doc"><img src="/assets/img/about/cert-03_SEDEX-trim.webp" alt=""><em>證書掃描檔待補</em></span><b>Sedex</b></li><li class="tb-rv"><span class="tb-doc"><img src="/assets/img/about/cert-04_SMETA-trim.webp" alt=""><em>證書掃描檔待補</em></span><b>SMETA</b></li></ul>
+      <ul class="tb-docs">
+        <li class="tb-rv"><span class="tb-doc"><img src="/assets/img/about/cert-doc-iso22000.webp" alt="薪鼎 ISO 22000:2018 驗證證書" loading="lazy"></span><b>ISO 22000:2018</b><small>法標國際 AFNOR 驗證・2013 年起取得・有效至 2028</small></li>
+        <li class="tb-rv"><span class="tb-doc"><img src="/assets/img/about/cert-doc-haccp.webp" alt="薪鼎 HACCP 驗證證書" loading="lazy"></span><b>HACCP</b><small>法標國際 AFNOR 驗證・2013 年起取得・有效至 2028</small></li>
+        <li class="tb-rv"><span class="tb-doc"><img src="/assets/img/about/cert-doc-smeta.webp" alt="Sedex SMETA 社會責任稽核報告" loading="lazy"></span><b>Sedex／SMETA</b><small>2-Pillar 社會責任稽核・Intertek 執行・2025 年 9 月</small></li>
+      </ul>
     </div>
   </section>
 
