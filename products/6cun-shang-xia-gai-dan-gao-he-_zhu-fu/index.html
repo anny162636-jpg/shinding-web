@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>(下單生產) 6吋(大)上下蓋生日蛋糕盒_祝福 | 薪鼎包裝｜薪鼎包裝</title>
+<title>薪鼎包裝 SENIOR DEED</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="薪鼎包裝 (下單生產) 6吋(大)上下蓋生日蛋糕盒_祝福">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,59 @@
 </head>
 <body>
 
-<div class="page theme-core" data-division="brand" data-nav="1">
+<div class="intro" id="intro" aria-hidden="true" data-mode="always" data-style="deep">
+  <div class="intro-stack">
+    <svg class="intro-box" viewBox="0 0 120 96" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <g class="intro-box-spark"><path d="M60 6v9"/><path d="M40 12l4 7"/><path d="M80 12l-4 7"/></g>
+      <g class="intro-box-body">
+        <g class="intro-box-lid"><path pathLength="1" d="M20 47l7-17a7 7 0 0 1 6.500-4.500h53a7 7 0 0 1 6.500 4.500l7 17"/><path pathLength="1" d="M42 33v8M60 33v8M78 33v8"/></g>
+        <rect pathLength="1" x="15" y="47" width="90" height="8" rx="4"/>
+        <path pathLength="1" d="M22 55l6 28a7 7 0 0 0 7 5.500h50a7 7 0 0 0 7-5.500l6-28"/>
+        <g class="intro-box-face"><circle cx="50" cy="68" r="2.600" fill="#fff" stroke="none"/><circle cx="70" cy="68" r="2.600" fill="#fff" stroke="none"/><path d="M54.500 75q5.500 5 11 0"/></g>
+      </g>
+    </svg>
+    <div class="intro-logo"><i class="p e"></i><i class="p c1"></i><i class="p c2"></i><i class="p c3"></i><i class="p c4"></i><i class="p en"></i></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var el = document.getElementById("intro"), root = document.documentElement, seen = false, tpl = el.outerHTML;
+  try { seen = sessionStorage.getItem("sd-intro") === "1"; } catch (e) {}
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function go() { root.classList.remove("hero-wait"); root.classList.add("hero-go"); }
+  function play(node) {
+    function done() {
+      if (!node.parentNode) return;
+      node.remove(); root.classList.remove("intro-lock"); go();
+      try { sessionStorage.setItem("sd-intro", "1"); } catch (e) {}
+    }
+    root.classList.add("intro-lock");
+    node.addEventListener("animationstart", function (e) { if (e.animationName === "intro-leave") go(); });
+    node.addEventListener("animationend", function (e) { if (e.animationName === "intro-leave") done(); });
+    node.addEventListener("click", done);
+    setTimeout(done, 6500);
+    node.classList.add("is-playing");
+  }
+  var picker = document.getElementById("introPicker");
+  if (picker) picker.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var old = document.getElementById("intro"); if (old) old.remove();
+    var box = document.createElement("div"); box.innerHTML = tpl; var node = box.firstElementChild;
+    node.setAttribute("data-style", b.getAttribute("data-style")); document.body.appendChild(node); play(node);
+  });
+  if (reduce) { el.remove(); return; }
+  root.classList.add("hero-wait");
+  if (el.getAttribute("data-mode") === "session" && seen) { el.remove(); requestAnimationFrame(go); return; }
+  /* 進站動畫播完要停在頁面最上面：重新整理時瀏覽器會記住上次捲到哪裡，動畫蓋著看不到，打開就會在第二屏。這裡關掉那個記憶並捲回頂端。 */
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  window.scrollTo(0, 0);
+  el.addEventListener("animationstart", function (e) { if (e.animationName === "intro-leave") window.scrollTo(0, 0); });
+  play(el);
+})();
+</script>
+
+<div class="page theme-core" data-division="brand" data-nav="1" data-bar="1">
 <div class="announce"><div class="wrap"><span>聖誕包裝系列開放訂購｜索樣、報價與訂購請洽官方 LINE</span></div></div>
 <header class="header">
   <div class="wrap topbar">

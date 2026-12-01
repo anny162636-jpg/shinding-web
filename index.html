@@ -510,98 +510,218 @@ MANUFACTURER</p>
 })();
 </script>
 
+<style>
+/* 首頁（2026-12-01）：Banner 以下依 GPT 首頁架構 */
+.hm { font-family: var(--font-zh); color: var(--ink); --hm-tint: color-mix(in srgb, var(--deep-blue) 6%, var(--white)); }
+.hm-sec { padding-block: clamp(64px, 8vw, 112px); }
+.hm-sec--tint { background: var(--hm-tint); }
+.hm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: clamp(28px, 3.5vw, 44px); }
+.hm-head > div { max-width: 720px; }
+.hm-en { display: block; font: 700 12px var(--font-en); letter-spacing: .16em; color: var(--brand-purple); margin-bottom: 10px; }
+.hm-h2 { margin: 0; font-size: clamp(26px, 3vw, 40px); line-height: 1.3; text-wrap: balance; }
+.hm-lead { margin: 12px 0 0; color: var(--ink-soft); line-height: 1.9; }
+.hm-more { font-weight: 700; color: var(--deep-blue); text-decoration: none; white-space: nowrap; }
+.hm-more:hover { color: var(--brand-purple); }
+/* 02 快速分類 */
+.hm-cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 14px; }
+.hm-cats a { display: block; text-align: center; text-decoration: none; color: var(--ink); }
+.hm-cats .im { display: block; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: color-mix(in srgb, var(--ink) 5%, var(--white)); transition: transform .35s, box-shadow .35s; }
+.hm-cats img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.hm-cats a:hover .im { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(8,59,116,.14); }
+.hm-cats b { display: block; margin-top: 12px; font-size: 15px; }
+.hm-cats a:hover b { color: var(--brand-purple); }
+/* 03 本季精選 */
+.hm-tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+.hm-tabs button { font: inherit; font-size: 14px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; }
+.hm-tabs button[aria-pressed="true"] { background: var(--deep-blue); border-color: var(--deep-blue); color: var(--white); }
+.hm-picks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 22px; }
+.hm-picks li[hidden] { display: none; }
+.hm-picks a { display: block; text-decoration: none; color: var(--ink); }
+.hm-picks .im { position: relative; display: block; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: color-mix(in srgb, var(--ink) 5%, var(--white)); }
+.hm-picks img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform .5s; }
+.hm-picks a:hover img { transform: scale(1.04); }
+.hm-picks .tag { position: absolute; left: 10px; top: 10px; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--white); color: var(--deep-blue); font-weight: 700; }
+.hm-picks b { display: block; margin-top: 14px; font-size: 16px; line-height: 1.4; }
+.hm-picks small { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-soft); }
+.hm-center { text-align: center; margin-top: 36px; }
+/* 04 新品 */
+.hm-new { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 22px; }
+.hm-new a { position: relative; display: block; border-radius: 22px; overflow: hidden; min-height: 360px; color: var(--white); text-decoration: none; background: var(--deep-blue); }
+.hm-new img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.hm-new a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--deep-blue) 85%, transparent)); }
+.hm-new a:hover img { transform: scale(1.05); }
+.hm-new .t { position: absolute; left: 24px; right: 24px; bottom: 22px; z-index: 1; }
+.hm-new b { display: block; font-size: 22px; }
+.hm-new span { display: inline-block; margin-top: 8px; font-weight: 700; font-size: 14px; }
+/* 05 三大專業 */
+.hm-exp { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
+.hm-exp a { display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: var(--white); border: 1px solid var(--line); text-decoration: none; color: inherit; transition: translate .35s, box-shadow .35s; }
+.hm-exp a:hover { translate: 0 -6px; box-shadow: 0 22px 44px rgba(8,59,116,.14); }
+.hm-exp figure { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; }
+.hm-exp figure img { width: 100%; height: 100%; object-fit: cover; }
+.hm-exp .bd { padding: 20px 24px 24px; }
+.hm-exp b { display: block; font-size: 22px; color: var(--deep-blue); }
+.hm-exp span { display: block; margin-top: 8px; color: var(--ink-soft); font-size: 14.5px; }
+.hm-sols { margin-top: 28px; border-radius: 22px; background: var(--hm-tint); padding: clamp(22px, 3vw, 34px); }
+.hm-sols h3 { margin: 0 0 20px; font-size: 18px; }
+.hm-sols ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+.hm-sols li b { display: block; color: var(--deep-blue); font-size: 17px; }
+.hm-sols li em { display: block; margin: 4px 0 8px; font-style: normal; font-weight: 700; color: var(--brand-purple); font-size: 14px; }
+.hm-sols li a { font-weight: 700; color: var(--deep-blue); text-decoration: none; font-size: 14px; }
+/* 06 紙塑配對 */
+.hm-match { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.hm-match-vis { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; }
+.hm-match-vis figure { margin: 0; aspect-ratio: 1; border-radius: 20px; overflow: hidden; background: var(--white); box-shadow: 0 14px 34px rgba(8,59,116,.10); }
+.hm-match-vis img { width: 100%; height: 100%; object-fit: contain; }
+.hm-match-vis i { font-style: normal; font: 600 34px var(--font-en); color: var(--brand-purple); }
+.hm-big { font: 700 clamp(56px, 7vw, 92px)/1 var(--font-en); color: var(--deep-blue); }
+.hm-big small { font: 700 24px var(--font-zh); margin-left: 6px; }
+.hm-match h2 { margin: 14px 0 0; }
+.hm-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; padding: 14px 24px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-weight: 700; text-decoration: none; transition: background .25s; }
+.hm-btn:hover { background: var(--deep-purple); }
+/* 07 依產業 */
+.hm-inds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+.hm-inds a { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; color: var(--white); text-decoration: none; }
+.hm-inds img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.hm-inds a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--deep-blue) 80%, transparent)); }
+.hm-inds a:hover img { transform: scale(1.06); }
+.hm-inds b { position: absolute; left: 20px; bottom: 18px; z-index: 1; font-size: 20px; }
+.hm-inds b::after { content: " →"; opacity: 0; transition: opacity .3s; }
+.hm-inds a:hover b::after { opacity: 1; }
+/* 08 設計案例 */
+.hm-cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
+.hm-cases a { display: block; text-decoration: none; color: var(--ink); }
+.hm-cases .im { display: block; aspect-ratio: 1; border-radius: 18px; overflow: hidden; }
+.hm-cases img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.hm-cases a:hover img { transform: scale(1.05); }
+.hm-cases b { display: block; margin-top: 14px; font-size: 19px; }
+.hm-cases small { color: var(--ink-soft); }
+/* 09 為什麼 */
+.hm-why { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; border-top: 1px solid var(--line); }
+.hm-why li { padding: 26px 26px 28px 0; border-bottom: 1px solid var(--line); }
+.hm-why li:not(:nth-child(3n+1)) { padding-left: 26px; border-left: 1px solid var(--line); }
+.hm-why small { font: 700 11px var(--font-en); letter-spacing: .14em; color: var(--brand-purple); }
+.hm-why b { display: block; margin: 8px 0 6px; font-size: 19px; color: var(--deep-blue); }
+.hm-why p { margin: 0; color: var(--ink-soft); line-height: 1.8; font-size: 14.5px; }
+/* 10 企業實力 */
+.hm-about { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.hm-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+.hm-stats div { border-radius: 20px; background: var(--white); padding: 24px 22px; box-shadow: 0 10px 30px rgba(8,59,116,.08); }
+.hm-stats b { display: block; font: 700 clamp(24px, 2.4vw, 34px)/1.1 var(--font-en); color: var(--deep-blue); white-space: nowrap; }
+.hm-stats span { display: block; margin-top: 8px; color: var(--ink-soft); font-size: 14px; }
+@media (max-width: 960px) {
+  .hm-cats { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .hm-picks { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .hm-new, .hm-exp, .hm-sols ul, .hm-match, .hm-cases, .hm-about, .hm-why { grid-template-columns: 1fr; }
+  .hm-inds { grid-template-columns: 1fr 1fr; }
+  .hm-why li, .hm-why li:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+}
+</style>
+<div class="hm">
 
+  
+  <section class="hm-sec">
+    <div class="wrap">
+      <div class="hm-head"><div><span class="hm-en">FIND YOUR PACKAGING</span><h2 class="hm-h2">快速找到你需要的包裝</h2></div></div>
+      <ul class="hm-cats"><li><a href="/collections/萬用盒系列/"><span class="im"><img src="/assets/img/home/cat-0.webp" alt="塑膠嵌盒" loading="lazy"></span><b>塑膠嵌盒</b></a></li><li><a href="/collections/專業烘焙系列/"><span class="im"><img src="/assets/img/home/cat-1.webp" alt="蛋糕甜點盒" loading="lazy"></span><b>蛋糕甜點盒</b></a></li><li><a href="/collections/li-he-nei-chen-zhuan-qu/"><span class="im"><img src="/assets/img/home/cat-2.webp" alt="塑膠內襯" loading="lazy"></span><b>塑膠內襯</b></a></li><li><a href="/collections/外燴盒系列/"><span class="im"><img src="/assets/img/home/cat-3.webp" alt="餐飲外燴盒" loading="lazy"></span><b>餐飲外燴盒</b></a></li><li><a href="/collections/紙盒包裝全系列/"><span class="im"><img src="/assets/img/home/cat-4.webp" alt="公版彩盒" loading="lazy"></span><b>公版彩盒</b></a></li><li><a href="/paper/spec/gift/"><span class="im"><img src="/assets/img/home/cat-5.webp" alt="伴手禮盒" loading="lazy"></span><b>伴手禮盒</b></a></li><li><a href="/paper/spec/christmas/"><span class="im"><img src="/assets/img/home/cat-6.webp" alt="節慶包裝" loading="lazy"></span><b>節慶包裝</b></a></li><li><a href="/paper/spec/bags/"><span class="im"><img src="/assets/img/home/cat-7.webp" alt="紙袋提袋" loading="lazy"></span><b>紙袋提袋</b></a></li></ul>
+    </div>
+  </section>
 
+  
+  <section class="hm-sec hm-sec--tint" id="promo">
+    <div class="wrap">
+      <div class="hm-head"><div><span class="hm-en">SEASONAL PICKS</span><h2 class="hm-h2">本季包裝精選</h2><p class="hm-lead">掌握當季銷售商機，提前準備合適的食品包裝。</p></div><a class="hm-more" href="/paper/spec/christmas/">探索全部 →</a></div>
+      <div class="hm-tabs" role="group" aria-label="篩選精選商品"><button type="button" data-f="all" aria-pressed="true">全部精選</button><button type="button" data-f="plastic" aria-pressed="false">塑膠容器</button><button type="button" data-f="paper" aria-pressed="false">紙盒包裝</button></div>
+      <ul class="hm-picks" id="hmPicks"><li data-k="paper"><a href="/products/6k手提點心盒_聖誕祈願-食品級/"><span class="im"><img src="/assets/img/home/pick-7535999320222.webp" alt="6K手提點心盒_聖誕祈願 (食品級)" loading="lazy"><span class="tag">現貨</span></span><b>6K手提點心盒_聖誕祈願</b><small>內徑 214×117×89 mm</small></a></li><li data-k="plastic"><a href="/products/sd-z66_catering-trays/"><span class="im"><img src="/assets/img/home/pick-7006035706014.webp" alt="SD-Z66" loading="lazy"><span class="tag">現貨</span></span><b>SD-Z66</b><small>6格圓形盤</small></a></li><li data-k="paper"><a href="/products/4kshou-ti-dian-xin-he-_sheng-dan-qiu-qiu-1/"><span class="im"><img src="/assets/img/home/pick-7367269089438.webp" alt="4K手提點心盒_跑跑聖誕" loading="lazy"><span class="tag">現貨</span></span><b>4K手提點心盒_跑跑聖誕</b><small>內徑 238×151×88 mm</small></a></li><li data-k="plastic"><a href="/products/sd-b3001_bakery-container/"><span class="im"><img src="/assets/img/home/pick-7017404661918.webp" alt="SD-B3001" loading="lazy"><span class="tag">現貨</span></span><b>SD-B3001</b><small>三角盒-嵌合式・內徑 113×74×60 mm</small></a></li><li data-k="paper"><a href="/products/_/"><span class="im"><img src="/assets/img/home/pick-7005897162910.webp" alt="聖誕禮盒_雪橇盒" loading="lazy"><span class="tag">現貨</span></span><b>聖誕禮盒_雪橇盒</b><small>內徑 100×100×112 mm</small></a></li><li data-k="plastic"><a href="/products/sd-s40_catering-trays/"><span class="im"><img src="/assets/img/home/pick-7006043537566.webp" alt="SD-S40" loading="lazy"><span class="tag">現貨</span></span><b>SD-S40</b><small>四方盒・內徑 180×180×70 mm</small></a></li><li data-k="paper"><a href="/products/bing-gan-he-sheng-dan-qi-ji/"><span class="im"><img src="/assets/img/home/pick-7004120121502.webp" alt="洋菓子餅乾盒-聖誕奇蹟" loading="lazy"><span class="tag">現貨</span></span><b>洋菓子餅乾盒-聖誕奇蹟</b><small>內徑 98×57×150 mm</small></a></li><li data-k="plastic"><a href="/products/sd-041_bakery-container/"><span class="im"><img src="/assets/img/home/pick-7014676660382.webp" alt="SD-041" loading="lazy"><span class="tag">現貨</span></span><b>SD-041</b><small>虎皮捲盒(白底)-嵌合式・內徑 200×105×80 mm</small></a></li></ul>
+      <p class="hm-center"><a class="hm-more" href="/paper/spec/christmas/">查看更多當季包裝 →</a></p>
+    </div>
+  </section>
 
-<section class="promo" id="promo" aria-label="紙類節慶">
-  <div class="wrap">
-    <div class="promo-plate">
-      <div class="promo-copy">
-        <p class="promo-over">PAPER PACKAGING<span>紙類節慶</span></p>
-        <h2 class="promo-title">聖誕包裝系列開放訂購</h2>
-        <p class="promo-text">索樣、報價與訂購請洽官方 LINE</p>
-        <div class="btn-row"><a class="btn" href="#line">LINE 洽詢</a><a class="btn btn--ghost" href="/paper/">看公版紙盒</a></div>
+  
+  <section class="hm-sec">
+    <div class="wrap">
+      <div class="hm-head"><div><span class="hm-en">NEW ARRIVALS</span><h2 class="hm-h2">包裝新選擇，為商品創造新可能。</h2></div></div>
+      <div class="hm-new">
+        <a href="/collections/星辰系列/"><img src="/assets/img/c/292690362526.webp" alt="星辰系列" loading="lazy"><span class="t"><b>星辰系列</b><span>探索系列 →</span></span></a>
+        <a href="/collections/暮光系列/"><img src="/assets/img/c/292690264222.webp" alt="暮光系列" loading="lazy"><span class="t"><b>暮光系列</b><span>探索系列 →</span></span></a>
+        <a href="/collections/星夢系列/"><img src="/assets/img/c/304796106910.webp" alt="星夢系列" loading="lazy"><span class="t"><b>星夢系列</b><span>探索系列 →</span></span></a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="overline">Fully automated</p>
-      <h2 class="h2">全自動化帶來的四件事</h2>
+  
+  <section class="hm-sec hm-sec--tint">
+    <div class="wrap">
+      <div class="hm-head"><div><span class="hm-en">OUR EXPERTISE</span><h2 class="hm-h2">從包裝製造到品牌設計，一站整合。</h2></div></div>
+      <div class="hm-exp">
+        <a href="/collections/complete-range-of-plastic-packaging/"><figure><img src="/assets/img/about/catalog-plastic-crop.webp" alt="食品塑膠容器" loading="lazy"></figure><div class="bd"><b>食品塑膠容器</b><span>公版容器・內襯・客製開模</span></div></a>
+        <a href="/collections/紙盒包裝全系列/"><figure><img src="/assets/img/c/292690428062.webp" alt="公版與客製紙盒" loading="lazy"></figure><div class="bd"><b>公版與客製紙盒</b><span>公版彩盒・套版・專屬客製</span></div></a>
+        <a href="/cases/"><figure><img src="/assets/img/about/case-mijiou.webp" alt="品牌與包裝設計" loading="lazy"></figure><div class="bd"><b>品牌與包裝設計</b><span>品牌識別・包裝設計・生產整合</span></div></a>
+      </div>
+      <div class="hm-sols"><h3>依據你的預算與包裝需求，提供三種服務方式</h3><ul><li><b>公版現貨採購</b><em>快速選購・小量也能買</em><a href="/collections/全部產品/">了解公版現貨 →</a></li><li><b>公版套版客製</b><em>控制成本・建立品牌識別</em><a href="/custom-paper/">了解套版客製 →</a></li><li><b>專屬包裝客製</b><em>量身開發・創造品牌差異</em><a href="/contact/">了解專屬客製 →</a></li></ul></div>
     </div>
-    <div class="grid grid--4">
-      <div class="feature"><img src="/assets/img/icons/sd-icon-quality-circle.svg" alt="" width="64" height="64"><h3>品質穩定</h3><p>每一批規格一致，不受人為差異影響。</p></div>
-      <div class="feature"><img src="/assets/img/icons/sd-icon-ontime-circle.svg" alt="" width="64" height="64"><h3>交期可靠</h3><p>產能穩定可預期，出貨時間抓得準。</p></div>
-      <div class="feature"><img src="/assets/img/icons/sd-icon-certified-circle.svg" alt="" width="64" height="64"><h3>食品安全</h3><p>減少人手接觸，降低污染風險。</p></div>
-      <div class="feature"><img src="/assets/img/icons/sd-icon-factory-circle.svg" alt="" width="64" height="64"><h3>成本優勢</h3><p>製程效率提升，價格更有競爭力。</p></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="section section--dark">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="overline">Industries we serve</p>
-      <h2 class="h2">服務產業</h2>
-      <p class="muted">從機上餐點到街角的烘焙坊，都用得到薪鼎的包裝。</p>
-    </div>
-    <ul class="industries"><li>航空餐飲</li><li>連鎖烘焙</li><li>超市生鮮</li><li>日式餐飲</li><li>伴手禮品牌</li><li>食品加工</li></ul>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="overline">Seasonal</p>
-      <h2 class="h2">聖誕包裝</h2>
-      <p class="lead">本季檔期主打。這一區的版型固定，每季只換主視覺、商品與連結。</p>
-    </div>
-    <div class="split">
-      <figure class="ph ph--wide">檔期主視覺</figure>
-      <div class="grid grid--2">
-        <figure class="ph ph--square">檔期商品 1</figure>
-        <figure class="ph ph--square">檔期商品 2</figure>
-        <figure class="ph ph--square">檔期商品 3</figure>
-        <figure class="ph ph--square">檔期商品 4</figure>
+  
+  <section class="hm-sec">
+    <div class="wrap hm-match">
+      <div class="hm-match-vis"><figure><img src="/assets/img/home/cat-4.webp" alt="公版紙盒" loading="lazy"></figure><i>+</i><figure><img src="/assets/img/home/cat-2.webp" alt="塑膠內襯" loading="lazy"></figure></div>
+      <div>
+        <span class="hm-en">PERFECT MATCH</span>
+        <div class="hm-big">78<small>款</small></div>
+        <h2 class="hm-h2">外盒與內襯，一次配齊。</h2>
+        <p class="hm-lead">不用分頭找廠商，也不用反覆確認尺寸。從紙盒到塑膠內襯，為你的商品找到合適的包裝組合。</p>
+        <a class="hm-btn" href="/collections/li-he-nei-chen-zhuan-qu/">探索紙塑配對商品 →</a>
       </div>
     </div>
-    <p style="margin-top:var(--space-12)"><a class="btn" href="/paper/spec/">看全系列</a></p>
-  </div>
-</section>
+  </section>
 
-<section class="section section--soft">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="overline">Custom paper packaging</p>
-      <h2 class="h2">紙類客製：設計美感與生產規劃</h2>
-      <p class="lead">為品牌量身設計的紙盒包裝，好看、好用，成本也合理。</p>
+  
+  <section class="hm-sec hm-sec--tint">
+    <div class="wrap">
+      <div class="hm-head"><div><span class="hm-en">SHOP BY INDUSTRY</span><h2 class="hm-h2">為你的食品，找到適合的包裝。</h2></div></div>
+      <ul class="hm-inds"><li><a href="/collections/專業烘焙系列/"><img src="/assets/img/about/scene-bakery.webp?v=3" alt="烘焙坊" loading="lazy"><b>烘焙坊</b></a></li><li><a href="/paper/spec/cake/"><img src="/assets/img/about/scene-cake.webp?v=3" alt="蛋糕甜點" loading="lazy"><b>蛋糕甜點</b></a></li><li><a href="/paper/spec/gift/"><img src="/assets/img/about/scene-gift.webp?v=3" alt="伴手禮品牌" loading="lazy"><b>伴手禮品牌</b></a></li><li><a href="/collections/有格系列-副本/"><img src="/assets/img/about/scene-cafe.webp?v=3" alt="咖啡與輕食" loading="lazy"><b>咖啡與輕食</b></a></li><li><a href="/paper/spec/mid-autumn/"><img src="/assets/img/about/scene-festive.webp?v=3" alt="節慶食品" loading="lazy"><b>節慶食品</b></a></li><li><a href="/collections/外燴盒系列/"><img src="/assets/img/about/scene-catering.webp?v=3" alt="餐飲與外燴" loading="lazy"><b>餐飲與外燴</b></a></li></ul>
     </div>
-    <div class="grid grid--3">
-      <figure class="ph ph--tall">客製作品照 1</figure>
-      <figure class="ph ph--tall">客製作品照 2</figure>
-      <figure class="ph ph--tall">客製作品照 3</figure>
-    </div>
-    <p style="margin-top:var(--space-12)"><a class="btn" href="/cases/">看更多作品</a></p>
-  </div>
-</section>
+  </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="overline">Products</p>
-      <h2 class="h2">公版產品</h2>
+  
+  <section class="hm-sec">
+    <div class="wrap">
+      <div class="hm-head"><div><span class="hm-en">SD DESIGN PORTFOLIO</span><h2 class="hm-h2">讓好產品，擁有更好的品牌賣相。</h2><p class="hm-lead">從品牌策略、視覺識別到包裝設計與生產，讓設計真正落實於商品。</p></div><a class="hm-more" href="/cases/">探索更多設計作品 →</a></div>
+      <ul class="hm-cases">
+        <li><a href="/cases/gemalan"><span class="im"><img src="/cases/covers/gemalan.webp" alt="星之坊" loading="lazy"></span><b>星之坊</b><small>品牌包裝設計</small></a></li>
+        <li><a href="/cases/ladymama"><span class="im"><img src="/cases/covers/ladymama.webp" alt="Lady Mama" loading="lazy"></span><b>Lady Mama</b><small>品牌包裝設計</small></a></li>
+        <li><a href="/cases/jinfang"><span class="im"><img src="/cases/covers/jinfang.webp" alt="錦芳油飯" loading="lazy"></span><b>錦芳油飯</b><small>品牌識別與包裝</small></a></li>
+      </ul>
     </div>
-    <div class="grid grid--2">
-      <a class="entry entry--plastic" href="/collections/complete-range-of-plastic-packaging/"><p class="overline">Plastic</p><h3>塑膠包裝</h3><p>壽司盒、外燴盒、烘焙蛋糕盒、萬用盒、生鮮托盤、禮盒內襯</p><span class="go">看塑膠包裝</span></a>
-      <a class="entry entry--paper" href="/collections/紙盒包裝全系列/"><p class="overline">Paper</p><h3>公版紙盒</h3><p>依盒型規格找，或依設計系列找</p><span class="go">看公版紙盒</span></a>
+  </section>
+
+  
+  <section class="hm-sec hm-sec--tint">
+    <div class="wrap">
+      <div class="hm-head"><div><span class="hm-en">WHY SHIN DING</span><h2 class="hm-h2">讓包裝採購更簡單，讓經營更有效率。</h2></div></div>
+      <ol class="hm-why"><li><small>TIME EFFICIENCY</small><b>省時省力，一次配齊</b><p>整合紙盒、塑膠內襯與包裝配件，減少跨廠商採購及尺寸確認的時間成本。</p></li><li><small>BRAND VALUE</small><b>讓產品更有競爭力</b><p>以品牌策略規劃包裝，兼顧商品賣相、品牌辨識與市場定位，讓包裝成為你的銷售助力。</p></li><li><small>COST EFFICIENCY</small><b>成本經濟，選擇實在</b><p>豐富的公版現貨，免開模、免設計費，小量也能採購，讓包裝預算更容易掌握。</p></li><li><small>DEDICATED SERVICE</small><b>專人服務，少走冤枉路</b><p>從包裝選擇、規格確認到打樣出貨，專人協助與溝通，讓採購過程更省心。</p></li><li><small>STABLE QUALITY</small><b>品質穩定，經營更安心</b><p>透過食品安全管理與製程品質管控，降低包裝品質不穩定所帶來的營運風險。</p></li><li><small>DIRECT FROM FACTORY</small><b>直接對接工廠，供應更可靠</b><p>31 年製造經驗與台灣自有產線，直接掌握塑膠包裝的開發、生產與交付流程。</p></li></ol>
     </div>
-  </div>
-</section>
+  </section>
+
+  
+  <section class="hm-sec">
+    <div class="wrap hm-about">
+      <div><span class="hm-en">ABOUT SHIN DING</span><h2 class="hm-h2">深耕食品包裝31年，<br>值得信賴的合作夥伴。</h2><a class="hm-btn" href="/about/">認識薪鼎 →</a></div>
+      <div class="hm-stats"><div><b>31 年</b><span>專業製造經驗</span></div><div><b>上萬家</b><span>累積服務客戶</span></div><div><b>近 500 款</b><span>公版現貨商品</span></div></div>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.hm-tabs button'), items = document.querySelectorAll('#hmPicks li');
+  tabs.forEach(function(b){ b.addEventListener('click', function(){
+    var f = b.getAttribute('data-f');
+    tabs.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    items.forEach(function(li){ li.hidden = !(f === 'all' || li.getAttribute('data-k') === f); });
+  }); });
+})();
+</script>
 
 <section class="cta">
   <div class="wrap">
