@@ -510,6 +510,180 @@ MANUFACTURER</p>
 })();
 </script>
 
+
+<style>
+.so { position: absolute; inset: 0; z-index: 4; transition: opacity .9s, visibility .9s; }
+.so.off { opacity: 0; visibility: hidden; }
+.so-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s, visibility 1s; background: var(--white); }
+.so-slide.on { opacity: 1; visibility: visible; }
+.so-slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; transform: scale(1.08); transition: transform 6s cubic-bezier(.2,.7,.2,1); }
+.so-slide.on > img { transform: none; }
+.so-slide::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, color-mix(in srgb, var(--white) 80%, transparent) 0%, color-mix(in srgb, var(--white) 45%, transparent) 30%, transparent 50%); }
+.so-tx { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; }
+.so-tx .wrap { width: 100%; }
+.so-box { max-width: min(380px, 32vw); }
+.so-box > * { opacity: 0; transform: translateY(18px); transition: opacity .8s, transform .8s cubic-bezier(.2,.7,.2,1); }
+.so-slide.on .so-box > * { opacity: 1; transform: none; }
+.so-slide.on .so-box > :nth-child(2) { transition-delay: .12s; } .so-slide.on .so-box > :nth-child(3) { transition-delay: .24s; }
+.so-slide.on .so-box > :nth-child(4) { transition-delay: .36s; } .so-slide.on .so-box > :nth-child(5) { transition-delay: .48s; }
+.so-k { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-size: 14px; font-weight: 700; }
+.so-en { display: block; margin-top: 18px; font: 700 13px var(--font-en); letter-spacing: .22em; color: var(--brand-purple); }
+.so-h { margin: 8px 0 0; font-size: clamp(40px, 4vw, 60px); line-height: 1.12; color: var(--deep-blue); }
+.so-p { margin: 14px 0 0; font-size: 16px; line-height: 1.8; color: var(--ink-soft); }
+.so-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.so-btns a { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .25s, background .25s, color .25s; }
+.so-btns a:hover { transform: translateY(-2px); }
+.so-b1 { background: var(--brand-purple); color: var(--white); }
+.so-b1:hover { background: var(--white); color: var(--brand-purple); box-shadow: inset 0 0 0 2px var(--brand-purple); }
+.so-b2 { background: var(--white); color: var(--deep-blue); box-shadow: inset 0 0 0 1px var(--line); }
+.so-b2 i { font-style: normal; display: inline-block; animation: soDown 1.6s ease-in-out infinite; }
+@keyframes soDown { 50% { transform: translateY(4px); } }
+.so-snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.so-snow i { position: absolute; top: -10px; border-radius: 50%; background: var(--white); box-shadow: 0 0 6px color-mix(in srgb, var(--white) 80%, transparent); animation: soFall linear infinite; }
+@keyframes soFall { to { transform: translate(var(--dx, 30px), 100vh); } }
+
+/* 主打圖本身已經排好字（設計好的整張 Banner）：season 填 art:true，就不疊文字，整張可點 */
+.so-art { position: absolute; inset: 0; z-index: 2; }
+.so-slide--art::before { display: none; }
+/* 整張設計好的圖：完整顯示不裁切（字和產品都看得到），兩側用同一張圖放大模糊補滿 */
+.so-slide--art > img:not(.so-fill) { object-fit: contain; object-position: 100% 0; transform: none; padding-bottom: calc(var(--dock, 64px) + 4px); }
+.so-slide--art > .so-fill { object-fit: cover; filter: blur(28px) saturate(1.1); transform: scale(1.15); opacity: .9; }
+.so-art-cta { position: absolute; left: max(16px, calc((100vw - var(--container)) / 2 + 16px)); bottom: calc(var(--dock, 64px) + 40px); padding: 13px 24px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-weight: 700; transition: transform .25s, background .25s, color .25s; }
+.so-art:hover .so-art-cta { transform: translateY(-2px); background: var(--white); color: var(--brand-purple); box-shadow: inset 0 0 0 2px var(--brand-purple); }
+/* 季節版的數字列：跟 Banner 一起換。蓋在原本白色數字列的同一個位置，切回機台那張就換回原本的 */
+.theme-core .hx-stats { position: relative; }
+.so-dock { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 0 clamp(20px, 3vw, 40px); overflow: hidden; color: var(--white); background: var(--deep-blue); box-shadow: 0 20px 44px rgba(14, 36, 64, 0.18); transition: opacity .7s, visibility .7s; }
+.so-dock.off { opacity: 0; visibility: hidden; }
+.so-dock video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.so-dock::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 92%, transparent) 30%, color-mix(in srgb, var(--deep-blue) 60%, transparent)); }
+.so-dock > div { position: relative; z-index: 1; }
+.so-id small { display: block; font: 700 12px var(--font-en); letter-spacing: .2em; color: color-mix(in srgb, var(--white) 65%, transparent); }
+.so-id b { display: block; margin-top: 4px; font-size: 20px; }
+.so-id span { display: block; margin-top: 2px; font-size: 13px; color: color-mix(in srgb, var(--white) 75%, transparent); }
+.so-stats { display: flex; gap: clamp(24px, 4vw, 60px); }
+.so-stats b { display: block; font: 700 clamp(26px, 2.6vw, 38px)/1 var(--font-en); }
+.so-stats b small { font-size: .45em; margin-left: 2px; }
+.so-stats span { display: block; margin-top: 6px; font-size: 13px; color: color-mix(in srgb, var(--white) 75%, transparent); }
+.so-dock:not(.so-dock--cred) { padding: 0; gap: 0; justify-content: stretch; }
+.so-it { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 14px; height: 100%; padding: 0 clamp(16px, 2vw, 28px); color: var(--white); text-decoration: none; border-left: 1px solid rgba(255,255,255,.16); transition: background .3s; }
+.so-it:first-of-type { border-left: 0; }
+.so-it:hover { background: rgba(255,255,255,.08); }
+.so-it img { flex: 0 0 auto; width: 64px; height: 64px; object-fit: contain; background: var(--white); border-radius: 10px; }
+.so-it span { min-width: 0; }
+.so-it em { display: inline-block; font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--brand-purple); color: var(--white); }
+.so-it b { display: block; margin-top: 6px; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.so-it small { display: block; margin-top: 2px; font-size: 13px; color: color-mix(in srgb, var(--white) 72%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.so-it::after { content: "→"; margin-left: auto; padding-left: 8px; opacity: .5; transition: opacity .3s, transform .3s; }
+.so-it:hover::after { opacity: 1; transform: translateX(3px); }
+/* 服務條（2026-12-01）：像購物站那種「現貨快速出貨／樣品申請」，線稿 icon，滑過會重畫一次 */
+.so-dock--ben { justify-content: center; gap: 0; padding: 0; }
+.so-ben { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; padding: 0 clamp(28px, 6vw, 96px); color: var(--white); text-decoration: none; }
+.so-ben + .so-ben { border-left: 2px dashed color-mix(in srgb, var(--white) 35%, transparent); }
+.so-ic { width: 58px; height: 58px; flex: 0 0 auto; }
+.so-ic path { stroke-dasharray: 120; stroke-dashoffset: 0; }
+.so-ben:hover .so-ic path, .so-dock--ben:not(.off) .so-ic path { animation: soDraw 1.4s ease both; }
+.so-ic .sp { stroke: color-mix(in srgb, var(--white) 60%, transparent); }
+@keyframes soDraw { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+.so-ben b { display: block; font-size: clamp(20px, 1.8vw, 26px); letter-spacing: .06em; }
+.so-ben em { display: block; margin-top: 4px; font-style: normal; font-size: clamp(15px, 1.3vw, 19px); font-weight: 700; color: color-mix(in srgb, var(--white) 75%, transparent); }
+.so-ben:hover em { color: var(--white); }
+/* 輪播控制：一直在最上層，兩種 Banner 都看得到 */
+.so-nav { position: absolute; z-index: 4; right: max(16px, calc((100vw - var(--container)) / 2 + 16px)); top: 22px; display: flex; align-items: center; gap: 10px; }
+.so-dot { position: relative; min-width: 96px; padding: 0 0 8px; border: 0; background: none; text-align: left; font: inherit; font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--ink) 55%, transparent); cursor: pointer; }
+.so-dot i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--ink) 18%, transparent); overflow: hidden; }
+.so-dot i::after { content: ""; position: absolute; inset: 0; background: var(--brand-purple); transform: scaleX(0); transform-origin: left; }
+.so-dot.on { color: var(--deep-blue); }
+.so-dot.on i::after { animation: soProg var(--dur) linear forwards; }
+.so-paused .so-dot.on i::after { animation-play-state: paused; }
+@keyframes soProg { to { transform: scaleX(1); } }
+.so-arr { width: 34px; height: 34px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); background: color-mix(in srgb, var(--white) 70%, transparent); color: var(--deep-blue); font-size: 20px; line-height: 1; cursor: pointer; }
+.so-dark .so-dot { color: color-mix(in srgb, var(--white) 60%, transparent); }
+.so-dark .so-dot.on { color: var(--white); }
+.so-dark .so-dot i { background: rgba(255,255,255,.25); }
+.so-dark .so-dot.on i::after { background: var(--white); }
+.so-dark .so-arr { background: transparent; color: var(--white); border-color: rgba(255,255,255,.4); }
+@media (max-width: 760px) {
+  .so-slide::before { background: linear-gradient(0deg, color-mix(in srgb, var(--white) 92%, transparent) 40%, transparent 75%); }
+  .so-slide:not(.so-slide--art) > img { object-position: 75% 0 !important; height: 55%; }
+  .so-slide--art > img:not(.so-fill) { object-position: 50% 30%; padding-bottom: 0; }
+  .so-tx { align-items: flex-end; padding-bottom: 96px; }
+  .so-box { max-width: none; }
+  .so-nav { top: auto; right: auto; left: 16px; bottom: calc(var(--dock, 64px) + 12px); }
+  .so-h { font-size: 36px; }
+  .so-btns a { padding: 12px 20px; }
+}
+@media (max-width: 760px) { .so-ben { padding: 0 14px; gap: 8px; } .so-ic { width: 34px; height: 34px; } .so-ben b { font-size: 15px; } .so-ben em { font-size: 12px; } .so-id { display: none; } .so-stats { width: 100%; justify-content: space-between; } .so-stats span { font-size: 12px; } .so-it { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 0 10px; } .so-it img { display: none; } .so-it::after { display: none; } .so-it b { font-size: 13px; white-space: normal; } .so-it small { display: none; } }
+@media (prefers-reduced-motion: reduce) { .so-snow { display: none; } }
+</style>
+<div class="so" id="so" aria-roledescription="carousel" aria-label="本月主打">
+  
+  <div class="so-slide">
+    <img src="/assets/img/c/291952459934.webp" alt="聖誕系列" style="object-position: 72% 50%" loading="lazy">
+    
+    <div class="so-snow" aria-hidden="true"></div>
+    <div class="so-tx"><div class="wrap"><div class="so-box">
+      <span class="so-k">本月主打</span><span class="so-en">CHRISTMAS COLLECTION</span>
+      <h2 class="so-h">聖誕系列</h2><p class="so-p">掌握當季銷售商機，提前準備合適的食品包裝。</p>
+      <div class="so-btns"><a class="so-b1" href="/collections/聖誕盒系列/">看聖誕系列 →</a><a class="so-b2" href="#promo">本季包裝精選 <i>↓</i></a></div>
+    </div></div></div>
+    
+  </div>
+  
+</div>
+<div class="so-nav" id="soNav" style="--dur: 8s">
+  <button type="button" class="so-arr" data-d="-1" aria-label="上一張">‹</button>
+  <button type="button" class="so-dot on" data-t="core"><span>薪鼎製造</span><i></i></button><button type="button" class="so-dot" data-t="o"><span>聖誕主打</span><i></i></button>
+  <button type="button" class="so-arr" data-d="1" aria-label="下一張">›</button>
+</div>
+<div class="so-docks" id="soDocks">
+<div class="so-dock so-dock--cred so-dock--ben">
+  <a class="so-ben" href="/collections/全部產品/">
+    <svg class="so-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="d" d="M22 18l18-8 18 8v22l-18 8-18-8z"/><path class="d" d="M22 18l18 8 18-8M40 26v22"/><path class="d" d="M31 14l18 8v8"/><path class="sp" d="M4 26h12M8 33h9M2 40h14"/></svg>
+    
+    <span><b>現貨商品</b><em>快速出貨</em></span>
+  </a><a class="so-ben" href="/contact/">
+    <svg class="so-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="d" d="M8 44h10l10 4h14c3 0 4-4 1-5l-10-3"/><path class="d" d="M18 40l8-6c3-2 6-2 9 0l12 8 9-5c3-1 5 2 3 4l-15 11-18-1"/><path class="d" d="M28 8h18v18H28z"/><path class="d" d="M28 15h18M37 8v7"/></svg>
+    <span><b>樣品申請</b><em>索樣請洽官方 LINE</em></span>
+  </a>
+</div>
+</div>
+</div>
+<script>
+(function(){
+  var hx = document.getElementById('hx'), so = document.getElementById('so'), nav = document.getElementById('soNav');
+  if (!hx || !so) return;
+  hx.appendChild(so); hx.appendChild(nav);
+  var docks = [].slice.call(document.querySelectorAll('#soDocks .so-dock')), stats = document.querySelector('.hx-stats'); if (stats) docks.forEach(function(d){ stats.appendChild(d); });
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
+  var slides = so.querySelectorAll('.so-slide'), dots = nav.querySelectorAll('.so-dot'), n = dots.length, k = 0, t, t0 = 0;
+  var oi = 0; dots.forEach(function(d){ if (d.dataset.t === 'o') d.dataset.t = String(oi++); });
+  var dur = (parseFloat(nav.style.getPropertyValue('--dur')) || 8) * 1000, left = dur;
+  /* 原本 Banner 的進場特效重播一次（跟第一次進站看到的一樣） */
+  function replayCore(){ root.classList.remove('hero-go'); root.classList.add('hero-wait'); void hx.offsetWidth; root.classList.remove('hero-wait'); root.classList.add('hero-go'); try { var v = hx.querySelector('video'); v.currentTime = 0; v.play(); } catch (e) {} }
+  function go(i, first){
+    k = (i + n) % n;
+    var tg = dots[k].dataset.t, core = tg === 'core';
+    slides.forEach(function(s, j){ s.classList.toggle('on', !core && j === Number(tg)); });
+    so.classList.toggle('off', core); nav.classList.toggle('so-dark', core);
+    docks.forEach(function(d){ d.classList.toggle('off', core); });
+    dots.forEach(function(d, j){ d.classList.remove('on'); void d.offsetWidth; d.classList.toggle('on', j === k); });
+    if (core && !first) replayCore();
+    left = dur; if (!first) arm();
+  }
+  function arm(){ clearTimeout(t); if (reduce || nav.classList.contains('so-paused')) return; t0 = Date.now(); t = setTimeout(function(){ go(k + 1); }, left); }
+  dots.forEach(function(d, j){ d.addEventListener('click', function(){ go(j); }); });
+  nav.querySelectorAll('.so-arr').forEach(function(a){ a.addEventListener('click', function(){ go(k + Number(a.dataset.d)); }); });
+  hx.addEventListener('pointerenter', function(){ nav.classList.add('so-paused'); clearTimeout(t); left = Math.max(800, left - (Date.now() - t0)); });
+  hx.addEventListener('pointerleave', function(){ nav.classList.remove('so-paused'); arm(); });
+  /* 進站動畫播完才開始計時 */
+  go(0, true);
+  function start(){ if (root.classList.contains('hero-go')) arm(); else setTimeout(start, 300); }
+  start();
+  so.querySelectorAll('.so-b2').forEach(function(a){ a.addEventListener('click', function(e){ var el = document.querySelector(a.getAttribute('href')); if (!el) return; e.preventDefault(); el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }); });
+  so.querySelectorAll('.so-snow').forEach(function(sn){ if (reduce) return; for (var i = 0; i < 26; i++) { var f = document.createElement('i'), s = 3 + Math.random() * 5; f.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + s + 'px;height:' + s + 'px;opacity:' + (.35 + Math.random() * .5) + ';animation-duration:' + (9 + Math.random() * 10) + 's;animation-delay:' + (-Math.random() * 18) + 's;--dx:' + (Math.random() * 80 - 40) + 'px'; sn.appendChild(f); } });
+})();
+</script>
+
 <style>
 /* 首頁（2026-12-01）：Banner 以下依 GPT 首頁架構 */
 .hm { font-family: var(--font-zh); color: var(--ink); --hm-tint: color-mix(in srgb, var(--deep-blue) 6%, var(--white)); }
@@ -620,53 +794,7 @@ MANUFACTURER</p>
 <div class="hm">
 
   
-  
-<style>
-.sd-vice { position: relative; overflow: hidden; background: color-mix(in srgb, var(--ink) 4%, var(--white)); }
-.sd-vice img { display: block; width: 100%; aspect-ratio: 2400 / 750; object-fit: cover; transform: scale(1.06); transition: transform 2.4s cubic-bezier(.2,.7,.2,1); }
-.sd-vice.in img { transform: none; }
-.sd-vice .tx .wrap { width: 100%; }
-.sd-vice .tx { position: absolute; inset: 0; display: flex; align-items: center; }
-.sd-vice::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--white) 72%, transparent) 0%, color-mix(in srgb, var(--white) 40%, transparent) 30%, transparent 46%); }
-.sd-vice .tx { z-index: 2; }
-.sd-vice .box { max-width: min(30%, 380px); opacity: 0; transform: translateX(-24px); transition: opacity .9s .3s, transform .9s .3s cubic-bezier(.2,.7,.2,1); }
-.sd-vice.in .box { opacity: 1; transform: none; }
-.sd-vice .k { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-size: 13px; font-weight: 700; }
-.sd-vice .en { display: block; margin-top: 16px; font: 700 12px var(--font-en); letter-spacing: .2em; color: var(--brand-purple); }
-.sd-vice h2 { margin: 8px 0 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.2; color: var(--deep-blue); }
-.sd-vice p { margin: 12px 0 22px; color: var(--ink-soft); line-height: 1.8; }
-.sd-vice .btn { display: inline-block; padding: 13px 26px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-weight: 700; text-decoration: none; transition: transform .25s; }
-.sd-vice .btn:hover { transform: translateY(-2px); }
-.sd-caps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.sd-caps button { font: inherit; font-size: 14px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; transition: .25s; }
-.sd-caps button[aria-pressed="true"] { background: var(--deep-blue); border-color: var(--deep-blue); color: var(--white); }
-[data-k][hidden] { display: none !important; }
-@media (max-width: 760px) {
-  .sd-vice img { aspect-ratio: 4 / 3; object-position: 78% 50%; }
-  .sd-vice .tx .wrap { width: 100%; }
-.sd-vice .tx { position: static; padding-block: 24px 8px; }
-  .sd-vice .box { max-width: none; }
-}
-</style>
-<div class="sd-vice" id="promo"><a href="/collections/聖誕盒系列/" aria-hidden="true" tabindex="-1"><img src="/assets/img/c/291952459934.webp" alt=""></a>
-  <div class="tx"><div class="wrap"><div class="box"><span class="k">本月主打</span><span class="en">CHRISTMAS COLLECTION</span><h2>聖誕系列</h2><p>掌握當季銷售商機，提前準備合適的食品包裝。</p><a class="btn" href="/collections/聖誕盒系列/">看聖誕系列 →</a></div></div></div>
-</div>
-<script>
-(function(){
-  var v = document.getElementById('promo');
-  new IntersectionObserver(function(es, o){ if (es[0].isIntersecting){ v.classList.add('in'); o.disconnect(); } }, { threshold: .25 }).observe(v);
-  document.addEventListener('click', function(e){
-    var b = e.target.closest('.sd-caps button'); if (!b) return;
-    var sec = b.closest('section') || document, f = b.dataset.f;
-    sec.querySelectorAll('.sd-caps button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
-    sec.querySelectorAll('[data-k]').forEach(function(el){ el.hidden = !(f === 'all' || el.dataset.k === f); });
-    sec.dispatchEvent(new Event('sd:filter'));
-  });
-})();
-</script>
-
-  
-  <section class="hm-sec hm-sec--tint" id="picks">
+  <section class="hm-sec hm-sec--tint" id="promo">
     <div class="wrap">
       <div class="hm-head"><div><span class="hm-en">SEASONAL PICKS</span><h2 class="hm-h2">本季包裝精選</h2><p class="hm-lead">掌握當季銷售商機，提前準備合適的食品包裝。</p></div><a class="hm-more" href="/paper/spec/christmas/">探索全部 →</a></div>
       <div class="sd-caps" role="group" aria-label="篩選精選商品"><button type="button" data-f="all" aria-pressed="true">全部精選</button><button type="button" data-f="paper" aria-pressed="false">紙盒包裝</button><button type="button" data-f="plastic" aria-pressed="false">塑膠容器</button></div>
