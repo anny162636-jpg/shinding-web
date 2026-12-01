@@ -384,172 +384,235 @@
 </header>
 
 <main>
-<style>
-.hs-screen { --hs-dock: 132px; }
-.hs { position: relative; height: clamp(420px, calc(100vw / 3.2), 640px); overflow: hidden; background: color-mix(in srgb, var(--ink) 4%, var(--white)); }
-.hs-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s, visibility 1s; }
-.hs-slide.on { opacity: 1; visibility: visible; }
-.hs-slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50% !important; transform: scale(1.08); transition: transform 6s cubic-bezier(.2,.7,.2,1); }
-.hs-slide.on > img { transform: none; }
-.hs-slide::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, color-mix(in srgb, var(--white) 78%, transparent) 0%, color-mix(in srgb, var(--white) 45%, transparent) 28%, transparent 48%); }
-.hs-tx { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; }
-.hs-tx .wrap { width: 100%; }
-.hs-box { max-width: min(360px, 30vw); }
-.hs-box > * { opacity: 0; transform: translateY(18px); transition: opacity .8s, transform .8s cubic-bezier(.2,.7,.2,1); }
-.hs-slide.on .hs-box > * { opacity: 1; transform: none; }
-.hs-slide.on .hs-box > :nth-child(2) { transition-delay: .12s; } .hs-slide.on .hs-box > :nth-child(3) { transition-delay: .24s; }
-.hs-slide.on .hs-box > :nth-child(4) { transition-delay: .36s; } .hs-slide.on .hs-box > :nth-child(5) { transition-delay: .48s; }
-.hs-k { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-size: 14px; font-weight: 700; }
-.hs-en { display: block; margin-top: 18px; font: 700 13px var(--font-en); letter-spacing: .22em; color: var(--brand-purple); }
-.hs-h { margin: 8px 0 0; font-size: clamp(40px, 4vw, 60px); line-height: 1.12; color: var(--deep-blue); }
-.hs-p { margin: 14px 0 0; font-size: 16px; line-height: 1.8; color: var(--ink-soft); }
-.hs-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.hs-btns a { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .25s, background .25s, color .25s; }
-.hs-btns a:hover { transform: translateY(-2px); }
-.hs-b1 { background: var(--brand-purple); color: var(--white); }
-.hs-b1:hover { background: var(--white); color: var(--brand-purple); box-shadow: inset 0 0 0 2px var(--brand-purple); }
-.hs-b2 { background: var(--white); color: var(--deep-blue); box-shadow: inset 0 0 0 1px var(--line); }
-.hs-b2 i { font-style: normal; display: inline-block; animation: hsDown 1.6s ease-in-out infinite; }
-@keyframes hsDown { 50% { transform: translateY(4px); } }
-/* 雪花：很淡、很慢，只在主打是聖誕時出現（season 的 snow:true 也可關） */
-.hs-snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-.hs-snow i { position: absolute; top: -10px; width: 6px; height: 6px; border-radius: 50%; background: var(--white); opacity: .8; box-shadow: 0 0 6px color-mix(in srgb, var(--white) 80%, transparent); animation: hsFall linear infinite; }
-@keyframes hsFall { to { transform: translate(var(--dx, 30px), calc(100vh)); } }
-.hs-dots { position: absolute; z-index: 3; right: max(16px, calc((100vw - var(--container)) / 2 + 16px)); bottom: 20px; display: flex; gap: 8px; }
-.hs-dots button { width: 28px; height: 3px; border: 0; padding: 0; background: color-mix(in srgb, var(--ink) 25%, transparent); cursor: pointer; }
-.hs-dots button.on { background: var(--deep-blue); }
 
-/* 機台那一張：沿用原本 Banner 的影片、文案（定稿一字不改）、包裝輪播 */
-.hs-fac { background: var(--deep-blue); color: var(--white); }
-.hs-fac::before { background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 92%, transparent) 25%, color-mix(in srgb, var(--deep-blue) 55%, transparent) 70%); }
-.hs-fac video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hs-fac-word { position: absolute; z-index: 1; left: max(16px, calc((100vw - var(--container)) / 2 + 16px)); top: 18px; margin: 0; font: 800 clamp(48px, 7vw, 110px)/1 var(--font-en); color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--white) 22%, transparent); white-space: nowrap; }
-.hs-packs { position: absolute; z-index: 1; right: max(16px, calc((100vw - var(--container)) / 2)); top: 50%; width: min(42vw, 560px); aspect-ratio: 4 / 3; transform: translateY(-50%); }
-.hs-packs img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(.94); transition: opacity .8s, transform 1.2s cubic-bezier(.2,.7,.2,1); }
-.hs-packs img[data-blend="screen"] { mix-blend-mode: screen; }
-.hs-packs img.on { opacity: 1; transform: none; }
-.hs-box--fac { max-width: min(480px, 42vw); }
-.hs-fac .hs-h { color: var(--white); }
-.hs-fac .hs-p { color: color-mix(in srgb, var(--white) 78%, transparent); font-size: 15px; }
-.hs-sub { margin: 10px 0 0; font-size: 19px; font-weight: 700; color: color-mix(in srgb, var(--white) 90%, transparent); }
-.hs-creds { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.hs-creds b { font: 700 13px var(--font-en); letter-spacing: .2em; margin-right: 6px; }
-.hs-creds i { font: 600 11px var(--font-en); font-style: normal; padding: 4px 9px; border: 1px solid color-mix(in srgb, var(--white) 45%, transparent); border-radius: 999px; }
-.hs-b3 { color: var(--white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--white) 55%, transparent); }
-.hs-b3:hover { background: var(--white); color: var(--deep-blue); }
-/* 輪播控制：有標籤的進度條，可以點、也有左右箭頭 */
-.hs-nav { position: absolute; z-index: 4; left: max(16px, calc((100vw - var(--container)) / 2 + 16px)); bottom: 22px; display: flex; align-items: center; gap: 10px; }
-.hs-dot { position: relative; min-width: 96px; padding: 0 0 8px; border: 0; background: none; text-align: left; font: inherit; font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--ink) 55%, transparent); cursor: pointer; }
-.hs-dot i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--ink) 18%, transparent); overflow: hidden; }
-.hs-dot i::after { content: ""; position: absolute; inset: 0; background: var(--brand-purple); transform: scaleX(0); transform-origin: left; }
-.hs-dot.on { color: var(--deep-blue); }
-.hs-dot.on i::after { animation: hsProg var(--dur) linear forwards; }
-.hs.paused .hs-dot.on i::after { animation-play-state: paused; }
-@keyframes hsProg { to { transform: scaleX(1); } }
-.hs-arr { width: 34px; height: 34px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); background: color-mix(in srgb, var(--white) 70%, transparent); color: var(--deep-blue); font-size: 20px; line-height: 1; cursor: pointer; }
-.hs.on-fac .hs-dot { color: color-mix(in srgb, var(--white) 60%, transparent); }
-.hs.on-fac .hs-dot.on { color: var(--white); }
-.hs.on-fac .hs-dot i { background: rgba(255,255,255,.25); }
-.hs.on-fac .hs-dot.on i::after { background: var(--white); }
-.hs.on-fac .hs-arr { background: transparent; color: var(--white); border-color: rgba(255,255,255,.4); }
-.hs-screen.on-fac .hs-dock video { opacity: 0; }
-.hs-dock video, .hs-id { transition: opacity .6s; }
-.hs-screen.on-fac .hs-id { opacity: 0; }
-/* 底部：機台影片一條（機台那一張出現時影片先隱藏，避免上下重複） */
-.hs-dock { position: relative; height: var(--hs-dock); overflow: hidden; color: var(--white); background: var(--deep-blue); }
-.hs-dock video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
-.hs-dock::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 92%, transparent) 30%, color-mix(in srgb, var(--deep-blue) 60%, transparent)); }
-.hs-dock .wrap { position: relative; z-index: 1; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
-.hs-id small { display: block; font: 700 12px var(--font-en); letter-spacing: .2em; color: color-mix(in srgb, var(--white) 65%, transparent); }
-.hs-id b { display: block; margin-top: 6px; font-size: 22px; }
-.hs-id span { display: block; margin-top: 4px; font-size: 14px; color: color-mix(in srgb, var(--white) 75%, transparent); }
-.hs-stats { display: flex; gap: clamp(24px, 4vw, 64px); }
-.hs-stats b { display: block; font: 700 clamp(30px, 3vw, 42px)/1 var(--font-en); }
-.hs-stats b small { font-size: .45em; margin-left: 2px; }
-.hs-stats span { display: block; margin-top: 6px; font-size: 13px; color: color-mix(in srgb, var(--white) 75%, transparent); }
-@media (max-width: 760px) {
-  .hs-box { max-width: none; } .hs-fac { min-height: 560px; } .hs-fac .hs-tx { padding-top: 220px; } .hs-packs { top: 24px; right: 16px; width: 70vw; transform: none; } .hs-box--fac { max-width: none; } .hs-fac-word { display: none; }
-  .hs-nav { position: relative; left: 0; bottom: 0; padding: 0 16px 18px; } .hs.on-fac .hs-nav { background: var(--deep-blue); }
-  .hs-screen { --hs-dock: auto; }
-  .hs { height: auto; }
-  .hs-slide { position: relative; display: none; } .hs-slide.on { display: block; }
-  .hs-slide > img { position: relative; height: 260px; object-position: var(--pos, 70% 50%); }
-  .hs-slide::before { display: none; }
-  .hs-tx { height: auto; padding-block: 28px 36px; }
-  .hs-h { font-size: 40px; }
-  .hs-dock { height: auto; padding-block: 24px; }
-  .hs-dock .wrap { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .hs-stats { width: 100%; justify-content: space-between; }
-}
-@media (prefers-reduced-motion: reduce) { .hs-snow { display: none; } .hs-slide > img { transition: none; transform: none; } }
-</style>
-<div class="hs-screen">
-<section class="hs" id="hs" aria-roledescription="carousel" aria-label="本月主打">
+
+
+<div class="hx-screen" id="hxScreen">
+<section class="hx hx-c" id="hx" data-fx="1">
+  <div class="hx-c-media"><video class="hx-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-banner-poster.jpg" aria-hidden="true"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video><div class="hx-c-tone"></div></div>
+  <div class="hx-c-dark"></div>
+  <p class="hx-c-word" aria-hidden="true" data-default="FOOD PACKAGING">FOOD PACKAGING</p>
+MANUFACTURER</p>
   
-  
-  <div class="hs-slide on" data-kind="season" style="--pos: 72% 50%">
-    <img src="/assets/img/c/291952459934.webp" alt="" style="object-position: 72% 50%" fetchpriority="high">
-    <div class="hs-snow" id="hsSnow" aria-hidden="true"></div>
-    <div class="hs-tx"><div class="wrap"><div class="hs-box">
-      <span class="hs-k">本月主打</span>
-      <span class="hs-en">CHRISTMAS COLLECTION</span>
-      <h1 class="hs-h">聖誕系列</h1>
-      <p class="hs-p">掌握當季銷售商機，提前準備合適的食品包裝。</p>
-      <div class="hs-btns"><a class="hs-b1" href="/collections/聖誕盒系列/">看聖誕系列 →</a><a class="hs-b2" href="#picks">本季包裝精選 <i>↓</i></a></div>
-    </div></div></div>
+  <div class="hx-c-box" data-i="0" data-blend="screen">
+    <div class="hx-c-shots">
+      <div class="hx-c-slide is-on" data-label="萬用盒" data-blend="screen"><img src="/assets/img/samples/sd-sample-sd8h-a.jpg" alt="薪鼎 萬用盒" width="1040" height="780"><img class="hx-c-glint" src="/assets/img/samples/sd-sample-sd8h-a.jpg" alt="" width="1040" height="780" aria-hidden="true">
+      </div>
+      <div class="hx-c-slide" data-label="壽司盒" data-blend="normal"><img src="/assets/img/samples/sd-pack-lid-base.webp" alt="薪鼎 壽司盒" width="1040" height="780">
+      </div>
+      <div class="hx-c-slide" data-label="外燴盒" data-blend="normal"><img src="/assets/img/samples/sd-pack-platter.webp" alt="薪鼎 外燴盒" width="1040" height="780">
+      </div>
+    </div>
+    <p class="hx-c-tag" aria-hidden="true"><b>萬用盒</b><span class="hx-c-dots"><i class="is-on"></i><i></i><i></i></span></p>
   </div>
-  
-  
-  
-  <div class="hs-slide hs-fac" data-kind="factory">
-    <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-banner-poster.jpg" aria-hidden="true"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
-    <p class="hs-fac-word" aria-hidden="true">FOOD PACKAGING</p>
-    <div class="hs-packs"><img src="/assets/img/samples/sd-sample-sd8h-a.jpg" alt="薪鼎 萬用盒" data-blend="screen" class="on" loading="lazy"><img src="/assets/img/samples/sd-pack-lid-base.webp" alt="薪鼎 壽司盒" data-blend="normal" loading="lazy"><img src="/assets/img/samples/sd-pack-platter.webp" alt="薪鼎 外燴盒" data-blend="normal" loading="lazy"></div>
-    <div class="hs-tx"><div class="wrap"><div class="hs-box hs-box--fac">
-      <span class="hs-creds"><b>SINCE 1995</b><i>ISO 22000</i><i>HACCP</i><i>Sedex</i><i>SMETA</i></span>
-      <h2 class="hs-h">食品包裝製造專家</h2>
-      <p class="hs-sub">塑膠容器・外帶包裝・客製紙盒</p>
-      <p class="hs-p">專營食品級塑膠容器與餐飲外帶包裝，整合紙盒設計、開模開發及客製化生產，提供從包裝規劃到量產交付的一站式服務。</p>
-      <div class="hs-btns"><a class="hs-b1" href="/contact/">聯絡詢價 →</a><a class="hs-b3" href="/collections/全部產品/">探索包裝產品</a></div>
-    </div></div></div>
-  </div>
-  
-  
-  <div class="hs-nav" style="--dur: 8s"><button type="button" class="hs-arr" data-d="-1" aria-label="上一張">‹</button><button type="button" class="hs-dot on"><span>聖誕主打</span><i></i></button><button type="button" class="hs-dot"><span>薪鼎製造</span><i></i></button><button type="button" class="hs-arr" data-d="1" aria-label="下一張">›</button></div>
-</section>
-<div class="hs-dock">
-  <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-banner-poster.jpg" aria-hidden="true"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
   <div class="wrap">
-    <div class="hs-id"><small>SINCE 1995</small><b>食品包裝製造專家</b><span>塑膠容器・外帶包裝・客製紙盒</span></div>
-    <div class="hs-stats">
-      <div><b><i class="hs-c" data-to="31">31</i><small>年</small></b><span>包裝製造經驗</span></div>
-      <div><b><i class="hs-c" data-to="10000">10,000</i><small>+</small></b><span>服務客戶</span></div>
-      <div><b><i class="hs-c" data-to="95">95</i><small>%</small></b><span>準時交貨</span></div>
+    
+    <div class="hx-copy">
+      
+      <div class="hx-creds"><p class="hx-kicker">SINCE 1995</p><ul class="hx-certline" aria-label="認證"><li>ISO 22000</li><li>HACCP</li><li>Sedex</li><li>SMETA</li></ul></div>
+      <h1 class="hx-title"><span>食品包裝製造專家</span></h1>
+      <p class="hx-sub">塑膠容器・外帶包裝・客製紙盒</p>
+      <p class="hero-lead">專營食品級塑膠容器與餐飲外帶包裝，整合紙盒設計、開模開發及客製化生產，提供從包裝規劃到量產交付的一站式服務。</p>
+      <div class="hero-actions"><a class="hero-cta" href="/contact/">聯絡詢價<span class="hero-cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="hero-link" href="/collections/全部產品/">探索包裝產品</a></div>
     </div>
   </div>
+</section>
+<div class="hx-dock">
+  <div class="wrap">
+    <div class="hx-stats">
+      <button type="button" class="hx-stat" data-word="31 YEARS"><span class="stat-num"><i data-count="31">31</i><small>年</small></span><span class="stat-label">包裝製造經驗</span><span class="muted">SINCE 1995</span></button>
+      <button type="button" class="hx-stat" data-word="10,000+ CLIENTS"><span class="stat-num"><i data-count="10000">10,000</i><small>+</small></span><span class="stat-label">服務客戶</span><span class="muted">烘焙、餐飲與食品品牌</span></button>
+      <button type="button" class="hx-stat" data-word="95% ON TIME"><span class="stat-num"><i data-count="95">95</i><small>%</small></span><span class="stat-label">準時交貨</span><span class="muted">產能穩定可預期</span></button>
+    </div>
+    
+    <a class="hx-teaser" href="#promo"><span class="hx-teaser-text">本月精選包裝</span><span class="hx-teaser-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+  </div>
 </div>
+</div>
+
+
+
+<script>
+(function () {
+  var cc = document.getElementById("hx"), root = document.documentElement, stats = document.querySelectorAll(".hx-stat"), back = 0;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* 包裝輪播：沒人碰的時候每隔幾秒換一種包裝；滑過（或點）下面的數字，換成對應的那一種並停住，移開再繼續輪 */
+  var pbox = cc.querySelector(".hx-c-box"), slides = cc.querySelectorAll(".hx-c-slide"), dots = cc.querySelectorAll(".hx-c-dots i"), tagBox = cc.querySelector(".hx-c-tag"), tag = tagBox.querySelector("b"), word = cc.querySelector(".hx-c-word"), timer = 0;
+  function show(n) {
+    n = (n + slides.length) % slides.length;
+    if (String(n) === pbox.getAttribute("data-i")) return;
+    pbox.setAttribute("data-i", String(n)); pbox.setAttribute("data-blend", slides[n].getAttribute("data-blend"));
+    slides.forEach(function (el, i) { el.classList.toggle("is-on", i === n); });
+    dots.forEach(function (el, i) { el.classList.toggle("is-on", i === n); });
+    tag.textContent = slides[n].getAttribute("data-label");
+  }
+  function setWord(t) { if (word.textContent === t) return; word.textContent = t; word.classList.remove("is-swap"); void word.offsetWidth; word.classList.add("is-swap"); }
+  function run() { clearInterval(timer); if (reduce || slides.length < 2) return; timer = setInterval(function () { show(Number(pbox.getAttribute("data-i")) + 1); }, 3600); }
+  stats.forEach(function (b, i) {
+    function on() { clearTimeout(back); clearInterval(timer); stats.forEach(function (x) { x.classList.toggle("is-on", x === b); }); cc.classList.add("is-linked"); show(i); setWord(b.getAttribute("data-word")); }
+    function off() { back = setTimeout(function () { stats.forEach(function (x) { x.classList.remove("is-on"); }); cc.classList.remove("is-linked"); setWord(word.getAttribute("data-default")); run(); }, 250); }
+    b.addEventListener("pointerenter", on); b.addEventListener("focus", on); b.addEventListener("click", on);
+    b.addEventListener("pointerleave", off); b.addEventListener("blur", off);
+  });
+  run();
+  /* 進場後數字從 0 跑到定位 */
+  function count() {
+    if (reduce) return;
+    document.querySelectorAll(".hx-stat [data-count]").forEach(function (el) {
+      var to = Number(el.getAttribute("data-count")), t0 = 0;
+      function tick(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1300), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = v.toLocaleString("en-US"); if (k < 1) requestAnimationFrame(tick); }
+      el.textContent = "0"; setTimeout(function () { requestAnimationFrame(tick); }, 1500);
+    });
+  }
+  new MutationObserver(function () { if (root.classList.contains("hero-go") && !cc.hasAttribute("data-counted")) { cc.setAttribute("data-counted", ""); count(); } }).observe(root, { attributes: true, attributeFilter: ["class"] });
+  /* 3 景深：往下捲時影片走得比頁面慢、背景字往左移，盒子不動 */
+  window.addEventListener("scroll", function () { if (cc.getAttribute("data-fx") === "3") cc.style.setProperty("--sy", Math.max(0, Math.min(window.scrollY, 700)) + "px"); }, { passive: true });
+  function replay() {
+    window.scrollTo(0, 0); cc.style.setProperty("--sy", "0px"); cc.removeAttribute("data-counted");
+    root.classList.remove("hero-go"); root.classList.add("hero-wait"); void cc.offsetWidth;
+    root.classList.remove("hero-wait"); root.classList.add("hero-go");
+  }
+  /* 往下捲時的分層：把捲動進度寫成 --sp（0 到 1，捲完第一個畫面＝1）和 --sd（第一個畫面貼到頂之後又捲了幾 px），樣式照這兩個數字動 */
+  var page = cc.closest(".page"), screenEl = document.getElementById("hxScreen"), mainEl = document.querySelector("main"), ticking = false;
+  function measure() {
+    ticking = false;
+    var start = mainEl.getBoundingClientRect().top + window.scrollY, h = screenEl.offsetHeight || 1, y = window.scrollY;
+    page.style.setProperty("--sp", Math.max(0, Math.min(1, y / h)).toFixed(4));
+    page.style.setProperty("--sd", Math.max(0, y - start).toFixed(1) + "px");
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(measure); } }, { passive: true });
+  window.addEventListener("resize", measure); measure();
+  /* 「本月精選包裝」按下去是滑過去，不是直接跳 */
+  var teaser = document.querySelector(".hx-teaser");
+  if (teaser) teaser.addEventListener("click", function (e) {
+    var id = (teaser.getAttribute("href") || "").replace(/^.*#/, ""), target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault(); target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
+  var bpk = document.getElementById("barPicker");
+  if (bpk) bpk.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    page.setAttribute("data-bar", b.getAttribute("data-bar")); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  var picker = document.getElementById("heroPicker");
+  if (picker) picker.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    cc.setAttribute("data-fx", b.getAttribute("data-fx"));
+    var v = cc.querySelector("video"); try { v.currentTime = 0; v.play(); } catch (err) {}
+    replay();
+  });
+  /* 選單結構試看：site.json 的 navLay = 0 現在的｜1 一列式｜2 左標誌兩層｜3 浮動膠囊 */
+  var nav = document.getElementById("navPicker");
+  if (nav) nav.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    cc.closest(".page").setAttribute("data-nav", b.getAttribute("data-nav")); window.scrollTo(0, 0);
+  });
+})();
+</script>
+
+<style>
+.so { position: absolute; inset: 0; z-index: 6; transition: opacity .9s, visibility .9s; }
+.so.off { opacity: 0; visibility: hidden; }
+.so-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s, visibility 1s; background: var(--white); }
+.so-slide.on { opacity: 1; visibility: visible; }
+.so-slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; transform: scale(1.08); transition: transform 6s cubic-bezier(.2,.7,.2,1); }
+.so-slide.on > img { transform: none; }
+.so-slide::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, color-mix(in srgb, var(--white) 80%, transparent) 0%, color-mix(in srgb, var(--white) 45%, transparent) 30%, transparent 50%); }
+.so-tx { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; }
+.so-tx .wrap { width: 100%; }
+.so-box { max-width: min(420px, 36vw); padding: 32px 34px; border-radius: 22px; background: color-mix(in srgb, var(--white) 62%, transparent); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 20px 50px -30px color-mix(in srgb, var(--deep-blue) 60%, transparent); }
+.so-box > * { opacity: 0; transform: translateY(18px); transition: opacity .8s, transform .8s cubic-bezier(.2,.7,.2,1); }
+.so-slide.on .so-box > * { opacity: 1; transform: none; }
+.so-slide.on .so-box > :nth-child(2) { transition-delay: .12s; } .so-slide.on .so-box > :nth-child(3) { transition-delay: .24s; }
+.so-slide.on .so-box > :nth-child(4) { transition-delay: .36s; } .so-slide.on .so-box > :nth-child(5) { transition-delay: .48s; }
+.so-k { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-size: 14px; font-weight: 700; }
+.so-en { display: block; margin-top: 18px; font: 700 13px var(--font-en); letter-spacing: .22em; color: var(--brand-purple); }
+.so-h { margin: 8px 0 0; font-size: clamp(40px, 4vw, 60px); line-height: 1.12; color: var(--deep-blue); }
+.so-p { margin: 14px 0 0; font-size: 16px; line-height: 1.8; color: var(--ink-soft); }
+.so-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.so-btns a { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .25s, background .25s, color .25s; }
+.so-btns a:hover { transform: translateY(-2px); }
+.so-b1 { background: var(--brand-purple); color: var(--white); }
+.so-b1:hover { background: var(--white); color: var(--brand-purple); box-shadow: inset 0 0 0 2px var(--brand-purple); }
+.so-b2 { background: var(--white); color: var(--deep-blue); box-shadow: inset 0 0 0 1px var(--line); }
+.so-b2 i { font-style: normal; display: inline-block; animation: soDown 1.6s ease-in-out infinite; }
+@keyframes soDown { 50% { transform: translateY(4px); } }
+.so-snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.so-snow i { position: absolute; top: -10px; border-radius: 50%; background: var(--white); box-shadow: 0 0 6px color-mix(in srgb, var(--white) 80%, transparent); animation: soFall linear infinite; }
+@keyframes soFall { to { transform: translate(var(--dx, 30px), 100vh); } }
+/* 輪播控制：一直在最上層，兩種 Banner 都看得到 */
+.so-nav { position: absolute; z-index: 7; right: max(16px, calc((100vw - var(--container)) / 2 + 16px)); top: 22px; display: flex; align-items: center; gap: 10px; }
+.so-dot { position: relative; min-width: 96px; padding: 0 0 8px; border: 0; background: none; text-align: left; font: inherit; font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--ink) 55%, transparent); cursor: pointer; }
+.so-dot i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--ink) 18%, transparent); overflow: hidden; }
+.so-dot i::after { content: ""; position: absolute; inset: 0; background: var(--brand-purple); transform: scaleX(0); transform-origin: left; }
+.so-dot.on { color: var(--deep-blue); }
+.so-dot.on i::after { animation: soProg var(--dur) linear forwards; }
+.so-paused .so-dot.on i::after { animation-play-state: paused; }
+@keyframes soProg { to { transform: scaleX(1); } }
+.so-arr { width: 34px; height: 34px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); background: color-mix(in srgb, var(--white) 70%, transparent); color: var(--deep-blue); font-size: 20px; line-height: 1; cursor: pointer; }
+.so-dark .so-dot { color: color-mix(in srgb, var(--white) 60%, transparent); }
+.so-dark .so-dot.on { color: var(--white); }
+.so-dark .so-dot i { background: rgba(255,255,255,.25); }
+.so-dark .so-dot.on i::after { background: var(--white); }
+.so-dark .so-arr { background: transparent; color: var(--white); border-color: rgba(255,255,255,.4); }
+@media (max-width: 760px) {
+  .so-slide::before { background: linear-gradient(0deg, color-mix(in srgb, var(--white) 92%, transparent) 40%, transparent 75%); }
+  .so-slide > img { object-position: 75% 0 !important; height: 55%; }
+  .so-tx { align-items: flex-end; padding-bottom: 96px; }
+  .so-box { max-width: none; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+  .so-nav { top: auto; right: auto; left: 16px; bottom: calc(var(--dock, 64px) + 12px); }
+  .so-h { font-size: 36px; }
+  .so-btns a { padding: 12px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .so-snow { display: none; } }
+</style>
+<div class="so" id="so" aria-roledescription="carousel" aria-label="本月主打">
+  
+  <div class="so-slide on">
+    <img src="/assets/img/c/291952459934.webp" alt="" fetchpriority="high">
+    <div class="so-snow" aria-hidden="true"></div>
+    <div class="so-tx"><div class="wrap"><div class="so-box">
+      <span class="so-k">本月主打</span><span class="so-en">CHRISTMAS COLLECTION</span>
+      <h2 class="so-h">聖誕系列</h2><p class="so-p">掌握當季銷售商機，提前準備合適的食品包裝。</p>
+      <div class="so-btns"><a class="so-b1" href="/collections/聖誕盒系列/">看聖誕系列 →</a><a class="so-b2" href="#promo">本季包裝精選 <i>↓</i></a></div>
+    </div></div></div>
+  </div>
+  
+</div>
+<div class="so-nav" id="soNav" style="--dur: 8s">
+  <button type="button" class="so-arr" data-d="-1" aria-label="上一張">‹</button>
+  <button type="button" class="so-dot on"><span>聖誕主打</span><i></i></button><button type="button" class="so-dot"><span>薪鼎製造</span><i></i></button>
+  <button type="button" class="so-arr" data-d="1" aria-label="下一張">›</button>
 </div>
 <script>
 (function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hs = document.getElementById('hs'), scr = hs.parentNode, slides = hs.querySelectorAll('.hs-slide'), dots = hs.querySelectorAll('.hs-dot'), k = 0, t, dur = (parseFloat(getComputedStyle(hs.querySelector('.hs-nav') || hs).getPropertyValue('--dur')) || 8) * 1000, left = dur, t0 = 0;
-  function go(n){ k = (n + slides.length) % slides.length; slides.forEach(function(s,i){ s.classList.toggle('on', i === k); }); dots.forEach(function(d,i){ d.classList.remove('on'); void d.offsetWidth; d.classList.toggle('on', i === k); }); var fac = slides[k].dataset.kind === 'factory'; hs.classList.toggle('on-fac', fac); scr.classList.toggle('on-fac', fac); left = dur; arm(); }
-  function arm(){ clearTimeout(t); if (slides.length < 2 || reduce || hs.classList.contains('paused')) return; t0 = Date.now(); t = setTimeout(function(){ go(k + 1); }, left); }
-  dots.forEach(function(d,i){ d.addEventListener('click', function(){ go(i); }); });
-  hs.querySelectorAll('.hs-arr').forEach(function(a){ a.addEventListener('click', function(){ go(k + Number(a.dataset.d)); }); });
-  hs.addEventListener('pointerenter', function(){ hs.classList.add('paused'); clearTimeout(t); left = Math.max(800, left - (Date.now() - t0)); });
-  hs.addEventListener('pointerleave', function(){ hs.classList.remove('paused'); arm(); });
-  /* 機台那一張：包裝每 3 秒換一個 */
-  var packs = hs.querySelectorAll('.hs-packs img'), pi = 0;
-  if (packs.length > 1 && !reduce) setInterval(function(){ packs[pi].classList.remove('on'); pi = (pi + 1) % packs.length; packs[pi].classList.add('on'); }, 3000);
-  arm();
-  /* 雪花 */
-  var sn = document.getElementById('hsSnow');
-  if (sn && !reduce) for (var i = 0; i < 26; i++) { var f = document.createElement('i'), s = 3 + Math.random() * 5; f.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + s + 'px;height:' + s + 'px;opacity:' + (.35 + Math.random() * .5) + ';animation-duration:' + (9 + Math.random() * 10) + 's;animation-delay:' + (-Math.random() * 18) + 's;--dx:' + (Math.random() * 80 - 40) + 'px'; sn.appendChild(f); }
-  /* 本季精選：滑過去 */
-  document.querySelectorAll('.hs-b2').forEach(function(a){ a.addEventListener('click', function(e){ var el = document.querySelector(a.getAttribute('href')); if (!el) return; e.preventDefault(); el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }); });
-  /* 數字跳動 */
-  document.querySelectorAll('.hs-c').forEach(function(el){ if (reduce) return; var to = +el.dataset.to; el.textContent = '0'; var t0 = 0; setTimeout(function(){ (function f(tt){ if (!t0) t0 = tt; var p = Math.min(1, (tt - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US'); if (p < 1) requestAnimationFrame(f); })(performance.now()); }, 900); });
+  var hx = document.getElementById('hx'), so = document.getElementById('so'), nav = document.getElementById('soNav');
+  if (!hx || !so) return;
+  hx.appendChild(so); hx.appendChild(nav);
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
+  var slides = so.querySelectorAll('.so-slide'), dots = nav.querySelectorAll('.so-dot'), n = dots.length, k = 0, t, t0 = 0;
+  var dur = (parseFloat(nav.style.getPropertyValue('--dur')) || 8) * 1000, left = dur;
+  /* 原本 Banner 的進場特效重播一次（跟第一次進站看到的一樣） */
+  function replayCore(){ root.classList.remove('hero-go'); root.classList.add('hero-wait'); void hx.offsetWidth; root.classList.remove('hero-wait'); root.classList.add('hero-go'); try { var v = hx.querySelector('video'); v.currentTime = 0; v.play(); } catch (e) {} }
+  function go(i){
+    k = (i + n) % n;
+    var core = k >= slides.length;
+    slides.forEach(function(s, j){ s.classList.toggle('on', j === k); });
+    so.classList.toggle('off', core); nav.classList.toggle('so-dark', core);
+    dots.forEach(function(d, j){ d.classList.remove('on'); void d.offsetWidth; d.classList.toggle('on', j === k); });
+    if (core) replayCore();
+    left = dur; arm();
+  }
+  function arm(){ clearTimeout(t); if (reduce || nav.classList.contains('so-paused')) return; t0 = Date.now(); t = setTimeout(function(){ go(k + 1); }, left); }
+  dots.forEach(function(d, j){ d.addEventListener('click', function(){ go(j); }); });
+  nav.querySelectorAll('.so-arr').forEach(function(a){ a.addEventListener('click', function(){ go(k + Number(a.dataset.d)); }); });
+  hx.addEventListener('pointerenter', function(){ nav.classList.add('so-paused'); clearTimeout(t); left = Math.max(800, left - (Date.now() - t0)); });
+  hx.addEventListener('pointerleave', function(){ nav.classList.remove('so-paused'); arm(); });
+  /* 進站動畫播完才開始計時 */
+  function start(){ if (root.classList.contains('hero-go')) arm(); else setTimeout(start, 300); }
+  start();
+  so.querySelectorAll('.so-b2').forEach(function(a){ a.addEventListener('click', function(e){ var el = document.querySelector(a.getAttribute('href')); if (!el) return; e.preventDefault(); el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }); });
+  so.querySelectorAll('.so-snow').forEach(function(sn){ if (reduce) return; for (var i = 0; i < 26; i++) { var f = document.createElement('i'), s = 3 + Math.random() * 5; f.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + s + 'px;height:' + s + 'px;opacity:' + (.35 + Math.random() * .5) + ';animation-duration:' + (9 + Math.random() * 10) + 's;animation-delay:' + (-Math.random() * 18) + 's;--dx:' + (Math.random() * 80 - 40) + 'px'; sn.appendChild(f); } });
 })();
 </script>
 
@@ -663,7 +726,7 @@
 <div class="hm">
 
   
-  <section class="hm-sec hm-sec--tint" id="picks">
+  <section class="hm-sec hm-sec--tint" id="promo">
     <div class="wrap">
       <div class="hm-head"><div><span class="hm-en">SEASONAL PICKS</span><h2 class="hm-h2">本季包裝精選</h2><p class="hm-lead">掌握當季銷售商機，提前準備合適的食品包裝。</p></div><a class="hm-more" href="/paper/spec/christmas/">探索全部 →</a></div>
       <div class="sd-caps" role="group" aria-label="篩選精選商品"><button type="button" data-f="all" aria-pressed="true">全部精選</button><button type="button" data-f="paper" aria-pressed="false">紙盒包裝</button><button type="button" data-f="plastic" aria-pressed="false">塑膠容器</button></div>
