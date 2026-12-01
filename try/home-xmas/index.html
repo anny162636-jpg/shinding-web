@@ -13,7 +13,7 @@
 </head>
 <body>
 
-<div class="intro" id="intro" aria-hidden="true" data-mode="always" data-style="deep">
+<div class="intro" id="intro" aria-hidden="true" data-mode="session" data-style="deep">
   <div class="intro-stack">
     <svg class="intro-box" viewBox="0 0 120 96" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
       <g class="intro-box-spark"><path d="M60 6v9"/><path d="M40 12l4 7"/><path d="M80 12l-4 7"/></g>
@@ -418,7 +418,44 @@
 .hs-dots { position: absolute; z-index: 3; right: max(16px, calc((100vw - var(--container)) / 2 + 16px)); bottom: 20px; display: flex; gap: 8px; }
 .hs-dots button { width: 28px; height: 3px; border: 0; padding: 0; background: color-mix(in srgb, var(--ink) 25%, transparent); cursor: pointer; }
 .hs-dots button.on { background: var(--deep-blue); }
-/* 底部：機台影片一條 */
+
+/* 機台那一張：沿用原本 Banner 的影片、文案（定稿一字不改）、包裝輪播 */
+.hs-fac { background: var(--deep-blue); color: var(--white); }
+.hs-fac::before { background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 92%, transparent) 25%, color-mix(in srgb, var(--deep-blue) 55%, transparent) 70%); }
+.hs-fac video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hs-fac-word { position: absolute; z-index: 1; left: max(16px, calc((100vw - var(--container)) / 2 + 16px)); top: 18px; margin: 0; font: 800 clamp(48px, 7vw, 110px)/1 var(--font-en); color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--white) 22%, transparent); white-space: nowrap; }
+.hs-packs { position: absolute; z-index: 1; right: max(16px, calc((100vw - var(--container)) / 2)); top: 50%; width: min(42vw, 560px); aspect-ratio: 4 / 3; transform: translateY(-50%); }
+.hs-packs img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(.94); transition: opacity .8s, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.hs-packs img[data-blend="screen"] { mix-blend-mode: screen; }
+.hs-packs img.on { opacity: 1; transform: none; }
+.hs-box--fac { max-width: min(480px, 42vw); }
+.hs-fac .hs-h { color: var(--white); }
+.hs-fac .hs-p { color: color-mix(in srgb, var(--white) 78%, transparent); font-size: 15px; }
+.hs-sub { margin: 10px 0 0; font-size: 19px; font-weight: 700; color: color-mix(in srgb, var(--white) 90%, transparent); }
+.hs-creds { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.hs-creds b { font: 700 13px var(--font-en); letter-spacing: .2em; margin-right: 6px; }
+.hs-creds i { font: 600 11px var(--font-en); font-style: normal; padding: 4px 9px; border: 1px solid color-mix(in srgb, var(--white) 45%, transparent); border-radius: 999px; }
+.hs-b3 { color: var(--white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--white) 55%, transparent); }
+.hs-b3:hover { background: var(--white); color: var(--deep-blue); }
+/* 輪播控制：有標籤的進度條，可以點、也有左右箭頭 */
+.hs-nav { position: absolute; z-index: 4; left: max(16px, calc((100vw - var(--container)) / 2 + 16px)); bottom: 22px; display: flex; align-items: center; gap: 10px; }
+.hs-dot { position: relative; min-width: 96px; padding: 0 0 8px; border: 0; background: none; text-align: left; font: inherit; font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--ink) 55%, transparent); cursor: pointer; }
+.hs-dot i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--ink) 18%, transparent); overflow: hidden; }
+.hs-dot i::after { content: ""; position: absolute; inset: 0; background: var(--brand-purple); transform: scaleX(0); transform-origin: left; }
+.hs-dot.on { color: var(--deep-blue); }
+.hs-dot.on i::after { animation: hsProg var(--dur) linear forwards; }
+.hs.paused .hs-dot.on i::after { animation-play-state: paused; }
+@keyframes hsProg { to { transform: scaleX(1); } }
+.hs-arr { width: 34px; height: 34px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); background: color-mix(in srgb, var(--white) 70%, transparent); color: var(--deep-blue); font-size: 20px; line-height: 1; cursor: pointer; }
+.hs.on-fac .hs-dot { color: color-mix(in srgb, var(--white) 60%, transparent); }
+.hs.on-fac .hs-dot.on { color: var(--white); }
+.hs.on-fac .hs-dot i { background: rgba(255,255,255,.25); }
+.hs.on-fac .hs-dot.on i::after { background: var(--white); }
+.hs.on-fac .hs-arr { background: transparent; color: var(--white); border-color: rgba(255,255,255,.4); }
+.hs-screen.on-fac .hs-dock video { opacity: 0; }
+.hs-dock video, .hs-id { transition: opacity .6s; }
+.hs-screen.on-fac .hs-id { opacity: 0; }
+/* 底部：機台影片一條（機台那一張出現時影片先隱藏，避免上下重複） */
 .hs-dock { position: relative; height: var(--hs-dock); overflow: hidden; color: var(--white); background: var(--deep-blue); }
 .hs-dock video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
 .hs-dock::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 92%, transparent) 30%, color-mix(in srgb, var(--deep-blue) 60%, transparent)); }
@@ -431,6 +468,8 @@
 .hs-stats b small { font-size: .45em; margin-left: 2px; }
 .hs-stats span { display: block; margin-top: 6px; font-size: 13px; color: color-mix(in srgb, var(--white) 75%, transparent); }
 @media (max-width: 760px) {
+  .hs-box { max-width: none; } .hs-fac { min-height: 560px; } .hs-fac .hs-tx { padding-top: 220px; } .hs-packs { top: 24px; right: 16px; width: 70vw; transform: none; } .hs-box--fac { max-width: none; } .hs-fac-word { display: none; }
+  .hs-nav { position: relative; left: 0; bottom: 0; padding: 0 16px 18px; } .hs.on-fac .hs-nav { background: var(--deep-blue); }
   .hs-screen { --hs-dock: auto; }
   .hs { height: auto; }
   .hs-slide { position: relative; display: none; } .hs-slide.on { display: block; }
@@ -447,7 +486,8 @@
 <div class="hs-screen">
 <section class="hs" id="hs" aria-roledescription="carousel" aria-label="本月主打">
   
-  <div class="hs-slide on" style="--pos: 72% 50%">
+  
+  <div class="hs-slide on" data-kind="season" style="--pos: 72% 50%">
     <img src="/assets/img/c/291952459934.webp" alt="" style="object-position: 72% 50%" fetchpriority="high">
     <div class="hs-snow" id="hsSnow" aria-hidden="true"></div>
     <div class="hs-tx"><div class="wrap"><div class="hs-box">
@@ -460,6 +500,22 @@
   </div>
   
   
+  
+  <div class="hs-slide hs-fac" data-kind="factory">
+    <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-banner-poster.jpg" aria-hidden="true"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
+    <p class="hs-fac-word" aria-hidden="true">FOOD PACKAGING</p>
+    <div class="hs-packs"><img src="/assets/img/samples/sd-sample-sd8h-a.jpg" alt="薪鼎 萬用盒" data-blend="screen" class="on" loading="lazy"><img src="/assets/img/samples/sd-pack-lid-base.webp" alt="薪鼎 壽司盒" data-blend="normal" loading="lazy"><img src="/assets/img/samples/sd-pack-platter.webp" alt="薪鼎 外燴盒" data-blend="normal" loading="lazy"></div>
+    <div class="hs-tx"><div class="wrap"><div class="hs-box hs-box--fac">
+      <span class="hs-creds"><b>SINCE 1995</b><i>ISO 22000</i><i>HACCP</i><i>Sedex</i><i>SMETA</i></span>
+      <h2 class="hs-h">食品包裝製造專家</h2>
+      <p class="hs-sub">塑膠容器・外帶包裝・客製紙盒</p>
+      <p class="hs-p">專營食品級塑膠容器與餐飲外帶包裝，整合紙盒設計、開模開發及客製化生產，提供從包裝規劃到量產交付的一站式服務。</p>
+      <div class="hs-btns"><a class="hs-b1" href="/contact/">聯絡詢價 →</a><a class="hs-b3" href="/collections/全部產品/">探索包裝產品</a></div>
+    </div></div></div>
+  </div>
+  
+  
+  <div class="hs-nav" style="--dur: 8s"><button type="button" class="hs-arr" data-d="-1" aria-label="上一張">‹</button><button type="button" class="hs-dot on"><span>聖誕主打</span><i></i></button><button type="button" class="hs-dot"><span>薪鼎製造</span><i></i></button><button type="button" class="hs-arr" data-d="1" aria-label="下一張">›</button></div>
 </section>
 <div class="hs-dock">
   <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-banner-poster.jpg" aria-hidden="true"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
@@ -476,10 +532,17 @@
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var slides = document.querySelectorAll('#hs .hs-slide'), dots = document.querySelectorAll('#hs .hs-dots button'), k = 0, t;
-  function go(n){ k = (n + slides.length) % slides.length; slides.forEach(function(s,i){ s.classList.toggle('on', i === k); }); dots.forEach(function(d,i){ d.classList.toggle('on', i === k); }); }
-  dots.forEach(function(d,i){ d.addEventListener('click', function(){ go(i); clearInterval(t); }); });
-  if (slides.length > 1 && !reduce) t = setInterval(function(){ go(k + 1); }, 6000);
+  var hs = document.getElementById('hs'), scr = hs.parentNode, slides = hs.querySelectorAll('.hs-slide'), dots = hs.querySelectorAll('.hs-dot'), k = 0, t, dur = (parseFloat(getComputedStyle(hs.querySelector('.hs-nav') || hs).getPropertyValue('--dur')) || 8) * 1000, left = dur, t0 = 0;
+  function go(n){ k = (n + slides.length) % slides.length; slides.forEach(function(s,i){ s.classList.toggle('on', i === k); }); dots.forEach(function(d,i){ d.classList.remove('on'); void d.offsetWidth; d.classList.toggle('on', i === k); }); var fac = slides[k].dataset.kind === 'factory'; hs.classList.toggle('on-fac', fac); scr.classList.toggle('on-fac', fac); left = dur; arm(); }
+  function arm(){ clearTimeout(t); if (slides.length < 2 || reduce || hs.classList.contains('paused')) return; t0 = Date.now(); t = setTimeout(function(){ go(k + 1); }, left); }
+  dots.forEach(function(d,i){ d.addEventListener('click', function(){ go(i); }); });
+  hs.querySelectorAll('.hs-arr').forEach(function(a){ a.addEventListener('click', function(){ go(k + Number(a.dataset.d)); }); });
+  hs.addEventListener('pointerenter', function(){ hs.classList.add('paused'); clearTimeout(t); left = Math.max(800, left - (Date.now() - t0)); });
+  hs.addEventListener('pointerleave', function(){ hs.classList.remove('paused'); arm(); });
+  /* 機台那一張：包裝每 3 秒換一個 */
+  var packs = hs.querySelectorAll('.hs-packs img'), pi = 0;
+  if (packs.length > 1 && !reduce) setInterval(function(){ packs[pi].classList.remove('on'); pi = (pi + 1) % packs.length; packs[pi].classList.add('on'); }, 3000);
+  arm();
   /* 雪花 */
   var sn = document.getElementById('hsSnow');
   if (sn && !reduce) for (var i = 0; i < 26; i++) { var f = document.createElement('i'), s = 3 + Math.random() * 5; f.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + s + 'px;height:' + s + 'px;opacity:' + (.35 + Math.random() * .5) + ';animation-duration:' + (9 + Math.random() * 10) + 's;animation-delay:' + (-Math.random() * 18) + 's;--dx:' + (Math.random() * 80 - 40) + 'px'; sn.appendChild(f); }
