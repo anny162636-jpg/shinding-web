@@ -710,6 +710,9 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 @media (max-width: 600px) { .tb-expo { grid-template-columns: 1fr 1fr; } }
 
 /* v-copy 2026-12-01 */
+.tb-story-one { aspect-ratio: 4 / 5; }
+.tb-story-one img { position: static; width: 100%; height: 100%; object-fit: cover; object-position: 38% 50%; border-radius: 20px; }
+.tb-bento .tb-card h3 { font-size: clamp(22px, 2vw, 28px); }
 .tb-plastic .tb-h2, .tb-paper .tb-h2 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.4; }
 .tb-review-h { font-size: clamp(24px, 2.3vw, 32px); }
 .tb-review-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
@@ -754,10 +757,7 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 
   <section class="tb-sec tb-story">
     <div class="tb-wrap tb-story-in">
-      <div class="tb-story-pics tb-rv">
-        <img class="a" src="/assets/img/about/step-03.webp" alt="薪鼎熱成型塑膠盒" loading="lazy">
-        <img class="b" src="/assets/img/c/292690264222.webp" alt="薪鼎公版設計暮光系列紙盒" loading="lazy">
-      </div>
+      <div class="tb-story-pics tb-story-one tb-rv"><img src="/assets/img/about/factory-16x9.jpg" alt="薪鼎彰化廠區與辦公大樓" loading="lazy"></div>
       <div>
         <span class="tb-pill">OUR STORY</span>
         <h2 class="tb-h2 tb-scrolltext">從專業製造出發，<br>不斷拓展包裝的可能</h2>
@@ -774,22 +774,22 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
       </div>
       <div class="tb-bento">
         <a class="tb-card tb-card--tint tb-rv" href="/collections/禮盒內襯-副本/">
-          <div><div class="num">78<small>款</small></div><h3>紙塑包裝整合能力</h3><p>整合塑膠容器、紙盒與內襯，讓不同材質的包裝發揮各自的優勢。</p></div>
+          <div><div class="num">78<small>款</small></div><h3>省下整合包裝的時間</h3><p>塑膠容器、紙盒與內襯在薪鼎一次配齊，尺寸彼此對應，不用分頭找廠商、反覆確認，包裝準備更有效率。</p></div>
           <img class="tb-card-pic" src="/assets/img/c/292690264222.webp" alt="薪鼎公版設計暮光系列禮盒與內襯" loading="lazy">
           <span class="tb-more">看禮盒內襯 →</span>
         </a>
-        <a class="tb-card tb-card--photo tb-rv" href="/collections/紙類包裝-設計系列款/">
+        <a class="tb-card tb-card--photo tb-rv" href="/cases/">
           <img src="/assets/img/c/292690362526.webp" alt="薪鼎公版設計星辰系列" loading="lazy">
-          <div><h3>設計與製造的整合</h3><p>將品牌設計、包裝結構與生產需求相互結合，讓設計真正落實於產品。</p></div>
-          <span class="tag">37 個公版設計系列 →</span>
+          <div><h3>包裝，從品牌策略出發</h3><p>我們不只是包裝工廠。SD DESIGN 以品牌策略的視角規劃包裝，讓包裝裝好產品，也幫品牌被記住。</p></div>
+          <span class="tag">看設計作品 →</span>
         </a>
         <a class="tb-card tb-card--blue tb-rv" href="/collections/全部產品/">
-          <div class="tb-blue-txt"><div class="num">近 500<small>款</small></div><h3>完整的產品開發體系</h3><p>近 500 款公版現貨、37 個公版設計系列，兼顧不同規模客戶的包裝需求。</p></div>
+          <div class="tb-blue-txt"><div class="num">近 500<small>款</small></div><h3>成本經濟，又實在</h3><p>近 500 款公版商品現貨可選，免開模費、免設計費，小量也能採購，把預算花在刀口上。</p></div>
           <div class="tb-mosaic" aria-hidden="true"><div class="tb-mcol is-paper"><div class="tb-mtrack"><img src="/assets/img/p/7217092362398/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7509739536542/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735842926750/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7925873180830/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7509733179550/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7509714141342/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735844696222/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735842828446/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7217092362398/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7509739536542/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735842926750/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7925873180830/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7509733179550/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7509714141342/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735844696222/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735842828446/1.webp" alt="" loading="lazy"></div></div><div class="tb-mcol is-blk"><div class="tb-mtrack"><img src="/assets/img/p/7014675579038/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8768740655262/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8522848108702/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019981242526/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7017452863646/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7020067061918/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014719684766/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014716113054/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014675579038/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8768740655262/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8522848108702/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019981242526/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7017452863646/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7020067061918/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014719684766/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014716113054/1.webp" alt="" loading="lazy"></div></div><div class="tb-mcol is-wht"><div class="tb-mtrack"><img src="/assets/img/p/8735845056670/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735841648798/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019027759262/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008830324894/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008510017694/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008508444830/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7057526325406/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7006050386078/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735845056670/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735841648798/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019027759262/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008830324894/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008510017694/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008508444830/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7057526325406/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7006050386078/1.webp" alt="" loading="lazy"></div></div></div>
           <span class="tb-more tb-more--w">看全部現貨 →</span>
         </a>
       </div>
-      <ul class="tb-why3"><li class="tb-rv"><b>深厚的製造底蘊</b><p>31年食品包裝製造經驗，從材料應用、模具開發到生產製程，持續累積專業技術。</p></li><li class="tb-rv"><b>食品安全與品質管理</b><p>重視食品安全管理、生產品質與供應鏈責任，建立長期合作的信任基礎。</p></li><li class="tb-rv"><b>以客戶需求為出發點</b><p>理解不同食品特性、通路環境與品牌發展需求，提供合適的包裝建議。</p></li></ul>
+      <ul class="tb-why3"><li class="tb-rv"><b>服務即時，找得到人</b><p>官方 LINE 與專人窗口，從選盒、打樣到出貨，有問題都能很快得到回覆。</p></li><li class="tb-rv"><b>品質穩定，安心採購</b><p>ISO 22000、HACCP 食品安全管理，從原料進廠到成品出貨都有檢驗紀錄，重視每一批的品質穩定。</p></li><li class="tb-rv"><b>31 年製造實力，直接對接工廠</b><p>台灣自有產線，從模具、成型到包裝都在廠內完成，減少中間轉手，交期與品質更好掌握。</p></li></ul>
     </div>
   </section>
 
