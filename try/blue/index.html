@@ -708,6 +708,25 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 .tb-expo figure { aspect-ratio: 4 / 5 !important; }
 @media (max-width: 960px) { .tb-expo { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .tb-expo { grid-template-columns: 1fr 1fr; } }
+
+/* v-copy 2026-12-01 */
+.tb-plastic .tb-h2, .tb-paper .tb-h2 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.4; }
+.tb-review-h { font-size: clamp(24px, 2.3vw, 32px); }
+.tb-review-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.tb-why3 { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+.tb-why3 li { padding: 26px 28px; border-radius: 20px; background: var(--tb-tint); }
+.tb-why3 b { display: block; font-size: 19px; color: var(--deep-blue); margin-bottom: 8px; }
+.tb-why3 p { margin: 0; line-height: 1.8; color: var(--ink-soft); }
+.tb-qual-p + .tb-qual-p { margin-top: 12px; }
+.tb-link { color: var(--deep-blue); font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
+.tb-svc-more { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--brand-purple); text-decoration: none; }
+.tb-ind-p { max-width: 40em; margin: 14px 0 0; line-height: 1.9; color: var(--ink-soft); }
+.tb-ind figcaption b { display: block; font-size: 18px; }
+.tb-ind figcaption span { display: block; font-size: 13px; font-weight: 400; opacity: .9; margin-top: 2px; }
+.tb-tl-list strong { display: block; font-size: 17px; margin: 6px 0 4px; color: var(--ink); }
+.tb-tl-list li.is-plan b { color: var(--brand-purple); }
+.tb-slogan { margin: 26px 0 0; font-family: var(--font-en); font-weight: 700; letter-spacing: .12em; color: var(--accent-yellow); }
+@media (max-width: 960px) { .tb-why3 { grid-template-columns: 1fr; } }
 </style>
 
 <div class="tb">
@@ -728,8 +747,8 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 
 
   <section class="tb-stats" aria-label="薪鼎數字">
-    <div class="tb-wrap tb-stats-in"><div class="tb-stat tb-rv"><b><span class="tb-count" data-to="31">31</span><small>年</small></b><span>食品包裝製造</span></div><div class="tb-stat tb-rv"><b><span class="tb-count" data-to="10,000">10,000</span><small>+</small></b><span>品牌的包裝隊友</span></div><div class="tb-stat tb-rv"><b><span class="tb-count" data-to="近 500">近 500</span><small>款</small></b><span>公版規格現貨</span></div><div class="tb-stat tb-rv"><b><span class="tb-count" data-to="78">78</span><small>款</small></b><span>紙盒有對應內襯</span></div><div class="tb-stat tb-rv"><b><span class="tb-count" data-to="37">37</span><small>個</small></b><span>公版設計系列</span></div>
-      <a class="tb-stat tb-stat--g tb-rv" href="https://www.google.com/maps/place/?q=place_id:ChIJNwW1Y583aTQRlaL2G8lvh5M" target="_blank" rel="noopener"><b>5.0<small>★</small></b><span>Google 評價・492 則</span></a>
+    <div class="tb-wrap tb-stats-in"><div class="tb-stat tb-rv"><b><span class="tb-count" data-to="31">31</span><small>年</small></b><span>食品包裝製造經驗</span></div><div class="tb-stat tb-rv"><b><span class="tb-count" data-to="10,000">10,000</span><small>+</small></b><span>累積服務客戶</span></div><div class="tb-stat tb-rv"><b><span class="tb-count" data-to="近 500">近 500</span><small>款</small></b><span>公版現貨包裝</span></div><div class="tb-stat tb-rv"><b><span class="tb-count" data-to="78">78</span><small>款</small></b><span>紙盒與內襯配對</span></div><div class="tb-stat tb-rv"><b><span class="tb-count" data-to="37">37</span><small>個</small></b><span>公版設計系列</span></div>
+      <a class="tb-stat tb-stat--g tb-rv" href="https://www.google.com/maps/place/?q=place_id:ChIJNwW1Y583aTQRlaL2G8lvh5M" target="_blank" rel="noopener"><b>5.0<small>★</small></b><span>Google 客戶評價</span></a>
     </div>
   </section>
 
@@ -741,8 +760,8 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
       </div>
       <div>
         <span class="tb-pill">OUR STORY</span>
-        <h2 class="tb-h2 tb-scrolltext">從一個塑膠盒，<br>到一整套包裝</h2>
-        <div class="tb-story-txt"><p class="tb-rv">薪鼎在 1995 年從食品塑膠嵌盒起家。2000 年初，總經理發現社會越來越重視環保，既然做的是食品包裝，就該讓塑膠和紙能一起搭配。於是 2002 年成立紙類包裝部門，2006 年新廠落成，薪鼎慢慢成為塑膠和紙都做的包裝廠。</p><p class="tb-rv">對你來說，這代表內襯、外盒和提袋可以在同一個地方配好，不用分頭找廠商、自己對尺寸；也代表我們會依產品和通路，誠實建議用塑膠還是用紙，而不是只推手上有的那一種。</p><p class="tb-rv">31 年來，我們是上萬家品牌的包裝隊友。現在，我們正投入廠區升級與智慧製造，為下一個三十年做準備。</p></div>
+        <h2 class="tb-h2 tb-scrolltext">從專業製造出發，<br>不斷拓展包裝的可能</h2>
+        <div class="tb-story-txt"><p class="tb-rv">1995 年，薪鼎從食品塑膠嵌盒起家，專注於塑膠熱成型技術與食品包裝製造。</p><p class="tb-rv">隨著市場需求的改變，以及社會對環保議題的日益重視，薪鼎於 2002 年成立紙類包裝部門，讓塑膠與紙類包裝不再是獨立的選擇，而能相互搭配，為食品產業提供更完整的包裝方案。</p><p class="tb-rv">2021 年成立 SD DESIGN，進一步將品牌設計與包裝製造整合，讓包裝除了保護食品，也能展現商品特色與品牌價值。</p><p class="tb-rv">31 年來，從製造技術、產品開發到品牌設計，薪鼎持續拓展服務的深度與廣度，累積上萬家客戶的信任，並朝向下一階段的智慧製造與企業發展邁進。</p></div>
       </div>
     </div>
   </section>
@@ -751,25 +770,26 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
     <div class="tb-wrap">
       <div class="tb-feat-head2">
         <span class="tb-pill">為什麼選薪鼎</span>
-        <h2 class="tb-h2 tb-scrolltext">塑膠與紙都做，從現貨到客製，一家配齊</h2>
+        <h2 class="tb-h2 tb-scrolltext">不只是包裝供應商，<br>更是懂食品的包裝專家</h2>
       </div>
       <div class="tb-bento">
         <a class="tb-card tb-card--tint tb-rv" href="/collections/禮盒內襯-副本/">
-          <div><div class="num">78<small>款</small></div><h3>紙盒與內襯，直接配對</h3><p>公版紙盒都有對應的塑膠內襯，尺寸對得上，不用分頭找廠商、反覆確認尺寸。</p></div>
+          <div><div class="num">78<small>款</small></div><h3>紙塑包裝整合能力</h3><p>整合塑膠容器、紙盒與內襯，讓不同材質的包裝發揮各自的優勢。</p></div>
           <img class="tb-card-pic" src="/assets/img/c/292690264222.webp" alt="薪鼎公版設計暮光系列禮盒與內襯" loading="lazy">
           <span class="tb-more">看禮盒內襯 →</span>
         </a>
         <a class="tb-card tb-card--photo tb-rv" href="/collections/紙類包裝-設計系列款/">
           <img src="/assets/img/c/292690362526.webp" alt="薪鼎公版設計星辰系列" loading="lazy">
-          <div><h3>先試賣，再客製</h3><p>新品先用公版上市、測試市場反應，賣得好再開發專屬尺寸與造型，降低第一次投入的風險。</p></div>
+          <div><h3>設計與製造的整合</h3><p>將品牌設計、包裝結構與生產需求相互結合，讓設計真正落實於產品。</p></div>
           <span class="tag">37 個公版設計系列 →</span>
         </a>
         <a class="tb-card tb-card--blue tb-rv" href="/collections/全部產品/">
-          <div class="tb-blue-txt"><div class="num">近 500<small>款</small></div><h3>現貨供應，快速上市</h3><p>多種公版規格現貨供應，許多品項今天下單、隔天交貨，節慶旺季也來得及上架。</p></div>
+          <div class="tb-blue-txt"><div class="num">近 500<small>款</small></div><h3>完整的產品開發體系</h3><p>近 500 款公版現貨、37 個公版設計系列，兼顧不同規模客戶的包裝需求。</p></div>
           <div class="tb-mosaic" aria-hidden="true"><div class="tb-mcol is-paper"><div class="tb-mtrack"><img src="/assets/img/p/7217092362398/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7509739536542/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735842926750/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7925873180830/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7509733179550/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7509714141342/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735844696222/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735842828446/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7217092362398/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7509739536542/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735842926750/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7925873180830/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7509733179550/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7509714141342/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735844696222/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735842828446/1.webp" alt="" loading="lazy"></div></div><div class="tb-mcol is-blk"><div class="tb-mtrack"><img src="/assets/img/p/7014675579038/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8768740655262/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8522848108702/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019981242526/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7017452863646/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7020067061918/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014719684766/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014716113054/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014675579038/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8768740655262/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8522848108702/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019981242526/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7017452863646/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7020067061918/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014719684766/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7014716113054/1.webp" alt="" loading="lazy"></div></div><div class="tb-mcol is-wht"><div class="tb-mtrack"><img src="/assets/img/p/8735845056670/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735841648798/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019027759262/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008830324894/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008510017694/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008508444830/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7057526325406/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7006050386078/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735845056670/1.webp" alt="" loading="lazy"><img src="/assets/img/p/8735841648798/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7019027759262/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008830324894/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008510017694/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7008508444830/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7057526325406/1.webp" alt="" loading="lazy"><img src="/assets/img/p/7006050386078/1.webp" alt="" loading="lazy"></div></div></div>
           <span class="tb-more tb-more--w">看全部現貨 →</span>
         </a>
       </div>
+      <ul class="tb-why3"><li class="tb-rv"><b>深厚的製造底蘊</b><p>31年食品包裝製造經驗，從材料應用、模具開發到生產製程，持續累積專業技術。</p></li><li class="tb-rv"><b>食品安全與品質管理</b><p>重視食品安全管理、生產品質與供應鏈責任，建立長期合作的信任基礎。</p></li><li class="tb-rv"><b>以客戶需求為出發點</b><p>理解不同食品特性、通路環境與品牌發展需求，提供合適的包裝建議。</p></li></ul>
     </div>
   </section>
 
@@ -777,23 +797,23 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
     <div class="tb-wrap">
       <div class="tb-plastic-head">
         <div>
-          <span class="tb-pill tb-pill--glass">PLASTIC THERMOFORMING</span>
-          <h2 class="tb-h2">塑膠熱成型，是我們的本業</h2>
-          <p>從 1995 年的第一個食品嵌盒開始，薪鼎專注食品級塑膠熱成型 31 年。</p>
+          <span class="tb-pill tb-pill--glass">PLASTIC PACKAGING</span>
+          <h2 class="tb-h2">從食品保護到商品展示，<br>為每一款食品找到合適的容器</h2>
+          <p>深耕食品塑膠熱成型技術31年，薪鼎從食品特性、包裝結構到實際使用情境，提供多元的公版容器與客製開發服務。</p>
         </div>
-        <ol class="tb-plastic-pts"><li class="tb-rv"><b>食品級材料</b><span>OPS、PET、PP、PS，依透明度、耐熱性、結構強度與成本建議合適的材料。</span></li><li class="tb-rv"><b>自扣式與上下蓋</b><span>自扣式一壓就扣緊、不用訂書針；上下蓋好開好拿，依產品與門市需求選擇。</span></li><li class="tb-rv"><b>模具到量產</b><span>自有模具開發與產線，從打樣、開模到量產交付，在台灣完成。</span></li></ol>
+        <ol class="tb-plastic-pts"><li class="tb-rv"><b>適材適用</b><span>依食品特性、透明度、耐熱性與結構需求，提供合適的材料建議。</span></li><li class="tb-rv"><b>兼顧美觀與使用效率</b><span>透過盒型、透明度及開合結構的設計，兼顧食品展示、門市包裝與消費者使用需求。</span></li><li class="tb-rv"><b>從公版現貨到客製量產</b><span>多元公版規格供應，亦可依品牌需求進行模具開發與客製生產。</span></li></ol>
       </div>
-      <p class="tb-center"><a class="tb-btn" href="/collections/complete-range-of-plastic-packaging/">看全部塑膠包裝 <i>→</i></a></p>
+      <p class="tb-center"><a class="tb-btn" href="/collections/complete-range-of-plastic-packaging/">探索塑膠包裝 <i>→</i></a></p>
     </div>
   </section>
 
   <section class="tb-sec tb-paper">
     <div class="tb-wrap tb-paper-in">
       <div>
-        <span class="tb-pill">PAPER &amp; DESIGN</span>
-        <h2 class="tb-h2 tb-scrolltext">好包裝，不必從零開始</h2>
-        <p class="tb-paper-p">自 2002 年拓展紙類包裝，約 275 款公版紙盒，從盒子、塑膠內襯到品牌設計，為食品品牌提供更多選擇。</p>
-        <ul class="tb-paper-pts"><li class="tb-rv"><i>37 個</i><b>公版設計系列</b><span>中秋、聖誕與四季主題，選公版款免開模費與設計費，小量也能選用。</span></li><li class="tb-rv"><i>套版</i><b>公版也能有你的品牌</b><span>透過公版套版與貼紙設計，不必從頭開發包裝，也能展現自己的品牌風格。</span></li><li class="tb-rv"><i>78 款</i><b>紙盒內襯，一次配齊</b><span>公版紙盒搭配對應的塑膠內襯，省去分頭採購與反覆確認尺寸的時間。</span></li><li class="tb-rv"><i>SD DESIGN</i><b>品牌與包裝設計</b><span>2021 年成立 SD DESIGN，提供品牌與包裝設計服務。［待補：紙盒生產條件］</span></li></ul>
+        <span class="tb-pill">PAPER PACKAGING &amp; DESIGN</span>
+        <h2 class="tb-h2 tb-scrolltext">讓包裝成為產品的賣點，<br>也成為品牌的識別</h2>
+        <p class="tb-paper-p">從日常食品包裝、節慶禮盒到品牌專屬設計，薪鼎提供約 275 款公版紙盒及多元客製服務，讓不同規模的食品品牌，都能依照預算與銷售需求選擇合適的包裝方式。</p>
+        <ul class="tb-paper-pts"><li class="tb-rv"><i>公版紙盒</i><b>好包裝，不必從零開始</b><span>37 個公版設計系列，涵蓋中秋、聖誕與四季主題。免開模費、免設計費，小量也能選用。</span></li><li class="tb-rv"><i>公版客製</i><b>用既有盒型，打造自己的品牌風格</b><span>透過公版套版、品牌視覺與貼紙設計，兼顧包裝開發成本與品牌辨識度。</span></li><li class="tb-rv"><i>品牌設計</i><b>從產品特色出發，建立專屬包裝</b><span>由 SD DESIGN 提供品牌與包裝設計服務，將品牌定位、產品特色與包裝視覺完整結合。</span></li><li class="tb-rv"><i>紙塑整合</i><b>從外盒到內襯，一次配齊</b><span>78 款公版紙盒提供對應塑膠內襯，讓包裝更容易搭配，採購更有效率。</span></li></ul>
         <p style="margin-top:26px"><a class="tb-btn" href="/collections/紙類包裝-設計系列款/">看公版設計系列 <i>→</i></a></p>
       </div>
       <div class="tb-paper-grid"><img class="tb-rv" src="/assets/img/c/292690362526.webp" alt="薪鼎公版設計系列" loading="lazy"><img class="tb-rv" src="/assets/img/c/292690264222.webp" alt="薪鼎公版設計系列" loading="lazy"><img class="tb-rv" src="/assets/img/c/304796106910.webp" alt="薪鼎公版設計系列" loading="lazy"><img class="tb-rv" src="/assets/img/c/292690428062.webp" alt="薪鼎公版設計系列" loading="lazy"><img class="tb-rv" src="/assets/img/c/292690296990.webp" alt="薪鼎公版設計系列" loading="lazy"><img class="tb-rv" src="/assets/img/c/292690460830.webp" alt="薪鼎公版設計系列" loading="lazy"></div>
@@ -803,9 +823,12 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
   <section class="tb-sec tb-qual" style="padding-top:0">
     <div class="tb-wrap tb-qual-in">
       <div>
-        <span class="tb-pill">品質與認證</span>
-        <h2 class="tb-h2 tb-scrolltext">以食品安全與責任供應鏈為標準</h2>
-        <p class="tb-qual-p">2013 年取得 ISO 22000 與 HACCP 認證，並通過 Sedex／SMETA 社會責任稽核。從原料進廠、生產到成品出貨，每個環節都有檢驗與紀錄。</p>
+        <span class="tb-pill">QUALITY &amp; COMPLIANCE</span>
+        <h2 class="tb-h2 tb-scrolltext">讓食品包裝採購，<br>多一份安心與保障</h2>
+        <p class="tb-qual-p">薪鼎重視食品安全、產品品質與供應鏈責任，自原料進廠、生產製程至成品出貨，透過品質管理制度與檢驗紀錄，落實食品包裝的生產管理。</p>
+        <p class="tb-qual-p">2013 年取得 ISO 22000 與 HACCP 認證，並導入 Sedex／SMETA 社會責任相關管理與稽核。</p>
+        <p class="tb-qual-p">從日常採購到企業供應商審查，我們重視每一位客戶對包裝品質與食品安全的要求。</p>
+        <p style="margin-top:22px"><a class="tb-link" href="/custom-plastic/quality/">了解品質管理與認證 →</a></p>
       </div>
       <div class="tb-qual-vis tb-rv">
         <video class="tb-qual-photo" autoplay muted loop playsinline preload="metadata" poster="/assets/video/about-line-poster.jpg?v=2" aria-label="薪鼎熱成型產線與成型品"><source src="/assets/video/about-line.mp4?v=2" type="video/mp4"></video>
@@ -823,20 +846,21 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
   <section class="tb-sec" style="padding-top:0">
     <div class="tb-wrap tb-svc">
       <div>
-        <span class="tb-pill">服務項目</span>
-        <h2 class="tb-h2 tb-scrolltext">從創業的第一款包裝，<br>到品牌規模化量產，<br>一路陪你</h2>
-        <p style="margin:18px 0 26px"><a class="tb-btn tb-btn--dark" href="/collections/全部產品/">看全部產品</a></p>
+        <span class="tb-pill">SERVICES</span>
+        <h2 class="tb-h2 tb-scrolltext">不同的包裝需求，<br>都有適合的解決方案</h2>
+        <div style="height:26px"></div>
         <div class="tb-svc-pics"><img class="tb-rv" src="/assets/img/about/catalog-plastic.webp" alt=""><img class="tb-rv" src="/assets/img/c/304796106910.webp" alt="薪鼎公版設計星夢系列"></div>
       </div>
-      <ul class="tb-svc-list"><li class="tb-rv"><a href="/collections/complete-range-of-plastic-packaging/"><span class="ic">01</span><span><b>塑膠包裝<em>找到適合產品的容器</em></b><span>食品級熱成型容器、托盤、餐盒與禮盒內襯，多種公版規格現貨供應。</span></span><span class="ar">↗</span></a></li><li class="tb-rv"><a href="/collections/紙盒包裝全系列/"><span class="ic">02</span><span><b>紙類包裝<em>讓產品更有賣相</em></b><span>多元盒型、公版設計系列與提袋，搭配食品特性與節慶銷售需求。</span></span><span class="ar">↗</span></a></li><li class="tb-rv"><a href="/custom-plastic/"><span class="ic">03</span><span><b>客製化<em>建立品牌專屬包裝</em></b><span>從材料建議、結構設計、模具開發到量產交付，提供 OEM／ODM 一站式服務。</span></span><span class="ar">↗</span></a></li></ul>
+      <ul class="tb-svc-list"><li class="tb-rv"><a href="/collections/全部產品/"><span class="ic">01</span><span><b>公版現貨採購</b><span>適合日常營運、少量採購、新品試賣及節慶商品。</span><u class="tb-svc-more">探索現貨產品 →</u></span><span class="ar">↗</span></a></li><li class="tb-rv"><a href="/custom-paper/"><span class="ic">02</span><span><b>公版客製服務</b><span>運用既有盒型，透過套版與品牌設計，打造具有品牌識別的包裝。</span><u class="tb-svc-more">了解公版客製 →</u></span><span class="ar">↗</span></a></li><li class="tb-rv"><a href="/custom-plastic/"><span class="ic">03</span><span><b>專屬包裝開發</b><span>依產品特性與品牌需求，進行結構規劃、設計、開模與客製生產。</span><u class="tb-svc-more">了解客製開發 →</u></span><span class="ar">↗</span></a></li></ul>
     </div>
   </section>
 
   <section class="tb-sec tb-inds">
     <div class="tb-wrap">
-      <span class="tb-pill">服務產業</span>
-      <h2 class="tb-h2 tb-scrolltext">上萬家品牌，每天都在用薪鼎</h2>
-      <div class="tb-ind-grid"><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-bakery.webp?v=3" alt="烘焙坊" loading="lazy"><figcaption>烘焙坊</figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-cake.webp?v=3" alt="蛋糕店" loading="lazy"><figcaption>蛋糕店</figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-gift.webp?v=3" alt="機場伴手禮" loading="lazy"><figcaption>機場伴手禮</figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-cafe.webp?v=3" alt="連鎖咖啡店" loading="lazy"><figcaption>連鎖咖啡店</figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-festive.webp?v=3" alt="中秋節慶" loading="lazy"><figcaption>中秋節慶</figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-catering.webp?v=3" alt="企業外燴" loading="lazy"><figcaption>企業外燴</figcaption></figure></div>
+      <span class="tb-pill">WHO WE SERVE</span>
+      <h2 class="tb-h2 tb-scrolltext">深入不同食品產業，理解每一種包裝需求</h2>
+      <p class="tb-ind-p">從街角烘焙坊到連鎖食品品牌，從日常販售到節慶送禮，薪鼎依不同產品特性與銷售情境，提供合適的包裝選擇。</p>
+      <div class="tb-ind-grid"><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-bakery.webp?v=3" alt="烘焙坊" loading="lazy"><figcaption><b>烘焙坊</b><span>兼顧美觀與日常包裝效率</span></figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-cake.webp?v=3" alt="蛋糕甜點" loading="lazy"><figcaption><b>蛋糕甜點</b><span>守護精緻造型與產品賣相</span></figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-gift.webp?v=3" alt="伴手禮品牌" loading="lazy"><figcaption><b>伴手禮品牌</b><span>提升送禮質感與品牌價值</span></figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-cafe.webp?v=3" alt="咖啡與輕食" loading="lazy"><figcaption><b>咖啡與輕食</b><span>符合外帶與快速服務需求</span></figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-festive.webp?v=3" alt="節慶食品" loading="lazy"><figcaption><b>節慶食品</b><span>掌握不同節慶的銷售需求</span></figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-catering.webp?v=3" alt="餐飲與外燴" loading="lazy"><figcaption><b>餐飲與外燴</b><span>兼顧餐點展示與分裝便利</span></figcaption></figure></div>
     </div>
   </section>
 
@@ -849,9 +873,9 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
         <img src="/assets/img/about/val-04.webp?v=2" alt="薪鼎公版設計星夢系列紙盒" loading="lazy">
       </div>
       <div>
-        <span class="tb-pill">HOW WE WORK</span>
-        <h2 class="tb-h2 tb-scrolltext">我們做事的方式</h2>
-        <ol class="tb-vals-list" id="tbValsList"><li class="tb-rv on"><span class="n">01</span><div><b>說到做到</b><p>答應的規格與交期，就照著做。</p></div><small>誠信正直</small></li><li class="tb-rv"><span class="n">02</span><div><b>每一批都穩</b><p>第一箱和第一千箱，品質一樣。</p></div><small>品質卓越</small></li><li class="tb-rv"><span class="n">03</span><div><b>一直在升級</b><p>設備、流程和設計，持續往前走。</p></div><small>創新求進</small></li><li class="tb-rv"><span class="n">04</span><div><b>對環境負責</b><p>從塑膠走向紙，也為下一代著想。</p></div><small>永續經營</small></li></ol>
+        <span class="tb-pill">CORE VALUES</span>
+        <h2 class="tb-h2 tb-scrolltext">以專業做好每一個細節，<br>以誠信建立每一段合作。</h2>
+        <ol class="tb-vals-list" id="tbValsList"><li class="tb-rv on"><span class="n">01</span><div><b>誠信正直</b><p>重視每一次合作，以透明溝通建立長期信任。</p></div></li><li class="tb-rv"><span class="n">02</span><div><b>品質卓越</b><p>從材料選擇到生產管理，重視品質的一致性與穩定性。</p></div></li><li class="tb-rv"><span class="n">03</span><div><b>創新求進</b><p>持續精進製造技術、包裝設計與服務流程，回應不斷改變的市場需求。</p></div></li><li class="tb-rv"><span class="n">04</span><div><b>永續經營</b><p>從材料應用、包裝結構到生產流程，持續探索更合適的資源運用方式。</p></div></li></ol>
       </div>
     </div>
   </section>
@@ -860,7 +884,7 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
     <div class="tb-wrap">
       <span class="tb-pill">MILESTONES</span>
       <h2 class="tb-h2 tb-scrolltext">薪鼎大事紀</h2>
-      <ol class="tb-tl-list"><li class="tb-rv"><b>1995</b><span>從食品塑膠嵌盒起家</span></li><li class="tb-rv"><b>2002</b><span>成立紙類包裝部門，塑膠與紙開始一起搭配</span></li><li class="tb-rv"><b>2006</b><span>薪鼎新廠落成</span></li><li class="tb-rv"><b>2013</b><span>取得 ISO 22000、HACCP 認證</span></li><li class="tb-rv"><b>2021</b><span>成立 SD DESIGN，拓展品牌與包裝設計服務</span></li><li class="tb-rv"><b>2023</b><span>品牌全面升級：先把自己做好，才能把客戶的品牌照顧好</span></li><li class="tb-rv"><b>2025</b><span>積極拓展海外市場</span></li><li class="tb-rv"><b>2026</b><span>啟動廠區升級與倉儲擴建</span></li><li class="tb-rv"><b>2027</b><span>智慧製造全面升級，產線自動化與數位管理同步到位</span></li></ol>
+      <ol class="tb-tl-list"><li class="tb-rv"><b>1995</b><strong>薪鼎成立</strong><span>投入食品塑膠包裝製造。</span></li><li class="tb-rv"><b>2002</b><strong>拓展紙類包裝</strong><span>成立紙類包裝部門，發展紙塑整合服務。</span></li><li class="tb-rv"><b>2006</b><strong>新廠落成</strong><span>推動製造能力與企業發展。</span></li><li class="tb-rv"><b>2013</b><strong>強化食品安全管理</strong><span>取得 ISO 22000 與 HACCP 認證。</span></li><li class="tb-rv"><b>2021</b><strong>成立 SD DESIGN</strong><span>拓展品牌與包裝設計服務。</span></li><li class="tb-rv"><b>2023</b><strong>品牌全面升級</strong><span>深化企業品牌定位與服務整合。</span></li><li class="tb-rv"><b>2025</b><strong>拓展國際市場</strong><span>積極發展海外食品包裝市場。</span></li><li class="tb-rv is-plan"><b>2026</b><strong>廠區與倉儲升級</strong><span>啟動廠區升級及倉儲擴建計畫。</span></li><li class="tb-rv is-plan"><b>2027</b><strong>邁向智慧製造（發展規劃）</strong><span>持續推動產線自動化與數位管理。</span></li></ol>
       <div class="tb-expo">
         <figure class="tb-rv"><img src="/assets/img/about/expo-2015.webp?v=2" alt="薪鼎團隊參加 2015 越南國際印刷包裝展 VNPRINTPACK" loading="lazy"><figcaption><b>2015</b>越南 VNPRINTPACK 展</figcaption></figure>
         <figure class="tb-rv"><img src="/assets/img/about/expo-2016.webp?v=2" alt="薪鼎 2016 台北國際食品展攤位與團隊" loading="lazy"><figcaption><b>2016</b>台北國際食品展</figcaption></figure>
@@ -875,10 +899,10 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
   <section class="tb-export">
     <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/about-export-poster.jpg" aria-hidden="true"><source src="/assets/video/about-export.mp4" type="video/mp4"></video>
     <div class="tb-wrap tb-export-in tb-rv">
-      <span class="tb-pill tb-pill--glass">MADE IN TAIWAN</span>
-      <h2 class="tb-h2">台灣製造，交付全球</h2>
-      <p>以 SENIOR DEED 品牌服務海外食品品牌與通路，從小量訂單到大量生產都能彈性配合；提供規格、樣品與認證文件的溝通，交期穩定，讓海外客戶也能安心合作。</p>
-      <a class="tb-btn" href="https://www.seniordeed.com/">SENIOR DEED 國際站 <i>→</i></a>
+      <span class="tb-pill tb-pill--glass">MADE IN TAIWAN・GLOBAL PARTNERSHIP</span>
+      <h2 class="tb-h2">扎根台灣，服務全球食品品牌</h2>
+      <p>以 SENIOR DEED 品牌拓展國際市場，將台灣食品包裝製造經驗延伸至海外食品品牌、通路與企業客戶。</p><p>從產品規格、樣品確認、客製開發到量產交付，透過專業的製造能力與品質管理，建立值得信賴的國際合作關係。</p>
+      <a class="tb-btn" href="https://www.seniordeed.com/">探索 SENIOR DEED 國際網站 <i>→</i></a>
     </div>
   </section>
 
@@ -886,7 +910,7 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
     <div class="tb-wrap tb-review-in">
       <div>
         <span class="tb-pill">CUSTOMER REVIEWS</span>
-        <h2 class="tb-h2 tb-scrolltext">客戶怎麼說</h2>
+        <h2 class="tb-h2 tb-scrolltext tb-review-h">每一次用心的服務，<br>都累積成客戶的信任。</h2>
         <a class="tb-gscore" href="https://www.google.com/maps/place/?q=place_id:ChIJNwW1Y583aTQRlaL2G8lvh5M" target="_blank" rel="noopener"><b>5.0</b><span class="stars" aria-hidden="true">★★★★★</span><small>Google 評價・492 則</small><u>到 Google 看全部評價 →</u></a>
       </div>
       <div class="tb-quotes">
@@ -907,12 +931,14 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
   <section class="tb-cta" id="tbCta">
     <img src="/assets/img/about/factory-wide.webp" alt=""><span class="tb-tone" aria-hidden="true"></span>
     <div class="tb-wrap">
-      <h2>你的下一款包裝，<br>交給薪鼎一定搞定</h2>
-      <p>新品上市、節慶禮盒、既有包裝調整，或品牌專屬包裝開發——告訴我們產品、尺寸和數量，一起找到適合的方案。</p>
+      <span class="tb-pill tb-pill--glass">LET'S TALK PACKAGING</span>
+      <h2>好產品，<br>值得更適合的包裝。</h2>
+      <p>無論是現貨採購、節慶禮盒、品牌包裝升級，或全新包裝開發，讓薪鼎陪你找到合適的包裝解決方案。</p>
       <div class="tb-choose">
-        <a href="/collections/全部產品/"><b>我想找現貨包裝</b><span>公版盒型・塑膠容器・節慶禮盒</span><i>→</i></a>
-        <a href="/contact/"><b>我有客製包裝需求</b><span>專屬盒型・模具開發・品牌設計</span><i>→</i></a>
+        <a href="/collections/全部產品/"><b>尋找現貨包裝</b><span>公版紙盒・塑膠容器</span><i>→</i></a>
+        <a href="/contact/"><b>客製包裝諮詢</b><span>品牌設計・專屬開發</span><i>→</i></a>
       </div>
+      <p class="tb-slogan">EASY 摺就上手・包裝的專家</p>
       <p class="tb-cta-note">需要規格、樣品或食安相關文件？<a href="#line">加入官方 LINE</a> 告訴我們。</p>
     </div>
   </section>
