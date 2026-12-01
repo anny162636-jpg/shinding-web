@@ -604,8 +604,8 @@ MANUFACTURER</p>
 </style>
 <div class="so" id="so" aria-roledescription="carousel" aria-label="本月主打">
   
-  <div class="so-slide on">
-    <img src="/assets/img/c/291952459934.webp" alt="聖誕系列" style="object-position: 72% 50%" fetchpriority="high">
+  <div class="so-slide">
+    <img src="/assets/img/c/291952459934.webp" alt="聖誕系列" style="object-position: 72% 50%" loading="lazy">
     
     <div class="so-snow" aria-hidden="true"></div>
     <div class="so-tx"><div class="wrap"><div class="so-box">
@@ -616,15 +616,10 @@ MANUFACTURER</p>
     
   </div>
   
-  <div class="so-slide so-slide--art">
-    <img class="so-fill" src="/assets/img/c/292690264222.webp" alt="" aria-hidden="true" loading="lazy"><img src="/assets/img/c/292690264222.webp" alt="暮光系列" loading="lazy">
-    <a class="so-art" href="/collections/暮光系列/" aria-label="暮光系列"><span class="so-art-cta">看暮光系列 →</span></a>
-  </div>
-  
 </div>
 <div class="so-nav" id="soNav" style="--dur: 8s">
   <button type="button" class="so-arr" data-d="-1" aria-label="上一張">‹</button>
-  <button type="button" class="so-dot on"><span>聖誕主打</span><i></i></button><button type="button" class="so-dot"><span>暮光系列</span><i></i></button><button type="button" class="so-dot"><span>薪鼎製造</span><i></i></button>
+  <button type="button" class="so-dot on" data-t="core"><span>薪鼎製造</span><i></i></button><button type="button" class="so-dot" data-t="o"><span>聖誕主打</span><i></i></button>
   <button type="button" class="so-arr" data-d="1" aria-label="下一張">›</button>
 </div>
 <div class="so-docks" id="soDocks">
@@ -642,17 +637,19 @@ MANUFACTURER</p>
   var docks = [].slice.call(document.querySelectorAll('#soDocks .so-dock')), stats = document.querySelector('.hx-stats'); if (stats) docks.forEach(function(d){ stats.appendChild(d); });
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
   var slides = so.querySelectorAll('.so-slide'), dots = nav.querySelectorAll('.so-dot'), n = dots.length, k = 0, t, t0 = 0;
+  var oi = 0; dots.forEach(function(d){ if (d.dataset.t === 'o') d.dataset.t = String(oi++); });
   var dur = (parseFloat(nav.style.getPropertyValue('--dur')) || 8) * 1000, left = dur;
   /* 原本 Banner 的進場特效重播一次（跟第一次進站看到的一樣） */
   function replayCore(){ root.classList.remove('hero-go'); root.classList.add('hero-wait'); void hx.offsetWidth; root.classList.remove('hero-wait'); root.classList.add('hero-go'); try { var v = hx.querySelector('video'); v.currentTime = 0; v.play(); } catch (e) {} }
-  function go(i){
+  function go(i, first){
     k = (i + n) % n;
-    var core = k >= slides.length;
-    slides.forEach(function(s, j){ s.classList.toggle('on', j === k); });
-    so.classList.toggle('off', core); nav.classList.toggle('so-dark', core); docks.forEach(function(d){ d.classList.toggle('off', core); });
+    var tg = dots[k].dataset.t, core = tg === 'core';
+    slides.forEach(function(s, j){ s.classList.toggle('on', !core && j === Number(tg)); });
+    so.classList.toggle('off', core); nav.classList.toggle('so-dark', core);
+    docks.forEach(function(d){ d.classList.toggle('off', core); });
     dots.forEach(function(d, j){ d.classList.remove('on'); void d.offsetWidth; d.classList.toggle('on', j === k); });
-    if (core) replayCore();
-    left = dur; arm();
+    if (core && !first) replayCore();
+    left = dur; if (!first) arm();
   }
   function arm(){ clearTimeout(t); if (reduce || nav.classList.contains('so-paused')) return; t0 = Date.now(); t = setTimeout(function(){ go(k + 1); }, left); }
   dots.forEach(function(d, j){ d.addEventListener('click', function(){ go(j); }); });
@@ -660,6 +657,7 @@ MANUFACTURER</p>
   hx.addEventListener('pointerenter', function(){ nav.classList.add('so-paused'); clearTimeout(t); left = Math.max(800, left - (Date.now() - t0)); });
   hx.addEventListener('pointerleave', function(){ nav.classList.remove('so-paused'); arm(); });
   /* 進站動畫播完才開始計時 */
+  go(0, true);
   function start(){ if (root.classList.contains('hero-go')) arm(); else setTimeout(start, 300); }
   start();
   so.querySelectorAll('.so-b2').forEach(function(a){ a.addEventListener('click', function(e){ var el = document.querySelector(a.getAttribute('href')); if (!el) return; e.preventDefault(); el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }); });
