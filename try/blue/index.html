@@ -736,6 +736,27 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 .tb-slogan { margin: 28px 0 0; font-weight: 700; font-size: 18px; letter-spacing: .14em; color: var(--accent-yellow); }
 .tb-slogan span { display: block; margin-top: 6px; font: 600 12px var(--font-en); letter-spacing: .24em; opacity: .85; }
 @media (max-width: 960px) { .tb-why3 { grid-template-columns: 1fr; } }
+
+/* CTA 鬆一點（2026-12-01） */
+.tb-cta { padding-block: clamp(120px, 14vw, 200px); }
+.tb-cta .tb-pill { margin-bottom: 30px; }
+.tb-cta h2 { margin: 0 0 26px; line-height: 1.35; }
+.tb-cta p { margin-bottom: 48px; line-height: 1.9; }
+.tb-cta .tb-choose { margin-bottom: 0; }
+.tb-cta p.tb-slogan { margin: 64px auto 0; max-width: none; text-align: center; color: var(--accent-yellow); }
+.tb-cta .tb-cta-note { margin-top: 36px !important; margin-bottom: 0; }
+
+/* CTA 兩顆按鈕：紫實心＋白實心（2026-12-01） */
+.tb-choose a { padding: 24px 64px 24px 28px; border-radius: 18px; box-shadow: 0 14px 34px rgba(0,0,0,.18); transition: transform .3s, box-shadow .3s, background-color .25s; }
+.tb-choose a:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(0,0,0,.26); }
+.tb-choose a:first-child:hover { background: var(--deep-purple); }
+.tb-choose a:nth-child(2) { background: var(--white); border-color: var(--white); backdrop-filter: none; color: var(--brand-purple); }
+.tb-choose a:nth-child(2) span { color: var(--ink-soft); opacity: 1; }
+.tb-choose a:nth-child(2):hover { background: var(--white); }
+.tb-choose i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; transition: transform .3s; }
+.tb-choose a:first-child i { background: rgba(255,255,255,.2); }
+.tb-choose a:nth-child(2) i { background: var(--brand-purple); color: var(--white); }
+.tb-choose a:hover i { transform: translateY(-50%) translateX(4px); }
 </style>
 
 <div class="tb">
