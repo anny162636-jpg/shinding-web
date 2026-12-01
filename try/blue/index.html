@@ -684,6 +684,8 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 .tb-quote figcaption { font-size: 14px; color: var(--ink-soft); }
 .tb-quote figcaption b { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--deep-blue); color: var(--white); font-family: var(--font-en); margin-right: 10px; }
 @media (max-width: 960px) { .tb-review-in { grid-template-columns: 1fr; } }
+.tb-quotes { display: grid; gap: 16px; }
+.tb-quote-s blockquote { font-size: clamp(18px, 1.7vw, 22px); font-weight: 500; margin: 10px 0 16px; }
 
 .tb-docs { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 980px; margin-inline: auto; gap: 32px; }
 .tb-doc { overflow: hidden; display: block; }
@@ -886,11 +888,18 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
         <h2 class="tb-h2 tb-scrolltext">客戶怎麼說</h2>
         <a class="tb-gscore" href="https://www.google.com/maps/place/?q=place_id:ChIJNwW1Y583aTQRlaL2G8lvh5M" target="_blank" rel="noopener"><b>5.0</b><span class="stars" aria-hidden="true">★★★★★</span><small>Google 評價・492 則</small><u>到 Google 看全部評價 →</u></a>
       </div>
+      <div class="tb-quotes">
       <figure class="tb-quote tb-rv">
         <span class="stars" aria-label="五顆星">★★★★★</span>
         <blockquote>謝謝薪鼎幫我們製作禮盒，一開始抱持著問問看的心情，沒想到薪鼎的接洽人員很專業也很有耐心，告訴我們製作過程的細節，後來就決定要製作了！製作過程，整個薪鼎團隊也非常專業，流程跑得很順暢，一步一步帶領我們前進，最後禮盒也比預期的早完成，讓我們有更多時間準備新春活動，真的很謝謝謝薪鼎，禮盒的質感也很棒喔！</blockquote>
         <figcaption><b>G.</b>客製禮盒客戶・Google 評論</figcaption>
       </figure>
+      <figure class="tb-quote tb-quote-s tb-rv">
+        <span class="stars" aria-label="五顆星">★★★★★</span>
+        <blockquote>合作多年的廠商，服務好、品質佳、價格公道</blockquote>
+        <figcaption><b>H.</b>長期合作客戶・Google 評論</figcaption>
+      </figure>
+      </div>
     </div>
   </section>
 
