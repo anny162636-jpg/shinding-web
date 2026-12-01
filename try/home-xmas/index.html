@@ -544,6 +544,11 @@ MANUFACTURER</p>
 /* 主打圖本身已經排好字（設計好的整張 Banner）：season 填 art:true，就不疊文字，整張可點 */
 .so-art { position: absolute; inset: 0; z-index: 2; }
 .so-slide--art::before { display: none; }
+/* 整張設計好的圖：完整顯示不裁切（字和產品都看得到），兩側用同一張圖放大模糊補滿 */
+.so-slide--art > img:not(.so-fill) { object-fit: contain; object-position: 100% 0; transform: none; padding-bottom: calc(var(--dock, 64px) + 4px); }
+.so-slide--art > .so-fill { object-fit: cover; filter: blur(28px) saturate(1.1); transform: scale(1.15); opacity: .9; }
+.so-art-cta { position: absolute; left: max(16px, calc((100vw - var(--container)) / 2 + 16px)); bottom: calc(var(--dock, 64px) + 40px); padding: 13px 24px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-weight: 700; transition: transform .25s, background .25s, color .25s; }
+.so-art:hover .so-art-cta { transform: translateY(-2px); background: var(--white); color: var(--brand-purple); box-shadow: inset 0 0 0 2px var(--brand-purple); }
 /* 季節版的數字列：跟 Banner 一起換。蓋在原本白色數字列的同一個位置，切回機台那張就換回原本的 */
 .theme-core .hx-stats { position: relative; }
 .so-dock { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 0 clamp(20px, 3vw, 40px); overflow: hidden; color: var(--white); background: var(--deep-blue); box-shadow: 0 20px 44px rgba(14, 36, 64, 0.18); transition: opacity .7s, visibility .7s; }
@@ -558,6 +563,17 @@ MANUFACTURER</p>
 .so-stats b { display: block; font: 700 clamp(26px, 2.6vw, 38px)/1 var(--font-en); }
 .so-stats b small { font-size: .45em; margin-left: 2px; }
 .so-stats span { display: block; margin-top: 6px; font-size: 13px; color: color-mix(in srgb, var(--white) 75%, transparent); }
+.so-dock { padding: 0; gap: 0; justify-content: stretch; }
+.so-it { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 14px; height: 100%; padding: 0 clamp(16px, 2vw, 28px); color: var(--white); text-decoration: none; border-left: 1px solid rgba(255,255,255,.16); transition: background .3s; }
+.so-it:first-of-type { border-left: 0; }
+.so-it:hover { background: rgba(255,255,255,.08); }
+.so-it img { flex: 0 0 auto; width: 64px; height: 64px; object-fit: contain; background: var(--white); border-radius: 10px; }
+.so-it span { min-width: 0; }
+.so-it em { display: inline-block; font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--brand-purple); color: var(--white); }
+.so-it b { display: block; margin-top: 6px; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.so-it small { display: block; margin-top: 2px; font-size: 13px; color: color-mix(in srgb, var(--white) 72%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.so-it::after { content: "→"; margin-left: auto; padding-left: 8px; opacity: .5; transition: opacity .3s, transform .3s; }
+.so-it:hover::after { opacity: 1; transform: translateX(3px); }
 /* 輪播控制：一直在最上層，兩種 Banner 都看得到 */
 .so-nav { position: absolute; z-index: 4; right: max(16px, calc((100vw - var(--container)) / 2 + 16px)); top: 22px; display: flex; align-items: center; gap: 10px; }
 .so-dot { position: relative; min-width: 96px; padding: 0 0 8px; border: 0; background: none; text-align: left; font: inherit; font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--ink) 55%, transparent); cursor: pointer; }
@@ -575,20 +591,21 @@ MANUFACTURER</p>
 .so-dark .so-arr { background: transparent; color: var(--white); border-color: rgba(255,255,255,.4); }
 @media (max-width: 760px) {
   .so-slide::before { background: linear-gradient(0deg, color-mix(in srgb, var(--white) 92%, transparent) 40%, transparent 75%); }
-  .so-slide > img { object-position: 75% 0 !important; height: 55%; }
+  .so-slide:not(.so-slide--art) > img { object-position: 75% 0 !important; height: 55%; }
+  .so-slide--art > img:not(.so-fill) { object-position: 50% 30%; padding-bottom: 0; }
   .so-tx { align-items: flex-end; padding-bottom: 96px; }
   .so-box { max-width: none; }
   .so-nav { top: auto; right: auto; left: 16px; bottom: calc(var(--dock, 64px) + 12px); }
   .so-h { font-size: 36px; }
   .so-btns a { padding: 12px 20px; }
 }
-@media (max-width: 760px) { .so-id { display: none; } .so-stats { width: 100%; justify-content: space-between; } .so-stats span { font-size: 12px; } }
+@media (max-width: 760px) { .so-it { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 0 10px; } .so-it img { display: none; } .so-it::after { display: none; } .so-it b { font-size: 13px; white-space: normal; } .so-it small { display: none; } }
 @media (prefers-reduced-motion: reduce) { .so-snow { display: none; } }
 </style>
 <div class="so" id="so" aria-roledescription="carousel" aria-label="本月主打">
   
   <div class="so-slide on">
-    <img src="/assets/img/c/291952459934.webp" alt="聖誕系列" fetchpriority="high">
+    <img src="/assets/img/c/291952459934.webp" alt="聖誕系列" style="object-position: 72% 50%" fetchpriority="high">
     
     <div class="so-snow" aria-hidden="true"></div>
     <div class="so-tx"><div class="wrap"><div class="so-box">
@@ -599,23 +616,35 @@ MANUFACTURER</p>
     
   </div>
   
+  <div class="so-slide so-slide--art">
+    <img class="so-fill" src="/assets/img/c/292690264222.webp" alt="" aria-hidden="true" loading="lazy"><img src="/assets/img/c/292690264222.webp" alt="暮光系列" loading="lazy">
+    <a class="so-art" href="/collections/暮光系列/" aria-label="暮光系列"><span class="so-art-cta">看暮光系列 →</span></a>
+  </div>
+  
 </div>
 <div class="so-nav" id="soNav" style="--dur: 8s">
   <button type="button" class="so-arr" data-d="-1" aria-label="上一張">‹</button>
-  <button type="button" class="so-dot on"><span>聖誕主打</span><i></i></button><button type="button" class="so-dot"><span>薪鼎製造</span><i></i></button>
+  <button type="button" class="so-dot on"><span>聖誕主打</span><i></i></button><button type="button" class="so-dot"><span>暮光系列</span><i></i></button><button type="button" class="so-dot"><span>薪鼎製造</span><i></i></button>
   <button type="button" class="so-arr" data-d="1" aria-label="下一張">›</button>
+</div><div class="so-docks" id="soDocks">
+
+<div class="so-dock">
+  <video autoplay muted loop playsinline preload="none" poster="/assets/video/hero-banner-poster.jpg" aria-hidden="true"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
+  <a class="so-it" href="/products/6k手提點心盒_聖誕祈願-食品級/"><img src="/assets/img/home/pick-7535999320222.webp" alt="" loading="lazy"><span><em>熱銷</em><b>6K手提點心盒｜聖誕祈願</b><small>現貨</small></span></a><a class="so-it" href="/products/_/"><img src="/assets/img/home/pick-7005897162910.webp" alt="" loading="lazy"><span><em>熱銷</em><b>聖誕禮盒｜雪橇盒</b><small>現貨</small></span></a><a class="so-it" href="/contact/"><span><em>公告</em><b>聖誕包裝系列開放訂購</b><small>索樣、報價與訂購請洽官方 LINE</small></span></a>
 </div>
-<div class="so-dock" id="soDock">
-  <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-banner-poster.jpg" aria-hidden="true"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
-  <div class="so-id"><small>SINCE 1995</small><b>食品包裝製造專家</b><span>塑膠容器・外帶包裝・客製紙盒</span></div>
-  <div class="so-stats"><div><b>31<small>年</small></b><span>包裝製造經驗</span></div><div><b>10,000<small>+</small></b><span>服務客戶</span></div><div><b>95<small>%</small></b><span>準時交貨</span></div></div>
+
+<div class="so-dock off">
+  <video autoplay muted loop playsinline preload="none" poster="/assets/video/hero-banner-poster.jpg" aria-hidden="true"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
+  <a class="so-it" href="/collections/暮光系列/"><span><em>系列</em><b>暮光系列</b><small>手提袋・禮盒・餅乾盒一系列配齊</small></span></a><a class="so-it" href="/products/sd-z66_catering-trays/"><img src="/assets/img/home/pick-7006035706014.webp" alt="" loading="lazy"><span><em>熱銷</em><b>SD-Z66</b><small>6格圓形盤・現貨</small></span></a><a class="so-it" href="/contact/"><span><em>公告</em><b>索樣、報價與訂購</b><small>請洽官方 LINE</small></span></a>
+</div>
+
 </div>
 <script>
 (function(){
   var hx = document.getElementById('hx'), so = document.getElementById('so'), nav = document.getElementById('soNav');
   if (!hx || !so) return;
   hx.appendChild(so); hx.appendChild(nav);
-  var dock = document.getElementById('soDock'), stats = document.querySelector('.hx-stats'); if (stats && dock) stats.appendChild(dock);
+  var docks = [].slice.call(document.querySelectorAll('#soDocks .so-dock')), stats = document.querySelector('.hx-stats'); if (stats) docks.forEach(function(d){ stats.appendChild(d); });
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
   var slides = so.querySelectorAll('.so-slide'), dots = nav.querySelectorAll('.so-dot'), n = dots.length, k = 0, t, t0 = 0;
   var dur = (parseFloat(nav.style.getPropertyValue('--dur')) || 8) * 1000, left = dur;
@@ -625,7 +654,7 @@ MANUFACTURER</p>
     k = (i + n) % n;
     var core = k >= slides.length;
     slides.forEach(function(s, j){ s.classList.toggle('on', j === k); });
-    so.classList.toggle('off', core); nav.classList.toggle('so-dark', core); if (dock) dock.classList.toggle('off', core);
+    so.classList.toggle('off', core); nav.classList.toggle('so-dark', core); docks.forEach(function(d, j){ d.classList.toggle('off', j !== k); });
     dots.forEach(function(d, j){ d.classList.remove('on'); void d.offsetWidth; d.classList.toggle('on', j === k); });
     if (core) replayCore();
     left = dur; arm();
