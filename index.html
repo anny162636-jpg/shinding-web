@@ -686,22 +686,6 @@ MANUFACTURER</p>
 </script>
 
 <style>
-.sd-caps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.sd-caps button { font: inherit; font-size: 14px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; transition: .25s; }
-.sd-caps button[aria-pressed="true"] { background: var(--deep-blue); border-color: var(--deep-blue); color: var(--white); }
-[data-k][hidden] { display: none !important; }
-</style>
-<script>
-document.addEventListener('click', function(e){
-  var b = e.target.closest('.sd-caps button'); if (!b) return;
-  var sec = b.closest('section') || document, f = b.dataset.f;
-  sec.querySelectorAll('.sd-caps button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
-  sec.querySelectorAll('[data-k]').forEach(function(el){ el.hidden = !(f === 'all' || el.dataset.k === f); });
-  sec.dispatchEvent(new Event('sd:filter'));
-});
-</script>
-
-<style>
 .va { font-family: var(--font-zh); color: var(--ink); --va-tint: color-mix(in srgb, var(--deep-blue) 5%, var(--white)); }
 .va-sec { padding-block: clamp(72px, 9vw, 128px); }
 .va-en { display: block; font: 700 12px var(--font-en); letter-spacing: .2em; color: var(--brand-purple); }
@@ -825,7 +809,53 @@ document.addEventListener('click', function(e){
 </style>
 
 <div class="va">
-  <section class="va-sec" id="promo" style="background: var(--va-tint); padding-bottom: 72px"><div class="wrap va-pick-head va-rv">
+  
+  
+<style>
+.sd-vice { position: relative; overflow: hidden; background: color-mix(in srgb, var(--ink) 4%, var(--white)); }
+.sd-vice img { display: block; width: 100%; aspect-ratio: 2400 / 750; object-fit: cover; transform: scale(1.06); transition: transform 2.4s cubic-bezier(.2,.7,.2,1); }
+.sd-vice.in img { transform: none; }
+.sd-vice .tx .wrap { width: 100%; }
+.sd-vice .tx { position: absolute; inset: 0; display: flex; align-items: center; }
+.sd-vice::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--white) 72%, transparent) 0%, color-mix(in srgb, var(--white) 40%, transparent) 30%, transparent 46%); }
+.sd-vice .tx { z-index: 2; }
+.sd-vice .box { max-width: min(30%, 380px); opacity: 0; transform: translateX(-24px); transition: opacity .9s .3s, transform .9s .3s cubic-bezier(.2,.7,.2,1); }
+.sd-vice.in .box { opacity: 1; transform: none; }
+.sd-vice .k { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-size: 13px; font-weight: 700; }
+.sd-vice .en { display: block; margin-top: 16px; font: 700 12px var(--font-en); letter-spacing: .2em; color: var(--brand-purple); }
+.sd-vice h2 { margin: 8px 0 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.2; color: var(--deep-blue); }
+.sd-vice p { margin: 12px 0 22px; color: var(--ink-soft); line-height: 1.8; }
+.sd-vice .btn { display: inline-block; padding: 13px 26px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-weight: 700; text-decoration: none; transition: transform .25s; }
+.sd-vice .btn:hover { transform: translateY(-2px); }
+.sd-caps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.sd-caps button { font: inherit; font-size: 14px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; transition: .25s; }
+.sd-caps button[aria-pressed="true"] { background: var(--deep-blue); border-color: var(--deep-blue); color: var(--white); }
+[data-k][hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .sd-vice img { aspect-ratio: 4 / 3; object-position: 78% 50%; }
+  .sd-vice .tx .wrap { width: 100%; }
+.sd-vice .tx { position: static; padding-block: 24px 8px; }
+  .sd-vice .box { max-width: none; }
+}
+</style>
+<div class="sd-vice" id="promo"><a href="/collections/聖誕盒系列/" aria-hidden="true" tabindex="-1"><img src="/assets/img/c/291952459934.webp" alt=""></a>
+  <div class="tx"><div class="wrap"><div class="box"><span class="k">本月主打</span><span class="en">CHRISTMAS COLLECTION</span><h2>聖誕系列</h2><p>掌握當季銷售商機，提前準備合適的食品包裝。</p><a class="btn" href="/collections/聖誕盒系列/">看聖誕系列 →</a></div></div></div>
+</div>
+<script>
+(function(){
+  var v = document.getElementById('promo');
+  new IntersectionObserver(function(es, o){ if (es[0].isIntersecting){ v.classList.add('in'); o.disconnect(); } }, { threshold: .25 }).observe(v);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.sd-caps button'); if (!b) return;
+    var sec = b.closest('section') || document, f = b.dataset.f;
+    sec.querySelectorAll('.sd-caps button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    sec.querySelectorAll('[data-k]').forEach(function(el){ el.hidden = !(f === 'all' || el.dataset.k === f); });
+    sec.dispatchEvent(new Event('sd:filter'));
+  });
+})();
+</script>
+
+  <section class="va-sec" id="picks" style="background: var(--va-tint); padding-bottom: 72px"><div class="wrap va-pick-head va-rv">
       <div><span class="va-en">SEASONAL PICKS</span><h2 class="va-h2">本季包裝精選</h2><p class="va-lead">掌握當季銷售商機，提前準備合適的食品包裝。</p><div class="sd-caps" role="group" aria-label="篩選精選商品"><button type="button" data-f="all" aria-pressed="true">全部精選</button><button type="button" data-f="paper" aria-pressed="false">紙盒包裝</button><button type="button" data-f="plastic" aria-pressed="false">塑膠容器</button></div></div>
       <a class="va-link" href="/paper/spec/christmas/">探索全部 →</a>
     </div>
