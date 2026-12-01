@@ -620,6 +620,62 @@ MANUFACTURER</p>
 <div class="hm">
 
   
+  
+<style>
+.sd-vice { position: relative; overflow: hidden; background: color-mix(in srgb, var(--ink) 4%, var(--white)); }
+.sd-vice img { display: block; width: 100%; aspect-ratio: 2400 / 750; object-fit: cover; transform: scale(1.06); transition: transform 2.4s cubic-bezier(.2,.7,.2,1); }
+.sd-vice.in img { transform: none; }
+.sd-vice .tx .wrap { width: 100%; }
+.sd-vice .tx { position: absolute; inset: 0; display: flex; align-items: center; }
+.sd-vice::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--white) 72%, transparent) 0%, color-mix(in srgb, var(--white) 40%, transparent) 30%, transparent 46%); }
+.sd-vice .tx { z-index: 2; }
+.sd-vice .box { max-width: min(30%, 380px); opacity: 0; transform: translateX(-24px); transition: opacity .9s .3s, transform .9s .3s cubic-bezier(.2,.7,.2,1); }
+.sd-vice.in .box { opacity: 1; transform: none; }
+.sd-vice .k { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-size: 13px; font-weight: 700; }
+.sd-vice .en { display: block; margin-top: 16px; font: 700 12px var(--font-en); letter-spacing: .2em; color: var(--brand-purple); }
+.sd-vice h2 { margin: 8px 0 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.2; color: var(--deep-blue); }
+.sd-vice p { margin: 12px 0 22px; color: var(--ink-soft); line-height: 1.8; }
+.sd-vice .btn { display: inline-block; padding: 13px 26px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-weight: 700; text-decoration: none; transition: transform .25s; }
+.sd-vice .btn:hover { transform: translateY(-2px); }
+.sd-caps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.sd-caps button { font: inherit; font-size: 14px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; transition: .25s; }
+.sd-caps button[aria-pressed="true"] { background: var(--deep-blue); border-color: var(--deep-blue); color: var(--white); }
+[data-k][hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .sd-vice img { aspect-ratio: 4 / 3; object-position: 78% 50%; }
+  .sd-vice .tx .wrap { width: 100%; }
+.sd-vice .tx { position: static; padding-block: 24px 8px; }
+  .sd-vice .box { max-width: none; }
+}
+</style>
+<div class="sd-vice" id="promo"><a href="/collections/聖誕盒系列/" aria-hidden="true" tabindex="-1"><img src="/assets/img/c/291952459934.webp" alt=""></a>
+  <div class="tx"><div class="wrap"><div class="box"><span class="k">本月主打</span><span class="en">CHRISTMAS COLLECTION</span><h2>聖誕系列</h2><p>掌握當季銷售商機，提前準備合適的食品包裝。</p><a class="btn" href="/collections/聖誕盒系列/">看聖誕系列 →</a></div></div></div>
+</div>
+<script>
+(function(){
+  var v = document.getElementById('promo');
+  new IntersectionObserver(function(es, o){ if (es[0].isIntersecting){ v.classList.add('in'); o.disconnect(); } }, { threshold: .25 }).observe(v);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.sd-caps button'); if (!b) return;
+    var sec = b.closest('section') || document, f = b.dataset.f;
+    sec.querySelectorAll('.sd-caps button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    sec.querySelectorAll('[data-k]').forEach(function(el){ el.hidden = !(f === 'all' || el.dataset.k === f); });
+    sec.dispatchEvent(new Event('sd:filter'));
+  });
+})();
+</script>
+
+  
+  <section class="hm-sec hm-sec--tint" id="picks">
+    <div class="wrap">
+      <div class="hm-head"><div><span class="hm-en">SEASONAL PICKS</span><h2 class="hm-h2">本季包裝精選</h2><p class="hm-lead">掌握當季銷售商機，提前準備合適的食品包裝。</p></div><a class="hm-more" href="/paper/spec/christmas/">探索全部 →</a></div>
+      <div class="sd-caps" role="group" aria-label="篩選精選商品"><button type="button" data-f="all" aria-pressed="true">全部精選</button><button type="button" data-f="paper" aria-pressed="false">紙盒包裝</button><button type="button" data-f="plastic" aria-pressed="false">塑膠容器</button></div>
+      <ul class="hm-picks" id="hmPicks"><li data-k="paper"><a href="/products/6k手提點心盒_聖誕祈願-食品級/"><span class="im"><img src="/assets/img/home/pick-7535999320222.webp" alt="6K手提點心盒_聖誕祈願 (食品級)" loading="lazy"><span class="tag">現貨</span></span><b>6K手提點心盒_聖誕祈願</b><small>內徑 214×117×89 mm</small></a></li><li data-k="plastic"><a href="/products/sd-z66_catering-trays/"><span class="im"><img src="/assets/img/home/pick-7006035706014.webp" alt="SD-Z66" loading="lazy"><span class="tag">現貨</span></span><b>SD-Z66</b><small>6格圓形盤</small></a></li><li data-k="paper"><a href="/products/4kshou-ti-dian-xin-he-_sheng-dan-qiu-qiu-1/"><span class="im"><img src="/assets/img/home/pick-7367269089438.webp" alt="4K手提點心盒_跑跑聖誕" loading="lazy"><span class="tag">現貨</span></span><b>4K手提點心盒_跑跑聖誕</b><small>內徑 238×151×88 mm</small></a></li><li data-k="plastic"><a href="/products/sd-b3001_bakery-container/"><span class="im"><img src="/assets/img/home/pick-7017404661918.webp" alt="SD-B3001" loading="lazy"><span class="tag">現貨</span></span><b>SD-B3001</b><small>三角盒-嵌合式・內徑 113×74×60 mm</small></a></li><li data-k="paper"><a href="/products/_/"><span class="im"><img src="/assets/img/home/pick-7005897162910.webp" alt="聖誕禮盒_雪橇盒" loading="lazy"><span class="tag">現貨</span></span><b>聖誕禮盒_雪橇盒</b><small>內徑 100×100×112 mm</small></a></li><li data-k="plastic"><a href="/products/sd-s40_catering-trays/"><span class="im"><img src="/assets/img/home/pick-7006043537566.webp" alt="SD-S40" loading="lazy"><span class="tag">現貨</span></span><b>SD-S40</b><small>四方盒・內徑 180×180×70 mm</small></a></li><li data-k="paper"><a href="/products/bing-gan-he-sheng-dan-qi-ji/"><span class="im"><img src="/assets/img/home/pick-7004120121502.webp" alt="洋菓子餅乾盒-聖誕奇蹟" loading="lazy"><span class="tag">現貨</span></span><b>洋菓子餅乾盒-聖誕奇蹟</b><small>內徑 98×57×150 mm</small></a></li><li data-k="plastic"><a href="/products/sd-041_bakery-container/"><span class="im"><img src="/assets/img/home/pick-7014676660382.webp" alt="SD-041" loading="lazy"><span class="tag">現貨</span></span><b>SD-041</b><small>虎皮捲盒(白底)-嵌合式・內徑 200×105×80 mm</small></a></li></ul>
+      <p class="hm-center"><a class="hm-more" href="/paper/spec/christmas/">查看更多當季包裝 →</a></p>
+    </div>
+  </section>
+
+  
   <section class="hm-sec">
     <div class="wrap">
       <div class="hm-head"><div><span class="hm-en">FIND YOUR PACKAGING</span><h2 class="hm-h2">快速找到你需要的包裝</h2></div></div>
@@ -627,15 +683,6 @@ MANUFACTURER</p>
     </div>
   </section>
 
-  
-  <section class="hm-sec hm-sec--tint" id="promo">
-    <div class="wrap">
-      <div class="hm-head"><div><span class="hm-en">SEASONAL PICKS</span><h2 class="hm-h2">本季包裝精選</h2><p class="hm-lead">掌握當季銷售商機，提前準備合適的食品包裝。</p></div><a class="hm-more" href="/paper/spec/christmas/">探索全部 →</a></div>
-      <div class="hm-tabs" role="group" aria-label="篩選精選商品"><button type="button" data-f="all" aria-pressed="true">全部精選</button><button type="button" data-f="plastic" aria-pressed="false">塑膠容器</button><button type="button" data-f="paper" aria-pressed="false">紙盒包裝</button></div>
-      <ul class="hm-picks" id="hmPicks"><li data-k="paper"><a href="/products/6k手提點心盒_聖誕祈願-食品級/"><span class="im"><img src="/assets/img/home/pick-7535999320222.webp" alt="6K手提點心盒_聖誕祈願 (食品級)" loading="lazy"><span class="tag">現貨</span></span><b>6K手提點心盒_聖誕祈願</b><small>內徑 214×117×89 mm</small></a></li><li data-k="plastic"><a href="/products/sd-z66_catering-trays/"><span class="im"><img src="/assets/img/home/pick-7006035706014.webp" alt="SD-Z66" loading="lazy"><span class="tag">現貨</span></span><b>SD-Z66</b><small>6格圓形盤</small></a></li><li data-k="paper"><a href="/products/4kshou-ti-dian-xin-he-_sheng-dan-qiu-qiu-1/"><span class="im"><img src="/assets/img/home/pick-7367269089438.webp" alt="4K手提點心盒_跑跑聖誕" loading="lazy"><span class="tag">現貨</span></span><b>4K手提點心盒_跑跑聖誕</b><small>內徑 238×151×88 mm</small></a></li><li data-k="plastic"><a href="/products/sd-b3001_bakery-container/"><span class="im"><img src="/assets/img/home/pick-7017404661918.webp" alt="SD-B3001" loading="lazy"><span class="tag">現貨</span></span><b>SD-B3001</b><small>三角盒-嵌合式・內徑 113×74×60 mm</small></a></li><li data-k="paper"><a href="/products/_/"><span class="im"><img src="/assets/img/home/pick-7005897162910.webp" alt="聖誕禮盒_雪橇盒" loading="lazy"><span class="tag">現貨</span></span><b>聖誕禮盒_雪橇盒</b><small>內徑 100×100×112 mm</small></a></li><li data-k="plastic"><a href="/products/sd-s40_catering-trays/"><span class="im"><img src="/assets/img/home/pick-7006043537566.webp" alt="SD-S40" loading="lazy"><span class="tag">現貨</span></span><b>SD-S40</b><small>四方盒・內徑 180×180×70 mm</small></a></li><li data-k="paper"><a href="/products/bing-gan-he-sheng-dan-qi-ji/"><span class="im"><img src="/assets/img/home/pick-7004120121502.webp" alt="洋菓子餅乾盒-聖誕奇蹟" loading="lazy"><span class="tag">現貨</span></span><b>洋菓子餅乾盒-聖誕奇蹟</b><small>內徑 98×57×150 mm</small></a></li><li data-k="plastic"><a href="/products/sd-041_bakery-container/"><span class="im"><img src="/assets/img/home/pick-7014676660382.webp" alt="SD-041" loading="lazy"><span class="tag">現貨</span></span><b>SD-041</b><small>虎皮捲盒(白底)-嵌合式・內徑 200×105×80 mm</small></a></li></ul>
-      <p class="hm-center"><a class="hm-more" href="/paper/spec/christmas/">查看更多當季包裝 →</a></p>
-    </div>
-  </section>
 
   
   <section class="hm-sec">
@@ -712,16 +759,6 @@ MANUFACTURER</p>
     </div>
   </section>
 </div>
-<script>
-(function(){
-  var tabs = document.querySelectorAll('.hm-tabs button'), items = document.querySelectorAll('#hmPicks li');
-  tabs.forEach(function(b){ b.addEventListener('click', function(){
-    var f = b.getAttribute('data-f');
-    tabs.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
-    items.forEach(function(li){ li.hidden = !(f === 'all' || li.getAttribute('data-k') === f); });
-  }); });
-})();
-</script>
 
 <section class="cta">
   <div class="wrap">
