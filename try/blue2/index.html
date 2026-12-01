@@ -740,7 +740,8 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 .tb-offer { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
 .tb-offer a { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: var(--white); border: 1px solid var(--line); text-decoration: none; color: inherit; transition: transform .35s, box-shadow .35s; }
 .tb-offer a:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(8,59,116,.14); }
-.tb-offer figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--tb-tint); }
+.tb-offer figure .case { position: absolute; left: 14px; bottom: 14px; padding: 7px 14px; border-radius: 999px; background: var(--white); color: var(--deep-blue); font-size: 13px; font-weight: 700; box-shadow: 0 6px 16px rgba(8,59,116,.16); }
+.tb-offer figure { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--tb-tint); }
 .tb-offer figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .8s; }
 .tb-offer a:hover figure img { transform: scale(1.05); }
 .tb-offer .bd { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
@@ -853,7 +854,7 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
   <section class="tb-sec" style="padding-top:0">
     <div class="tb-wrap">
       <div class="tb-sec-head"><span class="tb-stage">02 WHAT WE OFFER</span><h2 class="tb-h2 tb-scrolltext">整合三大專業，<br>提供完整的食品包裝服務。</h2></div>
-      <div class="tb-offer"><a class="tb-rv" href="/collections/complete-range-of-plastic-packaging/"><figure><img src="/assets/img/about/catalog-plastic-crop.webp" alt="薪鼎公版塑膠容器" loading="lazy"></figure><div class="bd"><small>PLASTIC PACKAGING</small><h3>塑膠包裝</h3><p>食品級塑膠熱成型容器，從公版現貨到專屬模具開發，滿足不同食品的包裝需求。</p><ul><li>公版塑膠容器</li><li>塑膠客製開模</li><li>禮盒塑膠內襯</li></ul></div></a><a class="tb-rv" href="/collections/全部產品/"><figure><img src="/assets/img/c/292690362526.webp" alt="薪鼎公版設計星辰系列紙盒" loading="lazy"></figure><div class="bd"><small>PAPER PACKAGING</small><h3>紙類包裝</h3><p>豐富的公版盒型與設計系列，從直接採購、品牌套版到專屬紙盒客製。</p><ul><li>公版紙盒</li><li>公版套版客製</li><li>專屬紙盒客製</li></ul></div></a><a class="tb-rv" href="/cases/"><figure><img src="/assets/img/c/304796106910.webp" alt="SD DESIGN 設計的星夢系列包裝" loading="lazy"></figure><div class="bd"><small>SD DESIGN</small><h3>品牌與包裝設計</h3><p>以品牌策略為出發點，整合品牌定位、視覺設計與包裝生產，提升商品的市場競爭力。</p><ul><li>品牌識別設計</li><li>包裝視覺設計</li><li>設計與生產整合</li></ul></div></a></div>
+      <div class="tb-offer"><a class="tb-rv" href="/collections/complete-range-of-plastic-packaging/"><figure><img src="/assets/img/about/catalog-plastic-crop.webp" alt="薪鼎公版塑膠容器" loading="lazy"></figure><div class="bd"><small>PLASTIC PACKAGING</small><h3>塑膠包裝</h3><p>食品級塑膠熱成型容器，從公版現貨到專屬模具開發，滿足不同食品的包裝需求。</p><ul><li>公版塑膠容器</li><li>塑膠客製開模</li><li>禮盒塑膠內襯</li></ul></div></a><a class="tb-rv" href="/collections/全部產品/"><figure><img src="/assets/img/c/304796106910.webp" alt="薪鼎公版設計星夢系列紙盒" loading="lazy"></figure><div class="bd"><small>PAPER PACKAGING</small><h3>紙類包裝</h3><p>豐富的公版盒型與設計系列，從直接採購、品牌套版到專屬紙盒客製。</p><ul><li>公版紙盒</li><li>公版套版客製</li><li>專屬紙盒客製</li></ul></div></a><a class="tb-rv" href="/cases/mijiou"><figure><img src="/assets/img/about/case-mijiou.webp" alt="SD DESIGN 品牌設計案例：MIJIOU 咪玖禮盒與提袋" loading="lazy"><span class="case">作品案例｜MIJIOU 咪玖 →</span></figure><div class="bd"><small>SD DESIGN</small><h3>品牌與包裝設計</h3><p>以品牌策略為出發點，整合品牌定位、視覺設計與包裝生產，提升商品的市場競爭力。</p><ul><li>品牌識別設計</li><li>包裝視覺設計</li><li>設計與生產整合</li></ul></div></a></div>
     </div>
   </section>
 
