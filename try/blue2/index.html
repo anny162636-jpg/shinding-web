@@ -897,6 +897,23 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 .tb-help2 .bd p { margin: 0; line-height: 1.85; color: var(--ink-soft); font-size: 14.5px; }
 .tb-help2 .bd u { margin-top: auto; padding-top: 10px; text-decoration: none; font-weight: 700; color: var(--deep-blue); }
 @media (max-width: 960px) { .tb-help2 { grid-template-columns: 1fr; } .tb-help2::before { display: none; } }
+
+/* 核心價值：無照片版，線條圖示＋描線動畫 */
+.tb-vals2 { background: linear-gradient(180deg, var(--white), var(--tb-tint)); }
+.tb-v2 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
+.tb-v2 li { position: relative; padding: 30px 26px 30px; border-radius: 22px; background: var(--white); border: 1px solid var(--line); transition: translate .35s, box-shadow .35s, border-color .35s; transition-delay: var(--d, 0s); }
+.tb-v2 li:hover { translate: 0 -6px; box-shadow: 0 22px 44px rgba(8,59,116,.12); border-color: var(--purple-30); }
+.tb-v2 .ico { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: var(--purple-10); color: var(--brand-purple); transition: background .35s, color .35s, transform .5s cubic-bezier(.2,.7,.2,1); }
+.tb-v2 .ico svg { width: 34px; height: 34px; }
+.tb-v2 .ico svg * { stroke-dasharray: 80; stroke-dashoffset: 80; transition: stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1); transition-delay: calc(var(--d, 0s) + .3s); }
+.tb-v2 li.in .ico svg * { stroke-dashoffset: 0; }
+.tb-v2 li:hover .ico { background: var(--brand-purple); color: var(--white); transform: rotate(-6deg) scale(1.06); }
+.tb-v2 .n { position: absolute; right: 24px; top: 26px; font: 600 40px/1 var(--font-en); color: var(--tb-tint); -webkit-text-stroke: 1px var(--purple-30); }
+.tb-v2 b { display: block; margin: 26px 0 10px; font-size: 21px; color: var(--deep-blue); }
+.tb-v2 p { margin: 0; font-size: 14.5px; line-height: 1.85; color: var(--ink-soft); }
+@media (max-width: 960px) { .tb-v2 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .tb-v2 { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .tb-v2 .ico svg * { stroke-dashoffset: 0; transition: none; } }
 </style>
 <div class="tb">
   <p class="tb-note">這是「關於薪鼎」試作 B 版（五階段架構），用來跟 A 版 /try/blue/ 比較，不在選單裡。</p>
@@ -960,10 +977,7 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
   <section class="tb-sec">
     <div class="tb-wrap">
       <div class="tb-sec-head"><span class="tb-stage">04 WHY SHIN DING</span><h2 class="tb-h2 tb-scrolltext">我們在乎的不只是包裝，<br>更是你的經營效益。</h2></div>
-      <p class="tb-variant">方案一：每張卡配對應照片</p>
       <div class="tb-why6p"><a class="tb-wp tb-rv" href="/collections/禮盒內襯-副本/"><figure><img src="/assets/img/c/292690264222.webp" alt="" loading="lazy"></figure><div class="bd"><span class="en">TIME EFFICIENCY</span><span class="key">78 款</span><span class="keysub">公版紙盒，已配好對應的塑膠內襯</span><h3>省時省力，一次配齊</h3><p>整合紙盒、塑膠內襯與包裝配件，減少跨廠商採購及尺寸確認的時間成本。</p></div></a><a class="tb-wp tb-rv" href="/cases/"><figure><img src="/assets/img/about/val-03.webp" alt="" loading="lazy"></figure><div class="bd"><span class="en">BRAND VALUE</span><span class="key">SD DESIGN</span><span class="keysub">品牌策略 × 包裝設計</span><h3>讓產品更有競爭力</h3><p>以品牌策略規劃包裝，兼顧商品賣相、品牌辨識與市場定位，讓包裝成為你的銷售助力。</p></div></a><a class="tb-wp tb-rv" href="/collections/全部產品/"><figure><img src="/assets/img/about/samples-paper.webp" alt="" loading="lazy"></figure><div class="bd"><span class="en">COST EFFICIENCY</span><span class="key">近 500 款</span><span class="keysub">公版現貨商品</span><h3>成本經濟，選擇實在</h3><p>豐富的公版現貨，免開模、免設計費，小量也能採購，讓包裝預算更容易掌握。</p></div></a><a class="tb-wp tb-rv" href="/contact/"><figure><img src="/assets/img/about/val-01.webp?v=2" alt="" loading="lazy"></figure><div class="bd"><span class="en">DEDICATED SERVICE</span><span class="key">專人窗口</span><span class="keysub">官方 LINE・業務專人</span><h3>專人服務，少走冤枉路</h3><p>從包裝選擇、規格確認到打樣出貨，專人協助與溝通，讓採購過程更省心。</p></div></a><a class="tb-wp tb-rv" href="/custom-plastic/quality/"><figure><img src="/assets/video/about-line-poster.jpg?v=2" alt="" loading="lazy"></figure><div class="bd"><span class="en">STABLE QUALITY</span><span class="key">ISO 22000</span><span class="keysub">HACCP 食品安全管理</span><h3>品質穩定，經營更安心</h3><p>透過食品安全管理與製程品質管控，降低包裝品質不穩定所帶來的營運風險。</p></div></a><a class="tb-wp tb-rv" href="/custom-plastic/"><figure><img src="/assets/img/about/val-02.webp" alt="" loading="lazy"></figure><div class="bd"><span class="en">DIRECT FROM FACTORY</span><span class="key">31 年</span><span class="keysub">台灣自有產線</span><h3>直接對接工廠，供應更可靠</h3><p>31 年製造經驗與台灣自有產線，直接掌握塑膠包裝的開發、生產與交付流程。</p></div></a></div>
-      <p class="tb-variant" style="margin-top:96px">方案二：少圖版（文字排版）</p>
-      <ol class="tb-why6t"><li class="tb-rv"><a href="/collections/禮盒內襯-副本/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="n">01</span><span class="en">TIME EFFICIENCY</span><span class="key">78 款</span><span class="keysub">公版紙盒，已配好對應的塑膠內襯</span><h3>省時省力，一次配齊</h3><p>整合紙盒、塑膠內襯與包裝配件，減少跨廠商採購及尺寸確認的時間成本。</p></a></li><li class="tb-rv"><a href="/cases/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-1.4-1.3-1.7-1.3-3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span><span class="n">02</span><span class="en">BRAND VALUE</span><span class="key">SD DESIGN</span><span class="keysub">品牌策略 × 包裝設計</span><h3>讓產品更有競爭力</h3><p>以品牌策略規劃包裝，兼顧商品賣相、品牌辨識與市場定位，讓包裝成為你的銷售助力。</p></a></li><li class="tb-rv"><a href="/collections/全部產品/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h2M3 9h18"/></svg></span><span class="n">03</span><span class="en">COST EFFICIENCY</span><span class="key">近 500 款</span><span class="keysub">公版現貨商品</span><h3>成本經濟，選擇實在</h3><p>豐富的公版現貨，免開模、免設計費，小量也能採購，讓包裝預算更容易掌握。</p></a></li><li class="tb-rv"><a href="/contact/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><span class="n">04</span><span class="en">DEDICATED SERVICE</span><span class="key">專人窗口</span><span class="keysub">官方 LINE・業務專人</span><h3>專人服務，少走冤枉路</h3><p>從包裝選擇、規格確認到打樣出貨，專人協助與溝通，讓採購過程更省心。</p></a></li><li class="tb-rv"><a href="/custom-plastic/quality/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span class="n">05</span><span class="en">STABLE QUALITY</span><span class="key">ISO 22000</span><span class="keysub">HACCP 食品安全管理</span><h3>品質穩定，經營更安心</h3><p>透過食品安全管理與製程品質管控，降低包裝品質不穩定所帶來的營運風險。</p></a></li><li class="tb-rv"><a href="/custom-plastic/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 21V10l5 3V10l5 3V5h4v16z"/><path d="M3 21h18M7 17h2M12 17h2"/></svg></span><span class="n">06</span><span class="en">DIRECT FROM FACTORY</span><span class="key">31 年</span><span class="keysub">台灣自有產線</span><h3>直接對接工廠，供應更可靠</h3><p>31 年製造經驗與台灣自有產線，直接掌握塑膠包裝的開發、生產與交付流程。</p></a></li></ol>
     </div>
   </section>
 
@@ -1010,19 +1024,10 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
     </div>
   </section>
 
-  <section class="tb-sec tb-vals">
-    <div class="tb-wrap tb-vals-in">
-      <div class="tb-vals-media tb-rv" id="tbValsMedia">
-        <img class="on" src="/assets/img/about/val-01.webp?v=2" alt="薪鼎客服團隊" loading="lazy">
-        <img src="/assets/img/about/val-02.webp" alt="薪鼎廠區出貨" loading="lazy">
-        <img src="/assets/img/about/val-03.webp" alt="薪鼎盒型結構設計" loading="lazy">
-        <img src="/assets/img/about/val-04.webp?v=2" alt="薪鼎公版設計星夢系列紙盒" loading="lazy">
-      </div>
-      <div>
-        <span class="tb-pill">CORE VALUES</span>
-        <h2 class="tb-h2 tb-scrolltext">以專業做好每一個細節，<br>以誠信建立每一段合作。</h2>
-        <ol class="tb-vals-list" id="tbValsList"><li class="tb-rv on"><span class="n">01</span><div><b>誠信正直</b><p>重視每一次合作，以透明溝通建立長期信任。</p></div></li><li class="tb-rv"><span class="n">02</span><div><b>品質卓越</b><p>從材料選擇到生產管理，重視品質的一致性與穩定性。</p></div></li><li class="tb-rv"><span class="n">03</span><div><b>創新求進</b><p>持續精進製造技術、包裝設計與服務流程，回應不斷改變的市場需求。</p></div></li><li class="tb-rv"><span class="n">04</span><div><b>永續經營</b><p>從材料應用、包裝結構到生產流程，持續探索更合適的資源運用方式。</p></div></li></ol>
-      </div>
+  <section class="tb-sec tb-vals2">
+    <div class="tb-wrap">
+      <div class="tb-sec-head"><span class="tb-pill">CORE VALUES</span><h2 class="tb-h2 tb-scrolltext">以專業做好每一個細節，<br>以誠信建立每一段合作。</h2></div>
+      <ol class="tb-v2"><li class="tb-rv" style="--d: 0s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l4-4 4 3 3-2 7 5"/><path d="M7 8l-4 4 6 6 2-2"/><path d="M21 14l-6 5-3-3"/><path d="M11 16l2 2"/></svg></span><span class="n">01</span><b>誠信正直</b><p>重視每一次合作，以透明溝通建立長期信任。</p></li><li class="tb-rv" style="--d: 0.12s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/><path d="M9.5 9l1.8 1.8L15 7.5"/></svg></span><span class="n">02</span><b>品質卓越</b><p>從材料選擇到生產管理，重視品質的一致性與穩定性。</p></li><li class="tb-rv" style="--d: 0.24s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span class="n">03</span><b>創新求進</b><p>持續精進製造技術、包裝設計與服務流程，回應不斷改變的市場需求。</p></li><li class="tb-rv" style="--d: 0.36s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg></span><span class="n">04</span><b>永續經營</b><p>從材料應用、包裝結構到生產流程，持續探索更合適的資源運用方式。</p></li></ol>
     </div>
   </section>
 
