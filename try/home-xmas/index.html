@@ -563,10 +563,6 @@ MANUFACTURER</p>
 .so-stats b { display: block; font: 700 clamp(26px, 2.6vw, 38px)/1 var(--font-en); }
 .so-stats b small { font-size: .45em; margin-left: 2px; }
 .so-stats span { display: block; margin-top: 6px; font-size: 13px; color: color-mix(in srgb, var(--white) 75%, transparent); }
-/* credits 條：深灰（2026-12-01 試色，原本深藍） */
-.so-dock--cred { background: var(--ink); }
-.so-dock--cred video { opacity: .28; filter: grayscale(1); }
-.so-dock--cred::after { background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 94%, transparent) 30%, color-mix(in srgb, var(--ink) 72%, transparent)); }
 .so-dock:not(.so-dock--cred) { padding: 0; gap: 0; justify-content: stretch; }
 .so-it { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 14px; height: 100%; padding: 0 clamp(16px, 2vw, 28px); color: var(--white); text-decoration: none; border-left: 1px solid rgba(255,255,255,.16); transition: background .3s; }
 .so-it:first-of-type { border-left: 0; }
@@ -578,6 +574,18 @@ MANUFACTURER</p>
 .so-it small { display: block; margin-top: 2px; font-size: 13px; color: color-mix(in srgb, var(--white) 72%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .so-it::after { content: "→"; margin-left: auto; padding-left: 8px; opacity: .5; transition: opacity .3s, transform .3s; }
 .so-it:hover::after { opacity: 1; transform: translateX(3px); }
+/* 服務條（2026-12-01）：像購物站那種「現貨快速出貨／樣品申請」，線稿 icon，滑過會重畫一次 */
+.so-dock--ben { justify-content: center; gap: 0; padding: 0; }
+.so-ben { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; padding: 0 clamp(28px, 6vw, 96px); color: var(--white); text-decoration: none; }
+.so-ben + .so-ben { border-left: 2px dashed color-mix(in srgb, var(--white) 35%, transparent); }
+.so-ic { width: 58px; height: 58px; flex: 0 0 auto; }
+.so-ic path { stroke-dasharray: 120; stroke-dashoffset: 0; }
+.so-ben:hover .so-ic path, .so-dock--ben:not(.off) .so-ic path { animation: soDraw 1.4s ease both; }
+.so-ic .sp { stroke: color-mix(in srgb, var(--white) 60%, transparent); }
+@keyframes soDraw { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+.so-ben b { display: block; font-size: clamp(20px, 1.8vw, 26px); letter-spacing: .06em; }
+.so-ben em { display: block; margin-top: 4px; font-style: normal; font-size: clamp(15px, 1.3vw, 19px); font-weight: 700; color: color-mix(in srgb, var(--white) 75%, transparent); }
+.so-ben:hover em { color: var(--white); }
 /* 輪播控制：一直在最上層，兩種 Banner 都看得到 */
 .so-nav { position: absolute; z-index: 4; right: max(16px, calc((100vw - var(--container)) / 2 + 16px)); top: 22px; display: flex; align-items: center; gap: 10px; }
 .so-dot { position: relative; min-width: 96px; padding: 0 0 8px; border: 0; background: none; text-align: left; font: inherit; font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--ink) 55%, transparent); cursor: pointer; }
@@ -603,7 +611,7 @@ MANUFACTURER</p>
   .so-h { font-size: 36px; }
   .so-btns a { padding: 12px 20px; }
 }
-@media (max-width: 760px) { .so-id { display: none; } .so-stats { width: 100%; justify-content: space-between; } .so-stats span { font-size: 12px; } .so-it { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 0 10px; } .so-it img { display: none; } .so-it::after { display: none; } .so-it b { font-size: 13px; white-space: normal; } .so-it small { display: none; } }
+@media (max-width: 760px) { .so-ben { padding: 0 14px; gap: 8px; } .so-ic { width: 34px; height: 34px; } .so-ben b { font-size: 15px; } .so-ben em { font-size: 12px; } .so-id { display: none; } .so-stats { width: 100%; justify-content: space-between; } .so-stats span { font-size: 12px; } .so-it { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 0 10px; } .so-it img { display: none; } .so-it::after { display: none; } .so-it b { font-size: 13px; white-space: normal; } .so-it small { display: none; } }
 @media (prefers-reduced-motion: reduce) { .so-snow { display: none; } }
 </style>
 <div class="so" id="so" aria-roledescription="carousel" aria-label="本月主打">
@@ -627,10 +635,16 @@ MANUFACTURER</p>
   <button type="button" class="so-arr" data-d="1" aria-label="下一張">›</button>
 </div>
 <div class="so-docks" id="soDocks">
-<div class="so-dock so-dock--cred">
-  <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-banner-poster.jpg" aria-hidden="true"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
-  <div class="so-id"><small>SINCE 1995</small><b>食品包裝製造專家</b><span>塑膠容器・外帶包裝・客製紙盒</span></div>
-  <div class="so-stats"><div><b>31<small>年</small></b><span>包裝製造經驗</span></div><div><b>10,000<small>+</small></b><span>服務客戶</span></div><div><b>95<small>%</small></b><span>準時交貨</span></div></div>
+<div class="so-dock so-dock--cred so-dock--ben">
+  <a class="so-ben" href="/collections/全部產品/">
+    <svg class="so-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="d" d="M22 18l18-8 18 8v22l-18 8-18-8z"/><path class="d" d="M22 18l18 8 18-8M40 26v22"/><path class="d" d="M31 14l18 8v8"/><path class="sp" d="M4 26h12M8 33h9M2 40h14"/></svg>
+    
+    <span><b>現貨商品</b><em>快速出貨</em></span>
+  </a><a class="so-ben" href="/contact/">
+    <svg class="so-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="d" d="M8 44h10l10 4h14c3 0 4-4 1-5l-10-3"/><path class="d" d="M18 40l8-6c3-2 6-2 9 0l12 8 9-5c3-1 5 2 3 4l-15 11-18-1"/><path class="d" d="M28 8h18v18H28z"/><path class="d" d="M28 15h18M37 8v7"/></svg>
+    <span><b>樣品申請</b><em>索樣請洽官方 LINE</em></span>
+  </a>
+</div>
 </div>
 </div>
 <script>
