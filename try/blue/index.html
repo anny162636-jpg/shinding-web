@@ -690,6 +690,20 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 .tb-doc img { width: 100%; height: 100%; object-fit: cover; opacity: 1; display: block; }
 .tb-docs small { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
 @media (max-width: 960px) { .tb-docs { grid-template-columns: 1fr 1fr; } }
+
+.tb-ind-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 220px; gap: 12px; margin-top: 40px; }
+.tb-ind { position: relative; margin: 0; border-radius: 16px; overflow: hidden; }
+.tb-ind:nth-child(1) { grid-column: span 3; grid-row: span 2; }
+.tb-ind:nth-child(2), .tb-ind:nth-child(3) { grid-column: span 3; }
+.tb-ind:nth-child(n+4) { grid-column: span 2; }
+.tb-ind img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.tb-ind:hover img { transform: scale(1.06); }
+.tb-ind figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 14px; color: var(--white); font-weight: 700; font-size: 17px; background: linear-gradient(transparent, color-mix(in srgb, var(--deep-blue) 80%, transparent)); }
+@media (max-width: 960px) { .tb-ind-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; } .tb-ind:nth-child(n) { grid-column: span 1; grid-row: span 1; } .tb-ind:nth-child(1) { grid-column: span 2; grid-row: span 1; } }
+
+.tb-expo { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tb-expo figure { aspect-ratio: 4 / 5 !important; }
+@media (max-width: 960px) { .tb-expo { grid-template-columns: 1fr 1fr; } .tb-expo figure:first-child { grid-column: span 2; aspect-ratio: 16 / 9 !important; } }
 </style>
 
 <div class="tb">
@@ -814,22 +828,21 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
     </div>
   </section>
 
-  <section class="tb-slider" id="tbSlider" aria-label="服務產業"><div class="tb-slide on"><img src="/assets/img/about/scene-bakery.webp?v=3" alt="烘焙坊" loading="lazy"></div><div class="tb-slide"><img src="/assets/img/about/scene-cake.webp?v=3" alt="蛋糕店" loading="lazy"></div><div class="tb-slide"><img src="/assets/img/about/scene-gift.webp?v=3" alt="機場伴手禮" loading="lazy"></div><div class="tb-slide"><img src="/assets/img/about/scene-cafe.webp?v=3" alt="連鎖咖啡店" loading="lazy"></div><div class="tb-slide"><img src="/assets/img/about/scene-festive.webp?v=3" alt="中秋節慶" loading="lazy"></div><div class="tb-slide"><img src="/assets/img/about/scene-catering.webp?v=3" alt="企業外燴" loading="lazy"></div>
-    <div class="tb-slider-top"><div class="tb-wrap"><span class="tb-pill tb-pill--glass">服務產業</span><h2 class="tb-h2" style="color:var(--white);max-width:14em">上萬家品牌，<br>每天都在用薪鼎</h2></div></div>
-    <div class="tb-slider-bot"><div class="tb-wrap">
-      <div class="tb-slider-cap"><small>WHO WE SERVE</small><b id="tbCap">烘焙坊</b></div>
-      <div class="tb-dots"><button type="button" aria-label="烘焙坊" class="on"></button><button type="button" aria-label="蛋糕店"></button><button type="button" aria-label="機場伴手禮"></button><button type="button" aria-label="連鎖咖啡店"></button><button type="button" aria-label="中秋節慶"></button><button type="button" aria-label="企業外燴"></button></div>
-      <div class="tb-arrows"><button type="button" data-d="-1" aria-label="上一張">←</button><button type="button" data-d="1" aria-label="下一張">→</button></div>
-    </div></div>
+  <section class="tb-sec tb-inds">
+    <div class="tb-wrap">
+      <span class="tb-pill">服務產業</span>
+      <h2 class="tb-h2 tb-scrolltext">上萬家品牌，每天都在用薪鼎</h2>
+      <div class="tb-ind-grid"><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-bakery.webp?v=3" alt="烘焙坊" loading="lazy"><figcaption>烘焙坊</figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-cake.webp?v=3" alt="蛋糕店" loading="lazy"><figcaption>蛋糕店</figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-gift.webp?v=3" alt="機場伴手禮" loading="lazy"><figcaption>機場伴手禮</figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-cafe.webp?v=3" alt="連鎖咖啡店" loading="lazy"><figcaption>連鎖咖啡店</figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-festive.webp?v=3" alt="中秋節慶" loading="lazy"><figcaption>中秋節慶</figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-catering.webp?v=3" alt="企業外燴" loading="lazy"><figcaption>企業外燴</figcaption></figure></div>
+    </div>
   </section>
 
   <section class="tb-sec tb-vals">
     <div class="tb-wrap tb-vals-in">
       <div class="tb-vals-media tb-rv" id="tbValsMedia">
-        <img class="on" src="/assets/img/about/val-01.webp" alt="薪鼎客服團隊" loading="lazy">
+        <img class="on" src="/assets/img/about/val-01.webp?v=2" alt="薪鼎客服團隊" loading="lazy">
         <img src="/assets/img/about/val-02.webp" alt="薪鼎廠區出貨" loading="lazy">
         <img src="/assets/img/about/val-03.webp" alt="薪鼎盒型結構設計" loading="lazy">
-        <img src="/assets/img/about/val-04.webp" alt="薪鼎團隊" loading="lazy">
+        <img src="/assets/img/about/val-04.webp?v=2" alt="薪鼎公版設計星夢系列紙盒" loading="lazy">
       </div>
       <div>
         <span class="tb-pill">HOW WE WORK</span>
@@ -845,6 +858,7 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
       <h2 class="tb-h2 tb-scrolltext">薪鼎大事紀</h2>
       <ol class="tb-tl-list"><li class="tb-rv"><b>1995</b><span>從食品塑膠嵌盒起家</span></li><li class="tb-rv"><b>2002</b><span>成立紙類包裝部門，塑膠與紙開始一起搭配</span></li><li class="tb-rv"><b>2006</b><span>薪鼎新廠落成</span></li><li class="tb-rv"><b>2013</b><span>取得 ISO 22000、HACCP 認證</span></li><li class="tb-rv"><b>2023</b><span>品牌全面升級：先把自己做好，才能把客戶的品牌照顧好</span></li><li class="tb-rv"><b>2025</b><span>積極拓展海外市場</span></li><li class="tb-rv"><b>2026</b><span>啟動廠區升級與倉儲擴建</span></li><li class="tb-rv"><b>2027</b><span>智慧製造全面升級，產線自動化與數位管理同步到位</span></li></ol>
       <div class="tb-expo">
+        <figure class="tb-rv"><img src="/assets/img/about/expo-2016.webp" alt="薪鼎 2016 台北國際食品展攤位與團隊" loading="lazy"><figcaption><b>2016</b>台北國際食品展</figcaption></figure>
         <figure class="tb-rv"><img src="/assets/img/about/expo-2023.webp" alt="薪鼎 2023 台北國際食品展攤位" loading="lazy"><figcaption><b>2023</b>台北國際食品展</figcaption></figure>
         <figure class="tb-rv"><img src="/assets/img/about/expo-2023-2.webp" alt="薪鼎 2023 台北國際食品展洽談區" loading="lazy"><figcaption><b>2023</b>台北國際食品展・洽談區</figcaption></figure>
         <figure class="tb-rv"><img src="/assets/img/about/expo-2025.webp" alt="SENIOR DEED 2025 美國 PACK EXPO 攤位" loading="lazy"><figcaption><b>2025</b>美國 PACK EXPO</figcaption></figure>
@@ -912,12 +926,6 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
     if (cta) { var r2 = cta.getBoundingClientRect(); var q = Math.min(1, Math.max(0, (vh - r2.top) / (vh + r2.height))); cta.querySelector('img').style.setProperty('--z', (1.15 - q*0.15).toFixed(3)); }
   }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  var sl = document.getElementById('tbSlider'), slides = sl.querySelectorAll('.tb-slide'), dots = sl.querySelectorAll('.tb-dots button'), cap = document.getElementById('tbCap'), idx = 0, timer;
-  var names = [...dots].map(function(d){ return d.getAttribute('aria-label'); });
-  function go(i){ idx = (i + slides.length) % slides.length; slides.forEach(function(s,k){ s.classList.toggle('on', k===idx); }); dots.forEach(function(d,k){ d.classList.toggle('on', k===idx); }); cap.textContent = names[idx]; clearInterval(timer); timer = setInterval(function(){ go(idx+1); }, 5000); }
-  dots.forEach(function(d,k){ d.addEventListener('click', function(){ go(k); }); });
-  sl.querySelectorAll('.tb-arrows button').forEach(function(b){ b.addEventListener('click', function(){ go(idx + Number(b.dataset.d)); }); });
-  go(0);
   var hv = document.getElementById('tbHeroVid');
   if (hv && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     hv.play().catch(function(){});
