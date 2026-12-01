@@ -563,7 +563,7 @@ MANUFACTURER</p>
 .so-stats b { display: block; font: 700 clamp(26px, 2.6vw, 38px)/1 var(--font-en); }
 .so-stats b small { font-size: .45em; margin-left: 2px; }
 .so-stats span { display: block; margin-top: 6px; font-size: 13px; color: color-mix(in srgb, var(--white) 75%, transparent); }
-.so-dock { padding: 0; gap: 0; justify-content: stretch; }
+.so-dock:not(.so-dock--cred) { padding: 0; gap: 0; justify-content: stretch; }
 .so-it { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 14px; height: 100%; padding: 0 clamp(16px, 2vw, 28px); color: var(--white); text-decoration: none; border-left: 1px solid rgba(255,255,255,.16); transition: background .3s; }
 .so-it:first-of-type { border-left: 0; }
 .so-it:hover { background: rgba(255,255,255,.08); }
@@ -599,7 +599,7 @@ MANUFACTURER</p>
   .so-h { font-size: 36px; }
   .so-btns a { padding: 12px 20px; }
 }
-@media (max-width: 760px) { .so-it { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 0 10px; } .so-it img { display: none; } .so-it::after { display: none; } .so-it b { font-size: 13px; white-space: normal; } .so-it small { display: none; } }
+@media (max-width: 760px) { .so-id { display: none; } .so-stats { width: 100%; justify-content: space-between; } .so-stats span { font-size: 12px; } .so-it { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 0 10px; } .so-it img { display: none; } .so-it::after { display: none; } .so-it b { font-size: 13px; white-space: normal; } .so-it small { display: none; } }
 @media (prefers-reduced-motion: reduce) { .so-snow { display: none; } }
 </style>
 <div class="so" id="so" aria-roledescription="carousel" aria-label="本月主打">
@@ -626,18 +626,13 @@ MANUFACTURER</p>
   <button type="button" class="so-arr" data-d="-1" aria-label="上一張">‹</button>
   <button type="button" class="so-dot on"><span>聖誕主打</span><i></i></button><button type="button" class="so-dot"><span>暮光系列</span><i></i></button><button type="button" class="so-dot"><span>薪鼎製造</span><i></i></button>
   <button type="button" class="so-arr" data-d="1" aria-label="下一張">›</button>
-</div><div class="so-docks" id="soDocks">
-
-<div class="so-dock">
-  <video autoplay muted loop playsinline preload="none" poster="/assets/video/hero-banner-poster.jpg" aria-hidden="true"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
-  <a class="so-it" href="/products/6k手提點心盒_聖誕祈願-食品級/"><img src="/assets/img/home/pick-7535999320222.webp" alt="" loading="lazy"><span><em>熱銷</em><b>6K手提點心盒｜聖誕祈願</b><small>現貨</small></span></a><a class="so-it" href="/products/_/"><img src="/assets/img/home/pick-7005897162910.webp" alt="" loading="lazy"><span><em>熱銷</em><b>聖誕禮盒｜雪橇盒</b><small>現貨</small></span></a><a class="so-it" href="/contact/"><span><em>公告</em><b>聖誕包裝系列開放訂購</b><small>索樣、報價與訂購請洽官方 LINE</small></span></a>
 </div>
-
-<div class="so-dock off">
-  <video autoplay muted loop playsinline preload="none" poster="/assets/video/hero-banner-poster.jpg" aria-hidden="true"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
-  <a class="so-it" href="/collections/暮光系列/"><span><em>系列</em><b>暮光系列</b><small>手提袋・禮盒・餅乾盒一系列配齊</small></span></a><a class="so-it" href="/products/sd-z66_catering-trays/"><img src="/assets/img/home/pick-7006035706014.webp" alt="" loading="lazy"><span><em>熱銷</em><b>SD-Z66</b><small>6格圓形盤・現貨</small></span></a><a class="so-it" href="/contact/"><span><em>公告</em><b>索樣、報價與訂購</b><small>請洽官方 LINE</small></span></a>
+<div class="so-docks" id="soDocks">
+<div class="so-dock so-dock--cred">
+  <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-banner-poster.jpg" aria-hidden="true"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video>
+  <div class="so-id"><small>SINCE 1995</small><b>食品包裝製造專家</b><span>塑膠容器・外帶包裝・客製紙盒</span></div>
+  <div class="so-stats"><div><b>31<small>年</small></b><span>包裝製造經驗</span></div><div><b>10,000<small>+</small></b><span>服務客戶</span></div><div><b>95<small>%</small></b><span>準時交貨</span></div></div>
 </div>
-
 </div>
 <script>
 (function(){
@@ -654,7 +649,7 @@ MANUFACTURER</p>
     k = (i + n) % n;
     var core = k >= slides.length;
     slides.forEach(function(s, j){ s.classList.toggle('on', j === k); });
-    so.classList.toggle('off', core); nav.classList.toggle('so-dark', core); docks.forEach(function(d, j){ d.classList.toggle('off', j !== k); });
+    so.classList.toggle('off', core); nav.classList.toggle('so-dark', core); docks.forEach(function(d){ d.classList.toggle('off', core); });
     dots.forEach(function(d, j){ d.classList.remove('on'); void d.offsetWidth; d.classList.toggle('on', j === k); });
     if (core) replayCore();
     left = dur; arm();
