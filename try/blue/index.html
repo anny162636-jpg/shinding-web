@@ -670,6 +670,19 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 .tb-cta-note { font-size: 14px; margin-top: 20px !important; }
 .tb-cta-note a { color: var(--accent-yellow); }
 @media (max-width: 960px) { .tb-stats-in { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 24px; } .tb-stat:nth-child(4) { border-left: 0; } .tb-story-in, .tb-plastic-head, .tb-paper-in { grid-template-columns: 1fr; } .tb-pseries { grid-template-columns: 1fr 1fr; } .tb-paper-pts, .tb-choose { grid-template-columns: 1fr; } }
+
+.tb-review { background: var(--tb-tint); }
+.tb-review-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.tb-gscore { display: block; margin-top: 24px; text-decoration: none; color: var(--ink); }
+.tb-gscore b { font: 600 56px/1 var(--font-en); color: var(--brand-purple); margin-right: 10px; }
+.tb-review .stars { color: var(--brand-purple); letter-spacing: 2px; font-size: 18px; }
+.tb-gscore small { display: block; margin-top: 6px; color: var(--ink-soft); }
+.tb-gscore u { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--deep-blue); text-decoration: none; }
+.tb-quote { margin: 0; padding: clamp(24px, 4vw, 44px); border-radius: 20px; background: var(--white); box-shadow: 0 18px 40px rgba(8,59,116,.08); }
+.tb-quote blockquote { margin: 14px 0 20px; font-size: clamp(16px, 1.4vw, 19px); line-height: 2; }
+.tb-quote figcaption { font-size: 14px; color: var(--ink-soft); }
+.tb-quote figcaption b { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--deep-blue); color: var(--white); font-family: var(--font-en); margin-right: 10px; }
+@media (max-width: 960px) { .tb-review-in { grid-template-columns: 1fr; } }
 </style>
 
 <div class="tb">
@@ -837,6 +850,21 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
       <h2 class="tb-h2">台灣製造，交付全球</h2>
       <p>以 SENIOR DEED 品牌服務海外食品品牌與通路，從小量訂單到大量生產都能彈性配合；提供規格、樣品與認證文件的溝通，交期穩定，讓海外客戶也能安心合作。</p>
       <a class="tb-btn" href="https://www.seniordeed.com/">SENIOR DEED 國際站 <i>→</i></a>
+    </div>
+  </section>
+
+  <section class="tb-sec tb-review">
+    <div class="tb-wrap tb-review-in">
+      <div>
+        <span class="tb-pill">CUSTOMER REVIEWS</span>
+        <h2 class="tb-h2 tb-scrolltext">客戶怎麼說</h2>
+        <a class="tb-gscore" href="https://www.google.com/maps/place/?q=place_id:ChIJNwW1Y583aTQRlaL2G8lvh5M" target="_blank" rel="noopener"><b>5.0</b><span class="stars" aria-hidden="true">★★★★★</span><small>Google 評價・492 則</small><u>到 Google 看全部評價 →</u></a>
+      </div>
+      <figure class="tb-quote tb-rv">
+        <span class="stars" aria-label="五顆星">★★★★★</span>
+        <blockquote>謝謝薪鼎幫我們製作禮盒，一開始抱持著問問看的心情，沒想到薪鼎的接洽人員很專業也很有耐心，告訴我們製作過程的細節，後來就決定要製作了！製作過程，整個薪鼎團隊也非常專業，流程跑得很順暢，一步一步帶領我們前進，最後禮盒也比預期的早完成，讓我們有更多時間準備新春活動，真的很謝謝謝薪鼎，禮盒的質感也很棒喔！</blockquote>
+        <figcaption><b>G.</b>客製禮盒客戶・Google 評論</figcaption>
+      </figure>
     </div>
   </section>
 
