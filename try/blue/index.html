@@ -354,6 +354,7 @@
 .tb-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 70%, transparent) 0%, transparent 60%); }
 .tb-hero-in { width: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px; align-items: end; padding-block: 120px 64px; }
 .tb-hero h1 { margin: 20px 0 18px; font-size: clamp(30px, 4.6vw, 64px); line-height: 1.18; letter-spacing: .02em; }
+.tb-hero h1 { font-size: clamp(25px, 3.9vw, 54px); letter-spacing: .01em; }
 .tb-hero h1 .w { display: inline-block; opacity: .18; transition: opacity .5s; }
 .tb-hero h1 .w.on { opacity: 1; }
 .tb-hero p { max-width: 34em; margin: 0 0 30px; line-height: 1.9; color: rgba(255,255,255,.86); }
@@ -565,7 +566,7 @@
 .tb-export .tb-h2 { color: var(--white); }
 .tb-export p { max-width: 30em; margin: 16px 0 28px; line-height: 1.9; color: rgba(255,255,255,.9); }
 
-.tb-hero .tb-hero-sub { font-size: clamp(17px, 1.6vw, 22px); font-weight: 600; color: var(--white); letter-spacing: .04em; margin: 0 0 30px; }
+.tb-hero .tb-hero-sub { max-width: 34em; line-height: 1.8; font-size: clamp(16px, 1.35vw, 19px); font-weight: 500; color: var(--white); letter-spacing: .04em; margin: 0 0 30px; }
 
 .tb-mcol.is-paper img, .tb-mcol.is-wht img { background: var(--white); object-fit: contain; }
 
@@ -717,8 +718,8 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
     <div class="tb-wrap tb-hero-in">
       <div>
         <span class="tb-pill tb-pill--glass">SINCE 1995・台灣食品包裝製造</span>
-        <h1 id="tbH1">31年包裝專業，|成就上萬家的品牌價值。</h1>
-        <p class="tb-hero-sub">從公版現貨、品牌設計到客製量產，讓食品包裝更簡單。</p>
+        <h1 id="tbH1">深耕食品包裝31年，|從專業製造到完整包裝整合。</h1>
+        <p class="tb-hero-sub">從塑膠熱成型、紙類包裝到品牌設計，薪鼎以製造為根基，持續拓展包裝的可能，為食品產業提供更完整的包裝服務。</p>
         <a class="tb-btn" href="/contact/">聯絡詢價 <i>→</i></a>
       </div>
       <ul class="tb-glass-certs tb-rv" aria-label="認證與稽核"><li><img src="/assets/img/about/cert-01_ISO-22000-trim.webp" alt="ISO 22000"></li><li><img src="/assets/img/about/cert-02_HACCP-trim.webp" alt="HACCP"></li><li><img src="/assets/img/about/cert-03_SEDEX-trim.webp" alt="Sedex"></li><li><img src="/assets/img/about/cert-04_SMETA-trim.webp" alt="SMETA"></li></ul>
@@ -859,7 +860,7 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
     <div class="tb-wrap">
       <span class="tb-pill">MILESTONES</span>
       <h2 class="tb-h2 tb-scrolltext">薪鼎大事紀</h2>
-      <ol class="tb-tl-list"><li class="tb-rv"><b>1995</b><span>從食品塑膠嵌盒起家</span></li><li class="tb-rv"><b>2002</b><span>成立紙類包裝部門，塑膠與紙開始一起搭配</span></li><li class="tb-rv"><b>2006</b><span>薪鼎新廠落成</span></li><li class="tb-rv"><b>2013</b><span>取得 ISO 22000、HACCP 認證</span></li><li class="tb-rv"><b>2023</b><span>品牌全面升級：先把自己做好，才能把客戶的品牌照顧好</span></li><li class="tb-rv"><b>2025</b><span>積極拓展海外市場</span></li><li class="tb-rv"><b>2026</b><span>啟動廠區升級與倉儲擴建</span></li><li class="tb-rv"><b>2027</b><span>智慧製造全面升級，產線自動化與數位管理同步到位</span></li></ol>
+      <ol class="tb-tl-list"><li class="tb-rv"><b>1995</b><span>從食品塑膠嵌盒起家</span></li><li class="tb-rv"><b>2002</b><span>成立紙類包裝部門，塑膠與紙開始一起搭配</span></li><li class="tb-rv"><b>2006</b><span>薪鼎新廠落成</span></li><li class="tb-rv"><b>2013</b><span>取得 ISO 22000、HACCP 認證</span></li><li class="tb-rv"><b>2021</b><span>成立 SD DESIGN，拓展品牌與包裝設計服務</span></li><li class="tb-rv"><b>2023</b><span>品牌全面升級：先把自己做好，才能把客戶的品牌照顧好</span></li><li class="tb-rv"><b>2025</b><span>積極拓展海外市場</span></li><li class="tb-rv"><b>2026</b><span>啟動廠區升級與倉儲擴建</span></li><li class="tb-rv"><b>2027</b><span>智慧製造全面升級，產線自動化與數位管理同步到位</span></li></ol>
       <div class="tb-expo">
         <figure class="tb-rv"><img src="/assets/img/about/expo-2015.webp?v=2" alt="薪鼎團隊參加 2015 越南國際印刷包裝展 VNPRINTPACK" loading="lazy"><figcaption><b>2015</b>越南 VNPRINTPACK 展</figcaption></figure>
         <figure class="tb-rv"><img src="/assets/img/about/expo-2016.webp?v=2" alt="薪鼎 2016 台北國際食品展攤位與團隊" loading="lazy"><figcaption><b>2016</b>台北國際食品展</figcaption></figure>
