@@ -44,3 +44,8 @@ footer a{color:var(--purple-d);text-decoration:none}footer a:hover{text-decorati
 .sd-case .rl-end a,.sd-case .cs-next .txt-link{color:var(--purple-d)}
 .sd-case .rl-eb,.sd-case .cs-eb2{color:var(--purple-d)}
 .cta{margin-top:0}
+
+/* 案例頁 CTA 雙按鈕（客製化諮詢／看公版盒型）*/
+.cta .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta .cta-ghost{background:transparent;color:#fff;border:1.6px solid rgba(255,255,255,.78)}
+.cta .cta-ghost:hover{background:rgba(255,255,255,.12)}
