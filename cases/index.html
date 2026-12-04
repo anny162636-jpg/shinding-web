@@ -78,7 +78,12 @@
   .chip.tg{font-size:12.5px;padding:6px 13px;font-weight:700}
   .chip.tg .n{font-size:10.5px}
   .flabel.big{font-size:11px;letter-spacing:2.6px;color:var(--ink);align-self:center;padding-bottom:12px}
-  @media(max-width:640px){.frow.svc{gap:20px}.chip.tab{font-size:15.5px}}
+  @media(max-width:640px){.frow.svc{gap:10px 14px}.chip.tab{font-size:15.5px}
+    /* 手機：篩選列不固定釘住；全部獨佔首行，品牌設計包裝與公版刀模套版並列 */
+    .filters{position:static;top:auto;box-shadow:none}
+    #f-service{flex:1 1 100%;width:100%;gap:10px 14px!important}
+    #f-service>.chip.tab{flex:1 1 calc(50% - 7px);justify-content:center;text-align:center;padding-bottom:10px}
+    #f-service>.chip.tab:first-child{flex:1 1 100%}}
 
   /* ===== grid ===== */
   main{padding:26px 0 8px}
@@ -188,12 +193,12 @@
 const B="https://www.shineintw.com/assets/img/cases/";
 const W=id=>"https://static.wixstatic.com/media/"+id+"/v1/fill/w_600,h_600,al_c,q_85,enc_auto/file.jpg";
 /* 一個案例可同時掛多個標籤，會出現在各該篩選下，但永遠是同一張卡、不拆開。 */
-const CASES=[{slug:"zh25",nm:"至和中醫診所",kind:"品牌識別・品牌系統",items:"品牌使用手冊・深淺色系統・員工品牌課程・招牌與空間・衛教摺頁",cover:B+"zh25/zh25-cover3.webp",o:B+"zh25/zh25-cover3.webp",tags:["品牌識別","品牌設計包裝"]},
+const CASES=[{slug:"zh23",nm:"至和中醫診所",kind:"品牌識別・品牌應用",items:"品牌意象・標誌・色彩計畫・字型・即飲袋・名片・Banner・醫師海報",cover:B+"zh23/zh-cover.webp",o:B+"zh23/zh-cover.webp",tags:["品牌識別","品牌設計包裝"]},
 {slug:"alfredo",nm:"Alfredo",kind:"包裝設計",items:"榴槤巧克力禮盒・小盒・單顆糖果包裝",cover:"./covers/alfredo.webp",o:B+"alfredo/al-cover.webp",tags:["品牌設計包裝", "禮盒"]},
 {slug:"bd",nm:"寶達香 PAO DA SHIANG",kind:"品牌識別・懷舊線與現代線",items:"品牌策略・懷舊線／現代線標誌系統・名片・提袋・禮盒・夾鏈袋・摺頁・官網",cover:"./covers/bd.webp",o:B+"bd/bd-cover2.webp",tags:["品牌設計包裝", "禮盒", "提袋", "袋類", "盒型結構設計","品牌識別"]},
-{slug:"berry",nm:"不能莓有妳",kind:"品牌識別・標誌優化・手提盒包裝",items:"品牌識別・標誌優化・色彩計畫・品牌應用・手提盒包裝",cover:"./covers/berry.webp",o:B+"berry/bf-cover.webp",tags:["品牌設計包裝","公版套版客製","外帶盒","公版盒型","品牌識別"]},
+{slug:"berry",nm:"不能莓有妳",kind:"品牌識別・標誌優化・手提盒包裝",items:"品牌識別・標誌優化・色彩計畫・品牌應用・手提盒包裝",cover:"./covers/berry.webp",o:B+"berry/bf-cover.webp",tags:["品牌設計包裝","公版刀模套版","外帶盒","公版盒型","品牌識別"]},
 {slug:"bibi",nm:"比比炸雞 BiBi Chicken",kind:"韓式炸雞外帶包裝",items:"平放盒（大／小）・手提盒（大／小）・盒型結構設計",cover:"./covers/bibi.webp",o:B+"bibi/bb-cover2.webp",tags:["品牌設計包裝", "外帶盒", "盒型結構設計"]},
-{slug:"congge",nm:"聰哥團長",kind:"品牌識別・包裝設計・實體應用",items:"品牌形象優化・色彩計畫・禮盒包裝・店卡",cover:"./covers/congge.webp",o:B+"congge/cg-cover.webp",tags:["品牌設計包裝","公版套版客製","禮盒","公版盒型","品牌識別"]},
+{slug:"congge",nm:"聰哥團長",kind:"品牌識別・包裝設計・實體應用",items:"品牌形象優化・色彩計畫・禮盒包裝・店卡",cover:"./covers/congge.webp",o:B+"congge/cg-cover.webp",tags:["品牌設計包裝","公版刀模套版","禮盒","公版盒型","品牌識別"]},
 {slug:"dx",nm:"東興市魯肉義",kind:"經典魯肉・辣椒小魚乾 包裝設計",items:"經典魯肉 3／5 入盒・2 入辣椒小魚乾禮盒・罐標・宅配箱貼紙",cover:"./covers/dx.webp",o:B+"dx/dx-cover.webp",tags:["品牌設計包裝", "禮盒", "紙箱", "貼紙標籤"]},
 {slug:"fan",nm:"FÂN PÂTISSERIE",kind:"品牌識別",items:"Logo 設計・色彩計畫・輔助圖形・字型規範・品牌應用・品牌影片",cover:"./covers/fan.webp",o:B+"fan/fan-cover.webp",tags:["品牌設計包裝", "品牌識別"]},
 {slug:"fulcon",nm:"富爾康",kind:"護具包裝設計・品牌識別",items:"包裝設計・刀模結構・Logo 優化・CIS",cover:"./covers/fulcon.webp",o:B+"fulcon/fulcon-cover3.webp",tags:["品牌設計包裝", "盒型結構設計", "品牌識別"]},
@@ -210,43 +215,43 @@ const CASES=[{slug:"zh25",nm:"至和中醫診所",kind:"品牌識別・品牌系
 {slug:"scone",nm:"尷尬司康 Embarrassing Scone",kind:"手提緞帶飛機盒 包裝設計",items:"手提緞帶飛機盒・打凸＋印刷 三款提案",cover:"./covers/scone.webp",o:B+"scone/gg-cover.webp",tags:["品牌設計包裝","外帶盒","盒型結構設計"]},
 {slug:"sochill",nm:"敘丘食品 SOCHILL",kind:"品牌識別・果茶包裝",items:"品牌識別・標誌設計・色彩計畫・品牌應用・果茶夾鏈袋包裝",cover:"./covers/sochill.webp",o:B+"sochill/so-cover3.webp",tags:["品牌設計包裝", "袋類", "品牌識別"]},
 {slug:"ubona",nm:"UBona 啵啵香",kind:"麻辣臭豆腐・麻辣鴨血 包裝設計",items:"麻辣臭豆腐・麻辣鴨血 外盒與提袋",cover:"./covers/ubona.webp",o:B+"ubona/ub-cover5.webp",tags:["品牌設計包裝", "提袋", "外帶盒"]},
-{slug:"wumi",nm:"五麋人 WOO CHARMING",kind:"標誌優化・吉祥物優化・禮盒包裝",items:"標誌優化・吉祥物優化・色彩計畫・中秋禮盒包裝・品牌應用",cover:"./covers/wumi.webp",o:B+"wumi/wm-cover.webp",tags:["品牌設計包裝","公版套版客製","禮盒","公版盒型","品牌識別"]},
-{slug:"xiong",nm:"雄二家",kind:"品牌識別・包裝設計",items:"Logo 優化・色彩計畫・字體與輔助圖形・禮盒包裝",cover:"./covers/xiong.webp",o:B+"xiong/xiong-cover6.webp",tags:["品牌設計包裝","公版套版客製","禮盒","品牌識別","公版盒型"]},
+{slug:"wumi",nm:"五麋人 WOO CHARMING",kind:"標誌優化・吉祥物優化・禮盒包裝",items:"標誌優化・吉祥物優化・色彩計畫・中秋禮盒包裝・品牌應用",cover:"./covers/wumi.webp",o:B+"wumi/wm-cover.webp",tags:["品牌設計包裝","公版刀模套版","禮盒","公版盒型","品牌識別"]},
+{slug:"xiong",nm:"雄二家",kind:"品牌識別・包裝設計",items:"Logo 優化・色彩計畫・字體與輔助圖形・禮盒包裝",cover:"./covers/xiong.webp",o:B+"xiong/xiong-cover6.webp",tags:["品牌設計包裝","公版刀模套版","禮盒","品牌識別","公版盒型"]},
 {slug:"yg",nm:"鶯格格手工伴手禮 YING GE-GE",kind:"品牌識別・夾鏈袋與禮盒包裝",items:"標誌設計・色彩計畫・字型・輔助圖形・名片・提袋・夾鏈袋三款・禮盒三款",cover:"./covers/yg.webp",o:B+"yg/yg-cover.webp",tags:["品牌設計包裝", "禮盒", "提袋", "袋類", "品牌識別"]},
 {slug:"yuyou",nm:"魚有王",kind:"品牌識別・包裝設計",items:"品牌識別・禮盒・提袋・單入盒",cover:"./covers/yuyou.webp",o:B+"yuyou/yuyou-cover2.webp",tags:["品牌設計包裝", "禮盒", "提袋", "品牌識別"]},
 {slug:"zhiyue",nm:"指月亭",kind:"品牌識別・包裝設計",items:"Logo 優化・色彩計畫・包裝設計",cover:"./covers/zhiyue.webp",o:B+"zhiyue/zhiyue-cover2.webp",tags:["品牌設計包裝", "品牌識別"]},
 {slug:"zhong",nm:"鍾師父",kind:"品牌識別・禮盒包裝",items:"Logo・禮盒包裝・延伸應用",cover:"./covers/zhong.webp",o:B+"zhong/zhong-cover-v2.webp",tags:["品牌設計包裝", "禮盒", "品牌識別"]},
-{slug:"fangzhou",nm:"方舟啟智教養院",kind:"包裝設計",items:"提把禮盒包裝",cover:"./covers/fangzhou.webp?v=3",tags:["公版套版客製","公版盒型","禮盒"]},
-{slug:"falemi",nm:"法叻米食品",kind:"包裝設計",items:"公版蛋塔盒・三花色設計（美味蛋塔／KAI BEI ER／ANTHONY）",cover:"./covers/falemi.webp?v=4",tags:["公版套版客製","公版盒型","外帶盒"]},
-{slug:"mantou",nm:"饅頭君",kind:"包裝設計",items:"脆皮烤饅頭手提盒",cover:"./covers/mantou.webp?v=3",tags:["公版套版客製","外帶盒","公版盒型"]},
+{slug:"fangzhou",nm:"方舟啟智教養院",kind:"包裝設計",items:"提把禮盒包裝",cover:"./covers/fangzhou.webp?v=3",tags:["公版刀模套版","公版盒型","禮盒"]},
+{slug:"falemi",nm:"法叻米食品",kind:"包裝設計",items:"公版蛋塔盒・三花色設計（美味蛋塔／KAI BEI ER／ANTHONY）",cover:"./covers/falemi.webp?v=4",tags:["公版刀模套版","公版盒型","外帶盒"]},
+{slug:"mantou",nm:"饅頭君",kind:"包裝設計",items:"脆皮烤饅頭手提盒",cover:"./covers/mantou.webp?v=3",tags:["公版刀模套版","外帶盒","公版盒型"]},
 {slug:"bitian",nm:"碧田家",kind:"包裝設計・菜單設計・廣告看板",items:"大根もち手提盒・菜單設計・廣告看板",cover:"./covers/bitian.webp?v=3",tags:["品牌設計包裝","外帶盒"]},
 {slug:"dadi",nm:"大地良帖",kind:"禮盒・茶包包裝設計",items:"禮盒・茶包包裝",cover:"./covers/dadi.webp?v=4",tags:["品牌設計包裝","禮盒"]},
 {slug:"willy",nm:"威利與查理",kind:"包裝設計",items:"手提禮盒・單顆糖果包裝",cover:"./covers/willy.webp?v=3",tags:["品牌設計包裝","禮盒"]},
 {slug:"malaya",nm:"馬來亞餐廳月餅",kind:"月餅禮盒包裝設計",items:"月餅禮盒包裝",cover:"./covers/malaya.webp?v=3",tags:["品牌設計包裝","禮盒"]},
-{slug:"danta",nm:"蛋塔男",kind:"蛋塔盒包裝設計",items:"蛋塔盒包裝",cover:"./covers/danta.webp?v=3",tags:["公版套版客製","公版盒型","外帶盒"]},
+{slug:"danta",nm:"蛋塔男",kind:"蛋塔盒包裝設計",items:"蛋塔盒包裝",cover:"./covers/danta.webp?v=3",tags:["公版刀模套版","公版盒型","外帶盒"]},
 {slug:"shouniang",nm:"手釀日記",kind:"包裝設計",items:"醬料禮盒・瓶標・內襯結構",cover:"./covers/shouniang.webp?v=3",tags:["品牌設計包裝","禮盒","盒型結構設計"]},
-{slug:"xiaohuanghua",nm:"小黃花",kind:"手提瑞士捲盒包裝設計",items:"手提瑞士捲盒包裝",cover:"./covers/xiaohuanghua.webp?v=3",tags:["公版套版客製","公版盒型","外帶盒"]},
+{slug:"xiaohuanghua",nm:"小黃花",kind:"手提瑞士捲盒包裝設計",items:"手提瑞士捲盒包裝",cover:"./covers/xiaohuanghua.webp?v=3",tags:["公版刀模套版","公版盒型","外帶盒"]},
 {slug:"guoyu",nm:"果予日抱",kind:"品牌策略・吉祥物・包裝・社群經營",items:"品牌策略・吉祥物設計・社群經營",cover:"./covers/guoyu.webp?v=3",tags:["品牌設計包裝","品牌識別"]},
-{slug:"donazqueen",nm:"DONAZQUEEN",kind:"包裝設計",items:"甜甜圈手提盒",cover:"./covers/donazqueen.webp?v=3",tags:["公版套版客製","公版盒型","外帶盒"]},
+{slug:"donazqueen",nm:"DONAZQUEEN",kind:"包裝設計",items:"甜甜圈手提盒",cover:"./covers/donazqueen.webp?v=3",tags:["公版刀模套版","公版盒型","外帶盒"]},
 {slug:"caotun",nm:"草屯手工麻糬｜方愫馨",kind:"品牌規劃・禮盒包裝設計",items:"禮盒系列・提袋・內襯結構・燙金與局部上光",cover:"./covers/caotun.webp?v=2",tags:["品牌設計包裝","禮盒","提袋"]},
-{slug:"mingming",nm:"明明有蔚工作室",kind:"包裝設計",items:"麵包手提盒",cover:"./covers/mingming.webp?v=3",tags:["公版套版客製","公版盒型","外帶盒"]},
+{slug:"mingming",nm:"明明有蔚工作室",kind:"包裝設計",items:"麵包手提盒",cover:"./covers/mingming.webp?v=3",tags:["公版刀模套版","公版盒型","外帶盒"]},
 {slug:"vitt",nm:"VITT",kind:"包裝設計",items:"KIJI 烘焙外帶盒",cover:"./covers/vitt.webp?v=3",tags:["品牌設計包裝","外帶盒"]},
 {slug:"jinfang",nm:"錦芳油飯",kind:"品牌識別・包裝設計",items:"油飯禮盒・提袋・品牌識別系統",cover:"./covers/jinfang.webp?v=4",tags:["品牌設計包裝","禮盒","提袋","品牌識別"]},
 {slug:"shengfu",nm:"笙富食品",kind:"CIS・包裝設計",items:"水餃禮盒・CIS 設計",cover:"./covers/shengfu.webp?v=3",tags:["品牌設計包裝","禮盒","品牌識別"]},
-{slug:"ami",nm:"阿米手作蛋糕",kind:"套用公版設計・公版盒型",items:"蛋糕提盒・業主 LOGO 套用",cover:"./covers/ami.webp",tags:["公版套版客製","外帶盒","公版盒型"]},
-{slug:"coco",nm:"CoCo 手工麻糬",kind:"套用公版設計・公版盒型",items:"麻糬提盒・業主 LOGO 套用",cover:"./covers/coco.webp",tags:["公版套版客製","禮盒","提袋","公版盒型"]},
+{slug:"ami",nm:"阿米手作蛋糕",kind:"套用公版設計・公版盒型",items:"蛋糕提盒・業主 LOGO 套用",cover:"./covers/ami.webp",tags:["公版刀模套版","外帶盒","公版盒型"]},
+{slug:"coco",nm:"CoCo 手工麻糬",kind:"套用公版設計・公版盒型",items:"麻糬提盒・業主 LOGO 套用",cover:"./covers/coco.webp",tags:["公版刀模套版","禮盒","提袋","公版盒型"]},
 {slug:"senxiang",nm:"森巷手作烘焙",kind:"品牌設計包裝・客戶自行設計",items:"蛋糕禮盒・緞帶包裝",cover:"./covers/senxiang.webp",tags:["品牌設計包裝","禮盒"]},
 {slug:"xiangchi",nm:"饗吃麵",kind:"品牌設計包裝・客戶自行設計",items:"麵條盒・客戶插畫",cover:"./covers/xiangchi.webp",tags:["品牌設計包裝","外帶盒"]},
 {slug:"hailong",nm:"海隆國際",kind:"包裝設計",items:"麵條禮盒・內盒結構",cover:"./covers/hailong.webp?v=3",tags:["品牌設計包裝", "禮盒"]},
-{slug:"ladymama",nm:"Lady Mama",kind:"私房點心・公版套印客製",items:"伴手禮盒・手提盒・提袋",cover:"./covers/ladymama.webp?v=3",tags:["公版套版客製","禮盒","提袋","公版盒型"]},
+{slug:"ladymama",nm:"Lady Mama",kind:"私房點心・公版套印客製",items:"伴手禮盒・手提盒・提袋",cover:"./covers/ladymama.webp?v=3",tags:["公版刀模套版","禮盒","提袋","公版盒型"]},
 {slug:"zhuang",nm:"SUN",kind:"品牌設計包裝・客戶自行設計",items:"生巧克力禮盒・打凸燙金",cover:"./covers/zhuang.webp?v=4",tags:["品牌設計包裝","禮盒"]},
 {slug:"deguo",nm:"德國零企 Remiex",kind:"珍珠奶茶包裝設計",items:"A／B 兩款外盒",cover:"./covers/deguo.webp?v=3",tags:["品牌設計包裝","外帶盒"]},
 {slug:"dajing",nm:"大井震波烘焙 coffee",kind:"咖啡禮盒包裝設計",items:"咖啡禮盒・抽屜盒・提袋",cover:"./covers/dajing.webp?v=3",tags:["品牌設計包裝","禮盒","提袋"]},
-{slug:"xiangyuan",nm:"香園紀念教養院 KAORI",kind:"公版盒型・公版設計",items:"6規平放盒・9規天地盒・6規平放袋・中秋禮盒提袋",cover:"./covers/xiangyuan.webp?v=2",tags:["公版套版客製","禮盒","提袋","公版盒型"]},
-{slug:"gemalan",nm:"葛瑪蘭之星飯店｜星之坊",kind:"公版盒型・客戶自行設計",items:"4／6／8 吋蛋糕盒・花瓣盒",cover:"./covers/gemalan.webp?v=2",tags:["公版套版客製", "外帶盒","公版盒型"]},
-{slug:"jiaba",nm:"甲八碗 米糕油飯",kind:"公版盒型・客戶自行設計",items:"彌月油飯盒・提袋",cover:"./covers/jiaba.webp?v=3",tags:["公版套版客製", "禮盒", "提袋","公版盒型"]},
+{slug:"xiangyuan",nm:"香園紀念教養院 KAORI",kind:"公版盒型・公版設計",items:"6規平放盒・9規天地盒・6規平放袋・中秋禮盒提袋",cover:"./covers/xiangyuan.webp?v=2",tags:["公版刀模套版","禮盒","提袋","公版盒型"]},
+{slug:"gemalan",nm:"葛瑪蘭之星飯店｜星之坊",kind:"公版盒型・客戶自行設計",items:"4／6／8 吋蛋糕盒・花瓣盒",cover:"./covers/gemalan.webp?v=2",tags:["公版刀模套版", "外帶盒","公版盒型"]},
+{slug:"jiaba",nm:"甲八碗 米糕油飯",kind:"公版盒型・客戶自行設計",items:"彌月油飯盒・提袋",cover:"./covers/jiaba.webp?v=3",tags:["公版刀模套版", "禮盒", "提袋","公版盒型"]},
 ];
-const SERVICE=["品牌設計包裝","公版套版客製"];
+const SERVICE=["品牌設計包裝","公版刀模套版"];
 const ITEMS=["禮盒","提袋","外帶盒","紙箱","袋類","貼紙標籤","盒型結構設計","公版盒型","品牌識別"];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
