@@ -78,7 +78,12 @@
   .chip.tg{font-size:12.5px;padding:6px 13px;font-weight:700}
   .chip.tg .n{font-size:10.5px}
   .flabel.big{font-size:11px;letter-spacing:2.6px;color:var(--ink);align-self:center;padding-bottom:12px}
-  @media(max-width:640px){.frow.svc{gap:20px}.chip.tab{font-size:15.5px}}
+  @media(max-width:640px){.frow.svc{gap:10px 14px}.chip.tab{font-size:15.5px}
+    /* 手機：篩選列不固定釘住；全部獨佔首行，品牌設計包裝與公版套版客製並列 */
+    .filters{position:static;top:auto;box-shadow:none}
+    #f-service{flex:1 1 100%;width:100%;gap:10px 14px!important}
+    #f-service>.chip.tab{flex:1 1 calc(50% - 7px);justify-content:center;text-align:center;padding-bottom:10px}
+    #f-service>.chip.tab:first-child{flex:1 1 100%}}
 
   /* ===== grid ===== */
   main{padding:26px 0 8px}
