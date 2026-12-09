@@ -1085,8 +1085,9 @@ MANUFACTURER</p>
   <h3 id="lqT">用手機掃描，在 LINE 繼續</h3>
   <p>電腦版 LINE 不支援自動帶入訊息。用手機相機掃描下方 QR Code，就會打開薪鼎官方 LINE，訊息已經幫你填好。</p>
   <div class="lq-qr"><img id="lqImg" alt="LINE QR Code"></div>
-  <div id="lqMsgWrap"><p style="margin:10px 0 0;font-size:13px;color:var(--ink-soft)">或複製下面的訊息，到電腦版 LINE 搜尋「薪鼎」貼上送出：</p><pre id="lqMsg"></pre></div>
-  <div class="lq-btns"><button type="button" class="lq-copy" id="lqCopy">複製訊息</button><button type="button" class="lq-close" id="lqClose">關閉</button></div>
+  <div id="lqMsgWrap"><p style="margin:10px 0 0;font-size:13px;color:var(--ink-soft)">或用電腦版 LINE：複製下面的訊息，到薪鼎的對話貼上送出。</p><pre id="lqMsg"></pre></div>
+  <div class="lq-btns"><button type="button" class="lq-copy" id="lqGo">複製訊息並開啟官方 LINE</button><button type="button" class="lq-close" id="lqCopy">只複製訊息</button><button type="button" class="lq-close" id="lqClose">關閉</button></div>
+  <p id="lqTip" style="margin:12px 0 0;font-size:12.5px;color:var(--ink-soft)" hidden>訊息已複製。到電腦版 LINE 打開薪鼎的對話，按 Ctrl+V（Mac 按 ⌘+V）貼上送出。</p>
 </div></div>
 <script>
 (function(){
@@ -1096,8 +1097,8 @@ MANUFACTURER</p>
   function qr(url){ var q = qrcode(0, 'M'); q.addData(url); q.make(); img.src = q.createDataURL(8, 2); }
   function show(url){
     var i = url.indexOf('?'), text = i >= 0 ? decodeURIComponent(url.slice(i + 1)) : '';
-    pre.textContent = text; wrap.hidden = !text; copy.hidden = !text;
-    function go(){ qr(url); back.hidden = false; copy.textContent = '複製訊息'; }
+    pre.textContent = text; wrap.hidden = !text; copy.hidden = !text; document.getElementById('lqGo').textContent = text ? '複製訊息並開啟官方 LINE' : '開啟官方 LINE'; document.getElementById('lqTip').hidden = true;
+    function go(){ qr(url); back.hidden = false; copy.textContent = '只複製訊息'; }
     if (window.qrcode) go(); else { if (!lib) { lib = document.createElement('script'); lib.src = '/assets/js/qrcode.js'; document.head.appendChild(lib); } lib.addEventListener('load', go, { once: true }); }
   }
   document.addEventListener('click', function(e){
@@ -1107,7 +1108,17 @@ MANUFACTURER</p>
   document.getElementById('lqClose').addEventListener('click', function(){ back.hidden = true; });
   back.addEventListener('click', function(e){ if (e.target === back) back.hidden = true; });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') back.hidden = true; });
-  copy.addEventListener('click', function(){ var t = pre.textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ copy.textContent = '已複製 ✓'; }).catch(function(){ var r = document.createRange(); r.selectNodeContents(pre); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); copy.textContent = '已選取，按 Ctrl+C 複製'; }); });
+  /* 複製：先用 Clipboard API，被瀏覽器擋就改用 execCommand（內嵌視窗、舊瀏覽器也能複製） */
+  function doCopy(t){
+    return new Promise(function(ok, no){
+      function legacy(){ var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length); var r = false; try { r = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); r ? ok() : no(); }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, legacy); else legacy();
+    });
+  }
+  var tip = document.getElementById('lqTip'), go = document.getElementById('lqGo'), addUrl = 'https://line.me/R/ti/p/@476tyayj';
+  function copied(btn, label){ btn.textContent = label; tip.hidden = false; }
+  copy.addEventListener('click', function(){ doCopy(pre.textContent).then(function(){ copied(copy, '已複製 ✓'); }, function(){ var r = document.createRange(); r.selectNodeContents(pre); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); copy.textContent = '請按 Ctrl+C 複製'; }); });
+  go.addEventListener('click', function(){ var t = pre.textContent; if (t) doCopy(t).then(function(){ copied(go, '已複製，請到 LINE 貼上 ✓'); }, function(){}); window.open(addUrl, '_blank', 'noopener'); });
 })();
 </script>
 
