@@ -2972,7 +2972,8 @@
 <script>
 (function(){
   /* 樣品清單＋訂購清單（2026-12-09 加訂購）：都存在客人自己的瀏覽器，用 LINE 送出。
-     訂購訊息第一行「訂購」＝LINE 觸發指令；每行格式「1. 〔紙盒〕品名｜2 件（200只/件，共 400 只）」，LINE 端照這格式解析後問燙金。 */
+     訂購訊息第一行「訂購」＝LINE 觸發指令；每行格式「1. 〔紙盒〕品名｜2 件（200只/件，共 400 只）」，LINE 端照這格式解析後問燙金。
+     塑膠的標籤會多帶燙金分類：〔塑膠・大盒〕〔塑膠・小盒〕〔塑膠・不燙金〕（2026-12-09）。 */
   var LINE = 'https://line.me/R/oaMessage/@476tyayj/', mem = {};
   function load(k){ try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return mem[k] || []; } }
   function save(k, a){ mem[k] = a; try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} }
@@ -2980,10 +2981,12 @@
   var fab = document.getElementById('slFab'), panel = document.getElementById('slPanel'), cnt = document.getElementById('slCount');
   var sList = document.getElementById('slList'), oList = document.getElementById('slOrders');
   var MAT = { paper: '紙盒', plastic: '塑膠', acc: '配件' };
+  /* 塑膠燙金分類（_data/foil.js 判定，寫在按鈕 data-foil）：帶進訂購訊息的標籤，LINE 照標籤算價或跳過。規格見 08 文件第三、五節。 */
+  var FOIL = { large: '・大盒', small: '・小盒', no: '・不燙金' };
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function packTxt(x, q){ var m = /([0-9][0-9,]*)\s*([^0-9\/]*)\/件/.exec(x.pack || ''); if (!m) return x.pack ? '（' + x.pack + '）' : ''; var n = parseInt(m[1].replace(/,/g, ''), 10), u = m[2] || '只'; return '（' + n + u + '/件，共 ' + (n * q).toLocaleString('en-US') + ' ' + u + '）'; }
   function sampleMsg(a){ return '樣品申請\n想申請的樣品（每款一只）：\n' + a.map(function(x, i){ return (i + 1) + '. ' + x.m; }).join('\n') + '\n\n寄送資料：\n公司／店名：\n收件人：\n電話：\n地址：'; }
-  function orderMsg(a){ return '訂購\n' + a.map(function(x, i){ return (i + 1) + '. 〔' + (MAT[x.mat] || '紙盒') + '〕' + x.m + '｜' + x.q + ' 件' + packTxt(x, x.q); }).join('\n'); }
+  function orderMsg(a){ return '訂購\n' + a.map(function(x, i){ return (i + 1) + '. 〔' + (MAT[x.mat] || '紙盒') + (FOIL[x.foil] || '') + '〕' + x.m + '｜' + x.q + ' 件' + packTxt(x, x.q); }).join('\n'); }
   function render(){
     var s = load(S), o = load(O), n = s.length + o.length;
     cnt.textContent = n; fab.hidden = !n; document.documentElement.classList.toggle('has-samples', !!n); if (!n) close();
@@ -3016,7 +3019,7 @@
     w.querySelectorAll('[data-step]').forEach(function(s){ s.addEventListener('click', function(){ inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + Number(s.dataset.step)); }); });
     b.addEventListener('click', function(){
       var q = Math.max(1, parseInt(inp.value, 10) || 1), o = load(O), it = o.find(function(x){ return x.m === b.dataset.model; });
-      if (it) it.q = q; else o.push({ m: b.dataset.model, u: b.dataset.url, img: b.dataset.img, mat: b.dataset.mat, pack: b.dataset.pack, q: q });
+      if (it) { it.q = q; it.foil = b.dataset.foil || ''; } else o.push({ m: b.dataset.model, u: b.dataset.url, img: b.dataset.img, mat: b.dataset.mat, pack: b.dataset.pack, foil: b.dataset.foil || '', q: q });
       save(O, o); render(); bump();
     });
   });
