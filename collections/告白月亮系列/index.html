@@ -606,6 +606,17 @@
       save(O, o); render(); bump();
     });
   });
+  /* 補分類：12/09 加燙金分類之前就存在清單裡的塑膠品項沒有 foil，送出會變成〔塑膠〕、LINE 只能同列兩價。
+     這裡發現有缺的就去讀 /search-index.json（裡面有 f）補上，補完重畫，送出的連結就會帶〔塑膠・大盒／小盒／不燙金〕。 */
+  (function(){
+    var o = load(O); if (!o.some(function(x){ return x.mat === 'plastic' && !x.foil; })) return;
+    fetch('/search-index.json').then(function(r){ return r.json(); }).then(function(a){
+      var map = {}; a.forEach(function(p){ if (p.f) map[p.u] = p.f; });
+      var cur = load(O), hit = false;
+      cur.forEach(function(x){ if (x.mat === 'plastic' && !x.foil && map[x.u]) { x.foil = map[x.u]; hit = true; } });
+      if (hit) { save(O, cur); render(); }
+    }).catch(function(){});
+  })();
   document.querySelectorAll('[data-sample-one]').forEach(function(x){ x.href = LINE + '?' + encodeURIComponent('樣品申請\n想申請的樣品（一只）：\n' + x.dataset.sampleOne + '\n商品頁：' + location.origin + location.pathname + '\n\n寄送資料：\n公司／店名：\n收件人：\n電話：\n地址：'); });
   render();
 })();
