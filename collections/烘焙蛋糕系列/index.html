@@ -24,6 +24,7 @@
     </div>
     <a class="logo" href="/" aria-label="薪鼎包裝 首頁"><img src="/assets/img/logo/sd-logo-pack-horizontal-color.svg" alt="薪鼎包裝 SENIOR DEED" width="197" height="44"></a>
     <div class="topbar-right">
+      <button class="search-open" type="button" data-search-open aria-label="搜尋產品"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><span>搜尋</span></button>
       <a class="global-link" href="https://www.seniordeed.com/">GLOBAL SITE</a>
       <div class="contact-menu">
         <button type="button" aria-expanded="false" aria-controls="contact-panel">聯絡我們</button>
@@ -853,6 +854,99 @@
   copy.addEventListener('click', function(){ doCopy(pre.textContent).then(function(){ copied(copy, '已複製 ✓'); }, function(){ var r = document.createRange(); r.selectNodeContents(pre); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); copy.textContent = '請按 Ctrl+C 複製'; }); });
 })();
 </script>
+
+<style>
+.search-open { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 9999px; background: var(--white); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap; }
+.search-open:hover { border-color: var(--brand-purple); color: var(--brand-purple); }
+.sq-back { position: fixed; inset: 0; z-index: 90; display: flex; justify-content: center; align-items: flex-start; padding: 8vh 16px 16px; background: rgba(14,36,64,.45); }
+.sq-back[hidden] { display: none; }
+.sq { width: min(640px, 100%); max-height: 84vh; display: flex; flex-direction: column; background: var(--white); border-radius: 20px; box-shadow: 0 30px 80px -20px rgba(14,36,64,.5); overflow: hidden; }
+.sq-top { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.sq-top input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 9999px; font: inherit; font-size: 16px; color: var(--ink); background: var(--white); }
+.sq-top input:focus { outline: 2px solid var(--brand-purple); outline-offset: 1px; }
+.sq-top button { min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--ink-soft); font: inherit; cursor: pointer; }
+.sq-list { list-style: none; margin: 0; padding: 6px; overflow: auto; }
+.sq-list a { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; text-decoration: none; color: var(--ink); }
+.sq-list a:hover, .sq-list li.is-on a { background: var(--purple-10); }
+.sq-list img { width: 56px; height: 56px; flex: none; object-fit: cover; border-radius: 8px; background: var(--purple-10); }
+.sq-list strong { display: block; font-size: 15.5px; line-height: 1.4; color: var(--deep-blue); }
+.sq-list span { display: block; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.sq-note { margin: 0; padding: 18px 20px 22px; font-size: 14px; color: var(--ink-soft); text-align: center; }
+@media (max-width: 720px) { .search-open { padding: 0 12px; } .search-open span { display: none; } .sq-back { padding-top: 12px; } }
+</style>
+<div class="sq-back" id="sqBack" hidden>
+  <div class="sq" role="dialog" aria-modal="true" aria-label="搜尋產品">
+    <div class="sq-top"><input type="search" id="sqInput" placeholder="輸入品名或編號" autocomplete="off" enterkeyhint="search" aria-label="輸入品名或編號"><button type="button" id="sqClose">關閉</button></div>
+    <ul class="sq-list" id="sqList"></ul>
+    <p class="sq-note" id="sqNote" hidden></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var back = document.getElementById('sqBack'), input = document.getElementById('sqInput'), list = document.getElementById('sqList'), note = document.getElementById('sqNote');
+  var data = null, loading = false, on = -1;
+  /* 正規化：全形轉半形、小寫、常見同音或異體字併成同一個、拿掉空白與符號 */
+  var MAP = { '一': '1', '二': '2', '兩': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8', '九': '9', '吋': '寸', '时': '寸', '臺': '台', '和': '盒', '合': '盒', '禾': '盒', '甦': '酥', '蘇': '酥', '苏': '酥', '梨': '梨', '黎': '梨', '襯': '襯', '趁': '襯', '稱': '襯' };
+  function norm(s){ s = String(s || ''); if (s.normalize) s = s.normalize('NFKC'); s = s.toLowerCase(); var o = ''; for (var i = 0; i < s.length; i++) { var c = MAP[s[i]] || s[i]; if (/[a-z0-9㐀-鿿]/.test(c)) o += c; } return o; }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function lev1(a, b){ /* 編輯距離是否 ≤1 */
+    var la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false; var i = 0, j = 0, d = 0;
+    while (i < la && j < lb) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (la > lb) i++; else if (lb > la) j++; else { i++; j++; } }
+    return d + (la - i) + (lb - j) <= 1;
+  }
+  function near(q, hay){ /* 錯字容忍：在長度相近的視窗裡，q 的字照順序對上幾成 */
+    var n = q.length, w = n + 2, best = 0; if (n < 3) return 0;
+    for (var s = 0; s < hay.length; s++) { if (q.indexOf(hay[s]) < 0) continue; var k = 0, e = Math.min(hay.length, s + w); for (var i = s; i < e && k < n; i++) { var p = q.indexOf(hay[i], k); if (p >= 0 && p - k <= 1) k = p + 1; } var m = 0, kk = 0; for (i = s; i < e; i++) { var p2 = q.indexOf(hay[i], kk); if (p2 >= 0 && p2 - kk <= 1) { m++; kk = p2 + 1; } } if (m > best) best = m; }
+    return best / n;
+  }
+  function score(q, x){
+    var p;
+    if (x.k === q || x.k2 === q) return 100;
+    if (x.k.indexOf(q) === 0 || (x.k2 && x.k2.indexOf(q) === 0)) return 92 - Math.min(10, x.k.length - q.length);
+    if ((p = x.k.indexOf(q)) >= 0) return 84 - Math.min(10, p);
+    if ((p = x.h.indexOf(q)) >= 0) return 74 - Math.min(14, p);
+    if (/^[a-z0-9]+$/.test(q) && q.length >= 3 && (lev1(q, x.k) || (x.k2 && lev1(q, x.k2)))) return 60;
+    var r = near(q, x.h); if (r >= 0.6) return 20 + r * 30;
+    return 0;
+  }
+  function find(raw){
+    var parts = String(raw).split(/\s+/).map(norm).filter(Boolean); if (!parts.length) return null;
+    var whole = norm(raw), out = [];
+    data.forEach(function(x){
+      var s = score(whole, x);
+      if (!s && parts.length > 1) { var sum = 0; for (var i = 0; i < parts.length; i++) { var v = score(parts[i], x); if (!v) { sum = 0; break; } sum += v; } s = sum / parts.length * 0.9; }
+      if (s) out.push([s, x]);
+    });
+    out.sort(function(a, b){ return b[0] - a[0] || a[1].t.length - b[1].t.length; });
+    return out.slice(0, 20).map(function(a){ return a[1]; });
+  }
+  function render(){
+    on = -1; if (!data) return; var r = find(input.value);
+    if (!r) { list.innerHTML = ''; note.hidden = true; return; }
+    list.innerHTML = r.map(function(x){ return '<li><a href="' + esc(x.u) + '">' + (x.i ? '<img src="' + esc(x.i) + '" alt="" loading="lazy" width="56" height="56">' : '') + '<div><strong>' + esc(x.t) + '</strong><span>' + esc([x.n, x.m].filter(Boolean).join('｜')) + '</span></div></a></li>'; }).join('');
+    note.hidden = !!r.length; note.textContent = r.length ? '' : '找不到相符的產品';
+  }
+  function load(){
+    if (data || loading) return; loading = true;
+    fetch('/search-index.json').then(function(r){ return r.json(); }).then(function(a){
+      data = a.map(function(x){ var k = norm(x.t); x.k = k; x.k2 = k.indexOf('sd') === 0 ? k.slice(2) : ''; x.h = norm(x.t + x.n + x.c + x.m); return x; }); render();
+    }).catch(function(){ loading = false; note.hidden = false; note.textContent = '搜尋資料載入失敗，請重新整理後再試'; });
+  }
+  function open(){ back.hidden = false; load(); setTimeout(function(){ input.focus(); input.select(); }, 30); }
+  function close(){ back.hidden = true; }
+  document.addEventListener('click', function(e){ if (e.target.closest('[data-search-open]')) { e.preventDefault(); open(); } else if (e.target === back) close(); });
+  document.getElementById('sqClose').addEventListener('click', close);
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', function(e){
+    var li = list.children;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!li.length) return; e.preventDefault(); if (on >= 0) li[on].classList.remove('is-on'); on = (on + (e.key === 'ArrowDown' ? 1 : -1) + li.length) % li.length; li[on].classList.add('is-on'); li[on].scrollIntoView({ block: 'nearest' }); return; }
+    if (e.key === 'Enter' && li.length) { e.preventDefault(); location.href = li[on >= 0 ? on : 0].querySelector('a').href; }
+  });
+})();
+</script>
+
 
 </div>
 <script src="/assets/js/site.js" defer></script>
