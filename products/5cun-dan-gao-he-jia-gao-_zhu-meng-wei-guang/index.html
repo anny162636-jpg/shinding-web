@@ -357,6 +357,12 @@
           <a class="pc-cta pc-cta--line" href="https://line.me/R/oaMessage/@476tyayj/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%E5%85%AC%E7%89%88%E5%A5%97%E7%89%88%E3%80%82%0A%E6%88%91%E9%81%B8%E7%9A%84%E6%98%AF%205%E5%90%8B%E8%9B%8B%E7%B3%95%E7%9B%92(%E5%8A%A0%E9%AB%98)_%E9%80%90%E5%A4%A2%E5%BE%AE%E5%85%89%E3%80%82%0A%E5%85%A7%E5%BE%91%EF%BC%9A164*164*98(mm)%0A%E5%A4%96%E5%BE%91%EF%BC%9A170*170*102(mm)%0A%E5%85%A7%E8%A5%AF%EF%BC%9A160*160*40(mm)" target="_blank" rel="noopener">詢問此款能否套版 →</a>
           <p>「公版加 LOGO」是在現成盒上加貼紙或評估燙金，「公版套版」是沿用盒型、用自己的品牌圖文重新印製。</p>
         </div>
+        <label class="op-liner">加購內襯
+          <select data-liner aria-label="加購內襯"><option value="白中襯" selected>白中襯（預設）</option><option value="增高板">增高板（預設）</option>
+            <option value="">不加購內襯</option>
+          </select>
+          <small>內襯另外計價，數量跟盒子一樣。</small>
+        </label>
         <div class="op-order">
           <span class="sl-qty"><button type="button" data-step="-1" aria-label="減少">−</button><input type="number" min="1" value="1" aria-label="訂購件數"><button type="button" data-step="1" aria-label="增加">＋</button></span>
           <button type="button" class="op-order-btn" data-order-add data-model="5吋蛋糕盒(加高)_逐夢微光" data-url="/products/5cun-dan-gao-he-jia-gao-_zhu-meng-wei-guang/" data-img="/assets/img/p/7460258021534/1.webp" data-mat="paper" data-pack="200只/件">加入訂購清單</button>
@@ -472,6 +478,9 @@
 .sl-qty input::-webkit-inner-spin-button { -webkit-appearance: none; }
 .sl-list .sl-meta { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-soft); }
 .sl-list .sl-r { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.op-liner { display: block; margin: 18px 0 0; font-weight: 700; color: var(--deep-blue); }
+.op-liner select { display: block; width: 100%; max-width: 420px; margin: 6px 0 4px; padding: 10px 12px; font: inherit; font-weight: 400; color: var(--ink); background: var(--white); border: 1px solid var(--deep-blue); border-radius: 8px; }
+.op-liner small { display: block; font-weight: 400; color: var(--ink-soft); }
 .op-order { margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .op-order .sl-qty input { width: 52px; height: 40px; font-size: 16px; }
 .op-order .sl-qty button { width: 40px; height: 40px; border: 0; background: none; cursor: pointer; font-size: 20px; color: var(--deep-blue); }
@@ -514,13 +523,13 @@
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function packTxt(x, q){ var m = /([0-9][0-9,]*)\s*([^0-9\/]*)\/件/.exec(x.pack || ''); if (!m) return x.pack ? '（' + x.pack + '）' : ''; var n = parseInt(m[1].replace(/,/g, ''), 10), u = m[2] || '只'; return '（' + n + u + '/件，共 ' + (n * q).toLocaleString('en-US') + ' ' + u + '）'; }
   function sampleMsg(a){ return '樣品申請\n想申請的樣品（每款一只）：\n' + a.map(function(x, i){ return (i + 1) + '. ' + x.m; }).join('\n') + '\n\n寄送資料：\n公司／店名：\n收件人：\n電話：\n地址：'; }
-  function orderMsg(a){ return '訂購\n' + a.map(function(x, i){ return (i + 1) + '. 〔' + (MAT[x.mat] || '紙盒') + (FOIL[x.foil] || '') + '〕' + x.m + '｜' + x.q + ' 件' + packTxt(x, x.q); }).join('\n'); }
+  function orderMsg(a){ return '訂購\n' + a.map(function(x, i){ return (i + 1) + '. 〔' + (MAT[x.mat] || '紙盒') + (FOIL[x.foil] || '') + '〕' + x.m + '｜' + x.q + ' 件' + packTxt(x, x.q) + (x.liner ? '｜內襯：' + x.liner : ''); }).join('\n'); }
   function render(){
     var s = load(S), o = load(O), n = s.length + o.length;
     cnt.textContent = n; fab.hidden = !n; document.documentElement.classList.toggle('has-samples', !!n); if (!n) close();
     document.getElementById('slSampleSec').hidden = !s.length; document.getElementById('slOrderSec').hidden = !o.length;
     sList.innerHTML = s.map(function(x, i){ return '<li><img src="' + esc(x.img || '') + '" alt=""><a href="' + esc(x.u) + '">' + esc(x.m) + '</a><button type="button" data-rm="' + i + '">移除</button></li>'; }).join('');
-    oList.innerHTML = o.map(function(x, i){ return '<li><img src="' + esc(x.img || '') + '" alt=""><a href="' + esc(x.u) + '">' + esc(x.m) + '<span class="sl-meta">' + (MAT[x.mat] || '') + ' ' + esc(packTxt(x, x.q)) + '</span></a><span class="sl-r"><span class="sl-qty"><button type="button" data-oq="' + i + '" data-d="-1" aria-label="減少">−</button><input type="number" min="1" value="' + x.q + '" data-oi="' + i + '" aria-label="件數"><button type="button" data-oq="' + i + '" data-d="1" aria-label="增加">＋</button></span><button type="button" data-orm="' + i + '">移除</button></span></li>'; }).join('');
+    oList.innerHTML = o.map(function(x, i){ return '<li><img src="' + esc(x.img || '') + '" alt=""><a href="' + esc(x.u) + '">' + esc(x.m) + '<span class="sl-meta">' + (MAT[x.mat] || '') + ' ' + esc(packTxt(x, x.q)) + (x.liner ? '<br>內襯：' + esc(x.liner) : '') + '</span></a><span class="sl-r"><span class="sl-qty"><button type="button" data-oq="' + i + '" data-d="-1" aria-label="減少">−</button><input type="number" min="1" value="' + x.q + '" data-oi="' + i + '" aria-label="件數"><button type="button" data-oq="' + i + '" data-d="1" aria-label="增加">＋</button></span><button type="button" data-orm="' + i + '">移除</button></span></li>'; }).join('');
     document.getElementById('slSend').href = LINE + '?' + encodeURIComponent(sampleMsg(s));
     document.getElementById('slOrderSend').href = LINE + '?' + encodeURIComponent(orderMsg(o));
     document.querySelectorAll('[data-sample-add]').forEach(function(b){ var on = s.some(function(x){ return x.m === b.dataset.model; }); b.classList.toggle('is-in', on); b.querySelector('[data-sample-label]').textContent = on ? '已加入樣品清單 ✓' : '加入樣品清單'; });
@@ -544,10 +553,12 @@
   /* 商品頁：件數 −／＋，加入訂購清單（已在清單就更新件數） */
   document.querySelectorAll('.op-order').forEach(function(w){
     var inp = w.querySelector('input'), b = w.querySelector('[data-order-add]');
+    var ls = w.parentNode.querySelector('[data-liner]'); /* 加購內襯（2026-12-11）：沒有這個選單的商品 ls 是 null */
     w.querySelectorAll('[data-step]').forEach(function(s){ s.addEventListener('click', function(){ inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + Number(s.dataset.step)); }); });
     b.addEventListener('click', function(){
       var q = Math.max(1, parseInt(inp.value, 10) || 1), o = load(O), it = o.find(function(x){ return x.m === b.dataset.model; });
-      if (it) { it.q = q; it.foil = b.dataset.foil || ''; } else o.push({ m: b.dataset.model, u: b.dataset.url, img: b.dataset.img, mat: b.dataset.mat, pack: b.dataset.pack, foil: b.dataset.foil || '', q: q });
+      var liner = ls ? ls.value : '';
+      if (it) { it.q = q; it.foil = b.dataset.foil || ''; it.liner = liner; } else o.push({ m: b.dataset.model, u: b.dataset.url, img: b.dataset.img, mat: b.dataset.mat, pack: b.dataset.pack, foil: b.dataset.foil || '', q: q, liner: liner });
       save(O, o); render(); bump();
     });
   });
