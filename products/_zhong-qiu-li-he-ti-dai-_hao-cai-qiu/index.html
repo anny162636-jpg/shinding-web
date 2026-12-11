@@ -359,8 +359,8 @@
         </div>
         <div class="op-order">
           <span class="sl-qty"><button type="button" data-step="-1" aria-label="減少">−</button><input type="number" min="1" value="1" aria-label="訂購件數"><button type="button" data-step="1" aria-label="增加">＋</button></span>
-          <button type="button" class="op-order-btn" data-order-add data-model="8規(小)天地盒提袋_好彩球" data-url="/products/_zhong-qiu-li-he-ti-dai-_hao-cai-qiu/" data-img="/assets/img/p/7038393352350/1.webp" data-mat="paper" data-pack="500只/件">加入詢價清單</button>
-          <small>單位：件（箱）・500只/件。燙金需求會在 LINE 裡選。我們會在 LINE 報價。</small>
+          <button type="button" class="op-order-btn" data-order-add data-model="8規(小)天地盒提袋_好彩球" data-url="/products/_zhong-qiu-li-he-ti-dai-_hao-cai-qiu/" data-img="/assets/img/p/7038393352350/1.webp" data-mat="paper" data-pack="500只/件">加入購物車</button>
+          <small>單位：件（箱）・500只/件。燙金需求會在 LINE 裡選。送出後會進到 LINE，由專員跟您報價。</small>
         </div>
         <p>想要好幾款樣品，就一款一款加入清單，最後一次用 LINE 送出；型號都會幫你填好。每款限申請樣品一只。</p>
       </div>
@@ -487,9 +487,9 @@
   <div class="sl-head"><span>我的清單</span><button type="button" id="slClose" aria-label="關閉">×</button></div>
   <div style="overflow:auto">
     <section class="sl-sec" id="slOrderSec" hidden>
-      <h3>訂購詢價清單 <small>單位：件（箱）</small></h3>
+      <h3>購物車 <small>單位：件（箱）</small></h3>
       <ul class="sl-list" id="slOrders"></ul>
-      <div class="sl-foot"><p>這是詢價，不是直接下單。送出後 LINE 會先問燙金等加工需求，我們會在 LINE 報價，您確認價格後才算訂購。</p><a class="sl-send" id="slOrderSend" href="#" target="_blank" rel="noopener">用 LINE 送出詢價</a></div>
+      <div class="sl-foot"><p>送出後會進到 LINE，由專員跟您報價。您確認價格後才算訂購。</p><a class="sl-send" id="slOrderSend" href="#" target="_blank" rel="noopener">送到 LINE，由專員報價</a></div>
     </section>
     <section class="sl-sec" id="slSampleSec" hidden>
       <h3>樣品清單 <small>每款一只</small></h3>
@@ -525,7 +525,7 @@
     document.getElementById('slSend').href = LINE + '?' + encodeURIComponent(sampleMsg(s));
     document.getElementById('slOrderSend').href = LINE + '?' + encodeURIComponent(orderMsg(o));
     document.querySelectorAll('[data-sample-add]').forEach(function(b){ var on = s.some(function(x){ return x.m === b.dataset.model; }); b.classList.toggle('is-in', on); b.querySelector('[data-sample-label]').textContent = on ? '已加入樣品清單 ✓' : '加入樣品清單'; });
-    document.querySelectorAll('[data-order-add]').forEach(function(b){ var it = o.find(function(x){ return x.m === b.dataset.model; }); b.classList.toggle('is-in', !!it); b.textContent = it ? '已加入詢價清單（' + it.q + ' 件）✓' : '加入詢價清單'; });
+    document.querySelectorAll('[data-order-add]').forEach(function(b){ var it = o.find(function(x){ return x.m === b.dataset.model; }); b.classList.toggle('is-in', !!it); b.textContent = it ? '已加入購物車（' + it.q + ' 件）✓' : '加入購物車'; });
   }
   function open(){ panel.hidden = false; var cf = document.getElementById('cfFab'); if (cf) cf.style.visibility = 'hidden'; fab.setAttribute('aria-expanded', 'true'); }
   function close(){ panel.hidden = true; var cf = document.getElementById('cfFab'); if (cf) cf.style.visibility = ''; fab.setAttribute('aria-expanded', 'false'); }
