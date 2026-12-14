@@ -49,7 +49,7 @@
     if (hit) hit.click();
   }
 
-  var form = document.querySelector(".form");
+  var form = document.querySelector(".form:not([data-wired])"); // 會員表單等已串後端的表單標了 data-wired，不要被蓋成「尚未串接」提示
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
