@@ -49,6 +49,8 @@
     if (hit) hit.click();
   }
 
+  try { if (localStorage.getItem("sd_member")) { var ml = document.querySelector("[data-member-link] span"); if (ml) ml.textContent = "會員中心"; } } catch (e) {}
+
   var form = document.querySelector(".form:not([data-wired])"); // 會員表單等已串後端的表單標了 data-wired，不要被蓋成「尚未串接」提示
   if (form) {
     form.addEventListener("submit", function (e) {

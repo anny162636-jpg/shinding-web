@@ -25,6 +25,7 @@
     <a class="logo" href="/" aria-label="薪鼎包裝 首頁"><img src="/assets/img/logo/sd-logo-pack-horizontal-color.svg" alt="薪鼎包裝 SENIOR DEED" width="197" height="44"></a>
     <div class="topbar-right">
       <button class="search-open" type="button" data-search-open aria-label="搜尋產品"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><span>搜尋</span></button>
+      <a class="member-link" href="/member/" data-member-link><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6.500 8-6.500s8 2.500 8 6.500"/></svg><span>會員</span></a>
       <a class="global-link" href="https://www.seniordeed.com/">GLOBAL SITE</a>
       <div class="contact-menu">
         <button type="button" aria-expanded="false" aria-controls="contact-panel">聯絡我們</button>
@@ -368,6 +369,13 @@
       <p class="form-note">更新後，下次在 LINE 訂購時會自動帶出新的資料。報價與訂購明細請到 LINE 查看。</p>
       <div><button class="btn" type="submit">儲存</button> <button class="btn btn--ghost" type="button" id="mb-logout">登出</button></div>
     </form>
+
+    <section style="margin-top: var(--space-12);">
+      <h2 style="margin: 0 0 var(--space-4); font-size: 22px;">我的詢價紀錄</h2>
+      <p class="form-note" id="mb-leads-msg">載入中…</p>
+      <div id="mb-leads" class="mb-leads"></div>
+      <p class="form-note">這裡只列出詢價與訂購的進度。報價金額與訂單明細請到 LINE 查看。</p>
+    </section>
   </div>
 </section>
 <script>
@@ -392,9 +400,27 @@
       F.forEach(function (k) { form.elements[k].value = j[k] || ''; });
       $('mb-hello').textContent = (j.lineName ? j.lineName + '，' : '') + '您好。';
       show(true);
+      loadLeads();
     }).catch(function () { show(false); msg('目前連不上會員系統，請稍後再試。'); });
   }
-  form.addEventListener('submit', function (e) {
+  var statusCls = { '待報價': 'is-wait', '已報價': 'is-quoted', '已下單': 'is-ordered', '已成交': 'is-won' };
+  function fmtDate(ms) { var d = new Date(ms); return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate(); }
+  function esc(t) { var e = document.createElement('div'); e.textContent = t == null ? '' : String(t); return e.innerHTML; }
+  function loadLeads() {
+    var box = document.getElementById('mb-leads'), m = document.getElementById('mb-leads-msg');
+    call('/web/leads').then(function (r) { return r.status === 401 ? null : r.json(); }).then(function (j) {
+      if (!j || !j.ok) { m.textContent = '目前連不上，請稍後再試。'; return; }
+      if (!j.leads.length) { m.textContent = '目前還沒有詢價紀錄。到商品頁加入購物車、送到 LINE，就會出現在這裡。'; box.innerHTML = ''; return; }
+      m.hidden = true;
+      box.innerHTML = j.leads.map(function (l) {
+        var items = l.items.map(function (i) { return esc(i.name) + ' × ' + esc(i.pieces) + ' 件'; }).join('<br>') || '—';
+        var cls = statusCls[l.status] || 'is-wait';
+        var btn = l.hasQuote && j.lineOa ? '<a class="btn btn--ghost mb-lead-btn" href="' + esc(j.lineOa) + '" target="_blank" rel="noopener">到 LINE 看報價單</a>' : '';
+        return '<div class="mb-lead"><div class="mb-lead-top"><span class="mb-lead-date">' + fmtDate(l.at) + '</span><span class="mb-lead-no">' + esc(l.no) + '</span><span class="mb-lead-st ' + cls + '">' + esc(l.status) + '</span></div><div class="mb-lead-items">' + items + '</div>' + btn + '</div>';
+      }).join('');
+    }).catch(function () { m.textContent = '目前連不上，請稍後再試。'; });
+  }
+    form.addEventListener('submit', function (e) {
     e.preventDefault(); var b = {}; F.forEach(function (k) { b[k] = form.elements[k].value.trim(); });
     if (b.taxid && !/^\d{8}$/.test(b.taxid)) { msg('統一編號要是 8 碼數字。'); return; }
     msg('儲存中…');

@@ -203,6 +203,20 @@ button { font: inherit; color: inherit; }
 .social a:hover { background: var(--deep-blue); border-color: var(--deep-blue); color: var(--white); }
 .logo img { height: 36px; width: auto; }
 .topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-4); }
+.member-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 9999px; text-decoration: none; color: var(--ink); font-weight: 500; white-space: nowrap; }
+.member-link:hover { border-color: var(--brand-purple); color: var(--brand-purple); }
+.mb-leads { display: grid; gap: var(--space-4); }
+.mb-lead { border: 1px solid var(--line); border-radius: 12px; padding: var(--space-4) var(--space-6); background: var(--white); }
+.mb-lead-top { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.mb-lead-date { font-weight: 500; }
+.mb-lead-no { font-family: var(--font-en); font-size: 13px; color: var(--ink-soft); }
+.mb-lead-st { margin-left: auto; font-size: 13px; padding: 2px 12px; border-radius: 9999px; white-space: nowrap; }
+.mb-lead-st.is-wait { border: 1px solid var(--line); color: var(--ink-soft); }
+.mb-lead-st.is-quoted { background: var(--purple-10); color: var(--brand-purple); }
+.mb-lead-st.is-ordered { background: var(--brand-purple); color: var(--white); }
+.mb-lead-st.is-won { background: var(--deep-blue); color: var(--white); }
+.mb-lead-items { margin-top: var(--space-2); color: var(--ink); line-height: 1.6; }
+.mb-lead-btn { margin-top: var(--space-4); min-height: 40px; padding: 0 18px; }
 .global-link { font-family: var(--font-en); font-size: 13px; letter-spacing: 0.12em; text-decoration: none; }
 .global-link:hover { color: var(--brand-purple); }
 .contact-menu { position: relative; }
@@ -456,6 +470,8 @@ a.card:hover { border-color: var(--accent); }
   .social { display: none; }
   .logo img { height: 36px; }
   .contact-menu > button { padding: 0 16px; }
+  .member-link { padding: 0 12px; }
+  .member-link span { display: none; }
   .grid--2, .grid--3, .stats, .form-row { grid-template-columns: minmax(0, 1fr); }
   .footer .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .hero-points { font-size: 16px; }
