@@ -406,6 +406,7 @@
   var statusCls = { '待報價': 'is-wait', '已報價': 'is-quoted', '已下單': 'is-ordered', '已成交': 'is-won' };
   function fmtDate(ms) { var d = new Date(ms); return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate(); }
   function esc(t) { var e = document.createElement('div'); e.textContent = t == null ? '' : String(t); return e.innerHTML; }
+  function attr(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function loadLeads() {
     var box = document.getElementById('mb-leads'), m = document.getElementById('mb-leads-msg');
     call('/web/leads').then(function (r) { return r.status === 401 ? null : r.json(); }).then(function (j) {
@@ -415,12 +416,37 @@
       box.innerHTML = j.leads.map(function (l) {
         var items = l.items.map(function (i) { return esc(i.name) + ' × ' + esc(i.pieces) + ' 件'; }).join('<br>') || '—';
         var cls = statusCls[l.status] || 'is-wait';
-        var btn = l.hasQuote && j.lineOa ? '<a class="btn btn--ghost mb-lead-btn" href="' + esc(j.lineOa) + '" target="_blank" rel="noopener">到 LINE 看報價單</a>' : '';
-        return '<div class="mb-lead"><div class="mb-lead-top"><span class="mb-lead-date">' + fmtDate(l.at) + '</span><span class="mb-lead-no">' + esc(l.no) + '</span><span class="mb-lead-st ' + cls + '">' + esc(l.status) + '</span></div><div class="mb-lead-items">' + items + '</div>' + btn + '</div>';
+        var qbtn = l.hasQuote && j.lineOa ? '<a class="btn btn--ghost mb-lead-btn" href="' + esc(j.lineOa) + '" target="_blank" rel="noopener">到 LINE 看報價單</a>' : '';
+        var rbtn = (l.items && l.items.length) ? '<button type="button" class="btn btn--ghost mb-lead-btn mb-reorder" data-items="' + attr(JSON.stringify(l.items)) + '">再加入購物車</button>' : '';
+        return '<div class="mb-lead"><div class="mb-lead-top"><span class="mb-lead-date">' + fmtDate(l.at) + '</span><span class="mb-lead-no">' + esc(l.no) + '</span><span class="mb-lead-st ' + cls + '">' + esc(l.status) + '</span></div><div class="mb-lead-items">' + items + '</div><div class="mb-lead-acts">' + qbtn + rbtn + '</div></div>';
       }).join('');
     }).catch(function () { m.textContent = '目前連不上，請稍後再試。'; });
   }
-    form.addEventListener('submit', function (e) {
+    // 再加入購物車：用品名到商品索引對回商品，組成購物車項目交給 window.sdCart
+  var IDX = null;
+  function matCode(m) { return m === '塑膠' ? 'plastic' : m === '配件' ? 'acc' : 'paper'; }
+  function getIndex() { return IDX ? Promise.resolve(IDX) : fetch('/search-index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (a) { IDX = a; return a; }); }
+  document.getElementById('mb-leads').addEventListener('click', function (e) {
+    var b = e.target.closest('.mb-reorder'); if (!b) return;
+    var items; try { items = JSON.parse(b.dataset.items); } catch (x) { items = []; }
+    b.disabled = true; b.textContent = '加入中…';
+    getIndex().then(function (idx) {
+      var add = [], miss = [];
+      items.forEach(function (it) {
+        var p = idx.find(function (x) { return x.t === it.name || (x.n && x.n === it.name); });
+        if (!p) { miss.push(it.name); return; }
+        var per = it.units && it.pieces ? Math.round(it.units / it.pieces) : 0;
+        add.push({ m: p.t, u: p.u, img: p.i, mat: matCode(p.m), foil: p.f || '', pack: per ? per + (it.unit || '只') + '/件' : '', q: Math.max(1, it.pieces || 1), liner: '' });
+      });
+      if (add.length && window.sdCart) window.sdCart.add(add);
+      b.disabled = false;
+      b.textContent = miss.length ? (add.length ? '已加入，部分需確認' : '這幾項要再確認') : '已加入購物車 ✓';
+      if (miss.length) msg('有 ' + miss.length + ' 項在官網找不到對應商品（' + miss.join('、') + '），請直接用 LINE 跟我們說。');
+      setTimeout(function () { b.textContent = '再加入購物車'; }, 2500);
+    }).catch(function () { b.disabled = false; b.textContent = '再加入購物車'; msg('目前連不上，請稍後再試。'); });
+  });
+
+  form.addEventListener('submit', function (e) {
     e.preventDefault(); var b = {}; F.forEach(function (k) { b[k] = form.elements[k].value.trim(); });
     if (b.taxid && !/^\d{8}$/.test(b.taxid)) { msg('統一編號要是 8 碼數字。'); return; }
     msg('儲存中…');
@@ -555,8 +581,12 @@
      塑膠的標籤會多帶燙金分類：〔塑膠・大盒〕〔塑膠・小盒〕〔塑膠・不燙金〕（2026-12-09）。 */
   var LINE = 'https://line.me/R/oaMessage/@476tyayj/', mem = {};
   function load(k){ try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return mem[k] || []; } }
-  function save(k, a){ mem[k] = a; try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} }
+  function save(k, a){ mem[k] = a; try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} if (k === O) pushCart(); }
   var S = 'sd-samples', O = 'sd-orders';
+  /* 購物車跟著帳號（2026-12-14）：會員登入後，購物車存到伺服器，換裝置也看得到。登入憑證＝localStorage 的 sd_member。 */
+  var API = 'https://shinding-line.sd-design.workers.dev', pushT;
+  function tok(){ try { return localStorage.getItem('sd_member') || ''; } catch (e) { return ''; } }
+  function pushCart(){ if (!tok()) return; clearTimeout(pushT); pushT = setTimeout(function(){ fetch(API + '/web/cart', { method: 'POST', headers: { authorization: 'Bearer ' + tok(), 'content-type': 'application/json' }, body: JSON.stringify({ cart: load(O) }) }).catch(function(){}); }, 600); }
   var fab = document.getElementById('slFab'), panel = document.getElementById('slPanel'), cnt = document.getElementById('slCount');
   var sList = document.getElementById('slList'), oList = document.getElementById('slOrders');
   var MAT = { paper: '紙盒', plastic: '塑膠', acc: '配件' };
@@ -616,6 +646,10 @@
       if (hit) { save(O, cur); render(); }
     }).catch(function(){});
   })();
+  /* 其他頁（會員頁的「再加入購物車」）呼叫：加入後更新面板、推到伺服器、打開清單 */
+  window.sdCart = { add: function(items){ var o = load(O); (items || []).forEach(function(it){ var ex = o.find(function(x){ return x.m === it.m; }); if (ex) ex.q = Math.max(1, (ex.q || 1) + (it.q || 1)); else o.push(it); }); save(O, o); render(); bump(); open(); } };
+  /* 登入後：帳號已有購物車就以帳號為準，否則把這台目前的購物車存上去 */
+  if (tok()) { fetch(API + '/web/cart', { headers: { authorization: 'Bearer ' + tok() } }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (!j || !j.ok) return; if (j.cart && j.cart.length) { save(O, j.cart); render(); } else if (load(O).length) { pushCart(); } }).catch(function(){}); }
   document.querySelectorAll('[data-sample-one]').forEach(function(x){ x.href = LINE + '?' + encodeURIComponent('樣品申請\n想申請的樣品（一只）：\n' + x.dataset.sampleOne + '\n商品頁：' + location.origin + location.pathname + '\n\n寄送資料：\n公司／店名：\n收件人：\n電話：\n地址：'); });
   render();
 })();

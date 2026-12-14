@@ -216,7 +216,8 @@ button { font: inherit; color: inherit; }
 .mb-lead-st.is-ordered { background: var(--brand-purple); color: var(--white); }
 .mb-lead-st.is-won { background: var(--deep-blue); color: var(--white); }
 .mb-lead-items { margin-top: var(--space-2); color: var(--ink); line-height: 1.6; }
-.mb-lead-btn { margin-top: var(--space-4); min-height: 40px; padding: 0 18px; }
+.mb-lead-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-4); }
+.mb-lead-btn { min-height: 40px; padding: 0 18px; margin: 0; }
 .global-link { font-family: var(--font-en); font-size: 13px; letter-spacing: 0.12em; text-decoration: none; }
 .global-link:hover { color: var(--brand-purple); }
 .contact-menu { position: relative; }

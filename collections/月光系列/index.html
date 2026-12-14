@@ -496,8 +496,12 @@
      塑膠的標籤會多帶燙金分類：〔塑膠・大盒〕〔塑膠・小盒〕〔塑膠・不燙金〕（2026-12-09）。 */
   var LINE = 'https://line.me/R/oaMessage/@476tyayj/', mem = {};
   function load(k){ try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return mem[k] || []; } }
-  function save(k, a){ mem[k] = a; try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} }
+  function save(k, a){ mem[k] = a; try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} if (k === O) pushCart(); }
   var S = 'sd-samples', O = 'sd-orders';
+  /* 購物車跟著帳號（2026-12-14）：會員登入後，購物車存到伺服器，換裝置也看得到。登入憑證＝localStorage 的 sd_member。 */
+  var API = 'https://shinding-line.sd-design.workers.dev', pushT;
+  function tok(){ try { return localStorage.getItem('sd_member') || ''; } catch (e) { return ''; } }
+  function pushCart(){ if (!tok()) return; clearTimeout(pushT); pushT = setTimeout(function(){ fetch(API + '/web/cart', { method: 'POST', headers: { authorization: 'Bearer ' + tok(), 'content-type': 'application/json' }, body: JSON.stringify({ cart: load(O) }) }).catch(function(){}); }, 600); }
   var fab = document.getElementById('slFab'), panel = document.getElementById('slPanel'), cnt = document.getElementById('slCount');
   var sList = document.getElementById('slList'), oList = document.getElementById('slOrders');
   var MAT = { paper: '紙盒', plastic: '塑膠', acc: '配件' };
@@ -557,6 +561,10 @@
       if (hit) { save(O, cur); render(); }
     }).catch(function(){});
   })();
+  /* 其他頁（會員頁的「再加入購物車」）呼叫：加入後更新面板、推到伺服器、打開清單 */
+  window.sdCart = { add: function(items){ var o = load(O); (items || []).forEach(function(it){ var ex = o.find(function(x){ return x.m === it.m; }); if (ex) ex.q = Math.max(1, (ex.q || 1) + (it.q || 1)); else o.push(it); }); save(O, o); render(); bump(); open(); } };
+  /* 登入後：帳號已有購物車就以帳號為準，否則把這台目前的購物車存上去 */
+  if (tok()) { fetch(API + '/web/cart', { headers: { authorization: 'Bearer ' + tok() } }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (!j || !j.ok) return; if (j.cart && j.cart.length) { save(O, j.cart); render(); } else if (load(O).length) { pushCart(); } }).catch(function(){}); }
   document.querySelectorAll('[data-sample-one]').forEach(function(x){ x.href = LINE + '?' + encodeURIComponent('樣品申請\n想申請的樣品（一只）：\n' + x.dataset.sampleOne + '\n商品頁：' + location.origin + location.pathname + '\n\n寄送資料：\n公司／店名：\n收件人：\n電話：\n地址：'); });
   render();
 })();
