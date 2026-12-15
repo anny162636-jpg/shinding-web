@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>會員專區｜薪鼎包裝</title>
+<title>會員中心｜薪鼎包裝</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="薪鼎包裝會員專區：用 LINE 登入，查看並更新您的店名與收件資料。">
+<meta name="description" content="薪鼎包裝會員中心：用 LINE 登入，查看您的訂單與詢價紀錄，更新收件資料。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap">
@@ -340,93 +340,124 @@
   <div class="wrap">
     <ol class="crumbs">
       <li><a href="/">首頁</a></li>
-      <li aria-current="page">會員專區</li>
+      <li aria-current="page">會員中心</li>
     </ol><p class="overline">MEMBER</p>
-    <h1 class="h1">會員專區</h1><p class="lead">用 LINE 登入，就能查看並更新您的資料。</p>
+    <h1 class="h1">會員中心</h1>
   </div>
 </section>
 
-<section class="wrap" style="padding-block: var(--space-12);" id="member" data-api="https://shinding-line.sd-design.workers.dev">
+<section class="wrap mb-wrap" id="member" data-api="https://shinding-line.sd-design.workers.dev">
   <p class="form-note" id="mb-msg" role="status" hidden></p>
 
-  <div id="mb-out" hidden>
-    <p class="lead">登入後，這裡的資料會跟您在薪鼎 LINE 官方帳號的會員資料同步，兩邊看到的是同一份。</p>
-    <p style="margin-top: var(--space-6);"><a class="btn" id="mb-login" href="#">用 LINE 登入</a></p>
-    <p class="form-note">不需要另外註冊或設定密碼。</p>
+  <div id="mb-out" class="mb-login" hidden>
+    <h2>會員中心</h2>
+    <p>用 LINE 登入，就能查看您的訂單與詢價紀錄、更新收件資料。<br>不需要另外註冊或記密碼；換一個帳號也是從這裡登入。</p>
+    <a class="btn mb-login-btn" id="mb-login" href="#"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.8-3.4 7.9-5.9C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>用 LINE 登入</a>
   </div>
 
   <div id="mb-in" hidden>
-    <p class="lead"><span id="mb-hello"></span></p>
-    <form class="form" id="mb-form" data-wired style="margin-top: var(--space-6);" novalidate>
-      <h2 style="margin: 0; font-size: 22px;">我的資料</h2>
-      <label>公司／店名<input type="text" name="company" maxlength="60" autocomplete="organization"></label>
-      <label>統一編號<input type="text" name="taxid" maxlength="8" inputmode="numeric" placeholder="8 碼數字，沒有可留空"></label>
-      <div class="form-row">
-        <label>收件人<input type="text" name="recipient" maxlength="40" autocomplete="name"></label>
-        <label>電話<input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
-      </div>
-      <label>收件地址<input type="text" name="address" maxlength="120" autocomplete="street-address"></label>
-      <p class="form-note">更新後，下次在 LINE 訂購時會自動帶出新的資料。報價與訂購明細請到 LINE 查看。</p>
-      <div><button class="btn" type="submit">儲存</button> <button class="btn btn--ghost" type="button" id="mb-logout">登出</button></div>
-    </form>
+    <div class="mb-top">
+      <div><span class="mb-hello" id="mb-hello"></span><span class="mb-sub">薪鼎包裝會員中心</span></div>
+      <button type="button" class="btn btn--ghost mb-logout" id="mb-logout">登出</button>
+    </div>
 
-    <section style="margin-top: var(--space-12);">
-      <h2 style="margin: 0 0 var(--space-4); font-size: 22px;">我的詢價紀錄</h2>
-      <p class="form-note" id="mb-leads-msg">載入中…</p>
-      <div id="mb-leads" class="mb-leads"></div>
-      <p class="form-note">這裡只列出詢價與訂購的進度。報價金額與訂單明細請到 LINE 查看。</p>
-    </section>
+    <div class="mb-tabs" role="tablist">
+      <button type="button" class="mb-tab is-on" data-tab="orders" role="tab">我的訂單<b id="mb-ct-orders"></b></button>
+      <button type="button" class="mb-tab" data-tab="inq" role="tab">我的詢價<b id="mb-ct-inq"></b></button>
+      <button type="button" class="mb-tab" data-tab="profile" role="tab">會員資料</button>
+    </div>
+
+    <div class="mb-pane" data-pane="orders">
+      <p class="form-note" id="mb-orders-msg">載入中…</p>
+      <div id="mb-orders" class="mb-leads"></div>
+    </div>
+
+    <div class="mb-pane" data-pane="inq" hidden>
+      <p class="form-note" id="mb-inq-msg">載入中…</p>
+      <div id="mb-inq" class="mb-leads"></div>
+    </div>
+
+    <div class="mb-pane" data-pane="profile" hidden>
+      <form class="form" id="mb-form" data-wired novalidate>
+        <label>公司／店名<input type="text" name="company" maxlength="60" autocomplete="organization"></label>
+        <label>統一編號<input type="text" name="taxid" maxlength="8" inputmode="numeric" placeholder="8 碼數字，沒有可留空"></label>
+        <div class="form-row">
+          <label>收件人<input type="text" name="recipient" maxlength="40" autocomplete="name"></label>
+          <label>電話<input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
+        </div>
+        <label>收件地址<input type="text" name="address" maxlength="120" autocomplete="street-address"></label>
+        <p class="form-note">更新後，下次在 LINE 訂購時會自動帶出新的資料。報價與訂單明細請到 LINE 查看。</p>
+        <div><button class="btn" type="submit">儲存</button></div>
+      </form>
+    </div>
   </div>
 </section>
 <script>
 (function () {
   var root = document.getElementById('member'), API = root.dataset.api, KEY = 'sd_member';
   var $ = function (id) { return document.getElementById(id); };
-  var msg = function (t) { var m = $('mb-msg'); m.textContent = t || ''; m.hidden = !t; };
-  var get = function () { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } };
-  var set = function (v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} };
-  var show = function (inn) { $('mb-in').hidden = !inn; $('mb-out').hidden = inn; };
+  function msg(t) { var m = $('mb-msg'); m.textContent = t || ''; m.hidden = !t; }
+  function tok() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function setTok(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+  function show(inn) { $('mb-in').hidden = !inn; $('mb-out').hidden = inn; }
+  function esc(t) { var e = document.createElement('div'); e.textContent = t == null ? '' : String(t); return e.innerHTML; }
+  function attr(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function fmtDate(ms) { var d = new Date(ms); return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate(); }
+
   var h = location.hash.match(/^#sdm=([0-9a-f]{64})$/), err = location.hash.match(/^#sdm_err=(\w+)$/);
-  if (h) set(h[1]);
+  if (h) setTok(h[1]);
   if (h || err) history.replaceState(null, '', location.pathname);
   if (err) msg(err[1] === 'off' ? '會員登入還在準備中，請稍後再試。' : err[1] === 'cancel' ? '您取消了登入。' : '登入沒有成功，請再試一次。');
   $('mb-login').href = API + '/web/login?back=' + encodeURIComponent(location.origin + location.pathname);
-  var call = function (path, opt) { opt = opt || {}; opt.headers = Object.assign({ authorization: 'Bearer ' + get() }, opt.headers || {}); return fetch(API + path, opt); };
+
+  function call(path, opt) { opt = opt || {}; opt.headers = Object.assign({ authorization: 'Bearer ' + tok() }, opt.headers || {}); return fetch(API + path, opt); }
+
+  // 分頁切換
+  var tabs = document.querySelectorAll('.mb-tab');
+  tabs.forEach(function (t) { t.addEventListener('click', function () {
+    tabs.forEach(function (x) { x.classList.toggle('is-on', x === t); });
+    document.querySelectorAll('.mb-pane').forEach(function (p) { p.hidden = p.dataset.pane !== t.dataset.tab; });
+  }); });
+
   var F = ['company', 'taxid', 'recipient', 'phone', 'address'], form = $('mb-form');
   function load() {
-    if (!get()) { show(false); return; }
-    call('/web/me').then(function (r) { if (r.status === 401) { set(''); show(false); return null; } return r.json(); }).then(function (j) {
+    if (!tok()) { show(false); return; }
+    call('/web/me').then(function (r) { if (r.status === 401) { setTok(''); show(false); return null; } return r.json(); }).then(function (j) {
       if (!j || !j.ok) return;
       F.forEach(function (k) { form.elements[k].value = j[k] || ''; });
-      $('mb-hello').textContent = (j.lineName ? j.lineName + '，' : '') + '您好。';
-      show(true);
-      loadLeads();
+      $('mb-hello').textContent = (j.lineName ? j.lineName + '，' : '') + '您好';
+      show(true); loadLeads();
     }).catch(function () { show(false); msg('目前連不上會員系統，請稍後再試。'); });
   }
+
   var statusCls = { '待報價': 'is-wait', '已報價': 'is-quoted', '已下單': 'is-ordered', '已成交': 'is-won' };
-  function fmtDate(ms) { var d = new Date(ms); return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate(); }
-  function esc(t) { var e = document.createElement('div'); e.textContent = t == null ? '' : String(t); return e.innerHTML; }
-  function attr(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function loadLeads() {
-    var box = document.getElementById('mb-leads'), m = document.getElementById('mb-leads-msg');
-    call('/web/leads').then(function (r) { return r.status === 401 ? null : r.json(); }).then(function (j) {
-      if (!j || !j.ok) { m.textContent = '目前連不上，請稍後再試。'; return; }
-      if (!j.leads.length) { m.textContent = '目前還沒有詢價紀錄。到商品頁加入購物車、送到 LINE，就會出現在這裡。'; box.innerHTML = ''; return; }
-      m.hidden = true;
-      box.innerHTML = j.leads.map(function (l) {
-        var items = l.items.map(function (i) { return esc(i.name) + ' × ' + esc(i.pieces) + ' 件'; }).join('<br>') || '—';
-        var cls = statusCls[l.status] || 'is-wait';
-        var qbtn = l.hasQuote && j.lineOa ? '<a class="btn btn--ghost mb-lead-btn" href="' + esc(j.lineOa) + '" target="_blank" rel="noopener">到 LINE 看報價單</a>' : '';
-        var rbtn = (l.items && l.items.length) ? '<button type="button" class="btn btn--ghost mb-lead-btn mb-reorder" data-items="' + attr(JSON.stringify(l.items)) + '">再加入購物車</button>' : '';
-        return '<div class="mb-lead"><div class="mb-lead-top"><span class="mb-lead-date">' + fmtDate(l.at) + '</span><span class="mb-lead-no">' + esc(l.no) + '</span><span class="mb-lead-st ' + cls + '">' + esc(l.status) + '</span></div><div class="mb-lead-items">' + items + '</div><div class="mb-lead-acts">' + qbtn + rbtn + '</div></div>';
-      }).join('');
-    }).catch(function () { m.textContent = '目前連不上，請稍後再試。'; });
+  function cardHtml(l, lineOa) {
+    var items = l.items.map(function (i) { return esc(i.name) + ' × ' + esc(i.pieces) + ' 件'; }).join('<br>') || '—';
+    var cls = statusCls[l.status] || 'is-wait';
+    var qbtn = l.hasQuote && lineOa ? '<a class="btn btn--ghost mb-lead-btn" href="' + esc(lineOa) + '" target="_blank" rel="noopener">到 LINE 看' + (l.status === '已成交' ? '明細' : '報價單') + '</a>' : '';
+    var rbtn = (l.items && l.items.length) ? '<button type="button" class="btn btn--ghost mb-lead-btn mb-reorder" data-items="' + attr(JSON.stringify(l.items)) + '">再加入購物車</button>' : '';
+    return '<div class="mb-lead"><div class="mb-lead-top"><span class="mb-lead-date">' + fmtDate(l.at) + '</span><span class="mb-lead-no">' + esc(l.no) + '</span><span class="mb-lead-st ' + cls + '">' + esc(l.status) + '</span></div><div class="mb-lead-items">' + items + '</div><div class="mb-lead-acts">' + qbtn + rbtn + '</div></div>';
   }
-    // 再加入購物車：用品名到商品索引對回商品，組成購物車項目交給 window.sdCart
+  function loadLeads() {
+    call('/web/leads').then(function (r) { return r.status === 401 ? null : r.json(); }).then(function (j) {
+      if (!j || !j.ok) { $('mb-orders-msg').textContent = '目前連不上，請稍後再試。'; $('mb-inq-msg').textContent = ''; return; }
+      var orders = j.leads.filter(function (l) { return l.status === '已成交'; });
+      var inq = j.leads.filter(function (l) { return l.status !== '已成交'; });
+      $('mb-ct-orders').textContent = orders.length ? ' ' + orders.length : '';
+      $('mb-ct-inq').textContent = inq.length ? ' ' + inq.length : '';
+      var om = $('mb-orders-msg'), im = $('mb-inq-msg');
+      if (orders.length) { om.hidden = true; $('mb-orders').innerHTML = orders.map(function (l) { return cardHtml(l, j.lineOa); }).join(''); }
+      else { om.hidden = false; om.textContent = '還沒有已成交的訂單。專員確認成交後會出現在這裡。'; }
+      if (inq.length) { im.hidden = true; $('mb-inq').innerHTML = inq.map(function (l) { return cardHtml(l, j.lineOa); }).join(''); }
+      else { im.hidden = false; im.textContent = '目前沒有進行中的詢價。到商品頁加入購物車、送到 LINE，就會出現在這裡。'; }
+    }).catch(function () { $('mb-orders-msg').textContent = '目前連不上，請稍後再試。'; });
+  }
+
+  // 再加入購物車：用品名到商品索引對回商品，交給 window.sdCart
   var IDX = null;
   function matCode(m) { return m === '塑膠' ? 'plastic' : m === '配件' ? 'acc' : 'paper'; }
   function getIndex() { return IDX ? Promise.resolve(IDX) : fetch('/search-index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (a) { IDX = a; return a; }); }
-  document.getElementById('mb-leads').addEventListener('click', function (e) {
+  $('mb-in').addEventListener('click', function (e) {
     var b = e.target.closest('.mb-reorder'); if (!b) return;
     var items; try { items = JSON.parse(b.dataset.items); } catch (x) { items = []; }
     b.disabled = true; b.textContent = '加入中…';
@@ -450,11 +481,12 @@
     e.preventDefault(); var b = {}; F.forEach(function (k) { b[k] = form.elements[k].value.trim(); });
     if (b.taxid && !/^\d{8}$/.test(b.taxid)) { msg('統一編號要是 8 碼數字。'); return; }
     msg('儲存中…');
-    call('/web/me', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(function (r) { if (r.status === 401) { set(''); show(false); msg('登入已過期，請重新登入。'); return null; } return r.json(); }).then(function (j) {
+    call('/web/me', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(function (r) { if (r.status === 401) { setTok(''); show(false); msg('登入已過期，請重新登入。'); return null; } return r.json(); }).then(function (j) {
       if (!j) return; msg(j.ok ? '已儲存。' : j.err === 'taxid' ? '統一編號要是 8 碼數字。' : '儲存沒有成功，請再試一次。');
     }).catch(function () { msg('儲存沒有成功，請再試一次。'); });
   });
-  $('mb-logout').addEventListener('click', function () { call('/web/logout', { method: 'POST' }).catch(function () {}); set(''); show(false); msg('已登出。'); });
+
+  $('mb-logout').addEventListener('click', function () { call('/web/logout', { method: 'POST' }).catch(function () {}); setTok(''); show(false); msg('已登出。'); });
   load();
 })();
 </script>
