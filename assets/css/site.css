@@ -215,6 +215,8 @@ button { font: inherit; color: inherit; }
 .mb-lead-st.is-quoted { background: var(--purple-10); color: var(--brand-purple); }
 .mb-lead-st.is-ordered { background: var(--brand-purple); color: var(--white); }
 .mb-lead-st.is-won { background: var(--deep-blue); color: var(--white); }
+.mb-lead-st.is-send { background: #fff; color: #8a6d00; box-shadow: inset 0 0 0 1px #d9b84a; }
+.mb-lead-note { margin: 6px 0 0; font-size: 13px; color: #8a6d00; }
 .mb-lead-items { margin-top: var(--space-2); color: var(--ink); line-height: 1.6; display: grid; gap: 8px; }
 .mb-item { display: flex; align-items: center; gap: 10px; }
 .mb-item img, .mb-item-ph { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 8px; object-fit: contain; background: color-mix(in srgb, var(--ink) 5%, var(--white)); }

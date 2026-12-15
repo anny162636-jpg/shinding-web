@@ -610,6 +610,22 @@
   })();
   /* 其他頁（會員頁的「再加入購物車」）呼叫：加入後更新面板、推到伺服器、打開清單 */
   window.sdCart = { add: function(items){ var o = load(O); (items || []).forEach(function(it){ var ex = o.find(function(x){ return x.m === it.m; }); if (ex) ex.q = Math.max(1, (ex.q || 1) + (it.q || 1)); else o.push(it); }); save(O, o); render(); bump(); open(); } };
+  /* §03 閉環（2026-12-15）：登入後按「送到 LINE」前，先在官網建一筆「待送出」詢價單，訊息帶〔官網單號 Wxxxx〕。
+     客人真的在 LINE 送出後，webhook 用單號對上、標成已送出，就算沒送出後台也看得到。沒登入＝照舊直接開 LINE。 */
+  function rfqSig(o){ return JSON.stringify(o.map(function(x){ return [x.m, x.q, x.liner || '']; })); }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('#slOrderSend') : null;
+    if (!a || !tok()) return;
+    if (a.dataset.go === '1') { a.dataset.go = ''; return; } /* 補完單號後重按的那次：放行給後面的 QR／導向 */
+    e.preventDefault(); e.stopImmediatePropagation();
+    var o = load(O); if (!o.length) return;
+    function go(code){ a.href = LINE + '?' + encodeURIComponent(orderMsg(o) + (code ? '\n\u3014官網單號 ' + code + '\u3015' : '')); a.dataset.go = '1'; a.click(); }
+    var sig = rfqSig(o), cached = null; try { cached = JSON.parse(localStorage.getItem('sd-rfq') || 'null'); } catch (x) {}
+    if (cached && cached.sig === sig && cached.code && Date.now() - cached.at < 120000) { go(cached.code); return; } /* 兩分鐘內同一車重按：沿用同一單號，不重建 */
+    fetch(API + '/web/rfq', { method: 'POST', headers: { authorization: 'Bearer ' + tok(), 'content-type': 'application/json' }, body: JSON.stringify({ items: o }) })
+      .then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ var code = j && j.ok ? j.code : ''; if (code) { try { localStorage.setItem('sd-rfq', JSON.stringify({ sig: sig, code: code, at: Date.now() })); } catch (x) {} } go(code); })
+      .catch(function(){ go(''); });
+  }, true);
   /* 登入後：帳號已有購物車就以帳號為準，否則把這台目前的購物車存上去 */
   if (tok()) { fetch(API + '/web/cart', { headers: { authorization: 'Bearer ' + tok() } }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (!j || !j.ok) return; if (j.cart && j.cart.length) { save(O, j.cart); render(); } else if (load(O).length) { pushCart(); } }).catch(function(){}); }
   document.querySelectorAll('[data-sample-one]').forEach(function(x){ x.href = LINE + '?' + encodeURIComponent('樣品申請\n想申請的樣品（一只）：\n' + x.dataset.sampleOne + '\n商品頁：' + location.origin + location.pathname + '\n\n寄送資料：\n公司／店名：\n收件人：\n電話：\n地址：'); });
