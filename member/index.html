@@ -431,24 +431,33 @@
   }
 
   var statusCls = { '待報價': 'is-wait', '已報價': 'is-quoted', '已下單': 'is-ordered', '已成交': 'is-won' };
-  function cardHtml(l, lineOa) {
-    var items = l.items.map(function (i) { return esc(i.name) + ' × ' + esc(i.pieces) + ' 件'; }).join('<br>') || '—';
+  function cardHtml(l, lineOa, imap) {
+    var rows = (l.items && l.items.length ? l.items : [{ name: '—', pieces: '' }]).map(function (i) {
+      var p = imap[i.name];
+      var thumb = p ? '<img src="' + esc(p.i) + '" alt="" loading="lazy">' : '<span class="mb-item-ph" aria-hidden="true"></span>';
+      return '<div class="mb-item">' + thumb + '<span>' + esc(i.name) + (i.pieces ? ' × ' + esc(i.pieces) + ' 件' : '') + '</span></div>';
+    }).join('');
     var cls = statusCls[l.status] || 'is-wait';
     var qbtn = l.hasQuote && lineOa ? '<a class="btn btn--ghost mb-lead-btn" href="' + esc(lineOa) + '" target="_blank" rel="noopener">到 LINE 看' + (l.status === '已成交' ? '明細' : '報價單') + '</a>' : '';
     var rbtn = (l.items && l.items.length) ? '<button type="button" class="btn btn--ghost mb-lead-btn mb-reorder" data-items="' + attr(JSON.stringify(l.items)) + '">再加入購物車</button>' : '';
-    return '<div class="mb-lead"><div class="mb-lead-top"><span class="mb-lead-date">' + fmtDate(l.at) + '</span><span class="mb-lead-no">' + esc(l.no) + '</span><span class="mb-lead-st ' + cls + '">' + esc(l.status) + '</span></div><div class="mb-lead-items">' + items + '</div><div class="mb-lead-acts">' + qbtn + rbtn + '</div></div>';
+    return '<div class="mb-lead"><div class="mb-lead-top"><span class="mb-lead-date">' + fmtDate(l.at) + '</span><span class="mb-lead-no">' + esc(l.no) + '</span><span class="mb-lead-st ' + cls + '">' + esc(l.status) + '</span></div><div class="mb-lead-items">' + rows + '</div><div class="mb-lead-acts">' + qbtn + rbtn + '</div></div>';
   }
   function loadLeads() {
-    call('/web/leads').then(function (r) { return r.status === 401 ? null : r.json(); }).then(function (j) {
+    Promise.all([
+      call('/web/leads').then(function (r) { return r.status === 401 ? null : r.json(); }),
+      getIndex().catch(function () { return []; })
+    ]).then(function (res) {
+      var j = res[0], idx = res[1] || [];
       if (!j || !j.ok) { $('mb-orders-msg').textContent = '目前連不上，請稍後再試。'; $('mb-inq-msg').textContent = ''; return; }
+      var imap = {}; idx.forEach(function (p) { imap[p.t] = p; if (p.n) imap[p.n] = p; });
       var orders = j.leads.filter(function (l) { return l.status === '已成交'; });
       var inq = j.leads.filter(function (l) { return l.status !== '已成交'; });
       $('mb-ct-orders').textContent = orders.length ? ' ' + orders.length : '';
       $('mb-ct-inq').textContent = inq.length ? ' ' + inq.length : '';
       var om = $('mb-orders-msg'), im = $('mb-inq-msg');
-      if (orders.length) { om.hidden = true; $('mb-orders').innerHTML = orders.map(function (l) { return cardHtml(l, j.lineOa); }).join(''); }
+      if (orders.length) { om.hidden = true; $('mb-orders').innerHTML = orders.map(function (l) { return cardHtml(l, j.lineOa, imap); }).join(''); }
       else { om.hidden = false; om.textContent = '還沒有已成交的訂單。專員確認成交後會出現在這裡。'; }
-      if (inq.length) { im.hidden = true; $('mb-inq').innerHTML = inq.map(function (l) { return cardHtml(l, j.lineOa); }).join(''); }
+      if (inq.length) { im.hidden = true; $('mb-inq').innerHTML = inq.map(function (l) { return cardHtml(l, j.lineOa, imap); }).join(''); }
       else { im.hidden = false; im.textContent = '目前沒有進行中的詢價。到商品頁加入購物車、送到 LINE，就會出現在這裡。'; }
     }).catch(function () { $('mb-orders-msg').textContent = '目前連不上，請稍後再試。'; });
   }
@@ -588,6 +597,8 @@
 .op-order-btn:hover { background: var(--brand-purple); }
 .op-order-btn.is-in { background: var(--white); color: var(--deep-blue); box-shadow: inset 0 0 0 2px var(--deep-blue); }
 .op-order small { flex-basis: 100%; font-size: 13px; color: var(--ink-soft); }
+.op-total { flex-basis: 100%; margin: 4px 0 0; font-size: 15px; color: var(--deep-blue); }
+.op-total b { font-size: 18px; font-weight: 700; }
 </style>
 <a class="cf-fab" id="cfFab" href="https://line.me/R/oaMessage/@476tyayj/?%E5%BD%A9%E7%9B%92%E8%A3%BD%E4%BD%9C" target="_blank" rel="noopener" data-k="general"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.8-3.4 7.9-5.9C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>我想做客製包裝</a>
 <button type="button" class="sl-fab" id="slFab" hidden aria-controls="slPanel" aria-expanded="false">我的清單 <b id="slCount">0</b></button>
@@ -658,7 +669,11 @@
   document.querySelectorAll('.op-order').forEach(function(w){
     var inp = w.querySelector('input'), b = w.querySelector('[data-order-add]');
     var ls = w.parentNode.querySelector('[data-liner]'); /* 加購內襯（2026-12-11）：沒有這個選單的商品 ls 是 null */
-    w.querySelectorAll('[data-step]').forEach(function(s){ s.addEventListener('click', function(){ inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + Number(s.dataset.step)); }); });
+    /* 即時顯示實際採購總數（2026-12-15 §08）：件數 × 每件入數 */
+    var totEl = w.querySelector('.op-total');
+    function showTotal(){ if (!totEl) return; var m = /([0-9][0-9,]*)\s*([^0-9\/]*)\/件/.exec(totEl.dataset.pack || ''); if (!m) { totEl.textContent = ''; return; } var per = parseInt(m[1].replace(/,/g, ''), 10), u = (m[2] || '只').trim(), q = Math.max(1, parseInt(inp.value, 10) || 1); totEl.innerHTML = '實際採購總數 <b>' + (per * q).toLocaleString('en-US') + ' ' + u + '</b>'; }
+    w.querySelectorAll('[data-step]').forEach(function(s){ s.addEventListener('click', function(){ inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + Number(s.dataset.step)); showTotal(); }); });
+    inp.addEventListener('input', showTotal); showTotal();
     b.addEventListener('click', function(){
       var q = Math.max(1, parseInt(inp.value, 10) || 1), o = load(O), it = o.find(function(x){ return x.m === b.dataset.model; });
       var liner = ls ? ls.value : '';

@@ -368,7 +368,7 @@
         </label>
         <div class="op-order">
           <span class="sl-qty"><button type="button" data-step="-1" aria-label="減少">−</button><input type="number" min="1" value="1" aria-label="訂購件數"><button type="button" data-step="1" aria-label="增加">＋</button></span>
-          <button type="button" class="op-order-btn" data-order-add data-model="(下單生產) 12規天地盒_喜兔望月" data-url="/products/12-_-9/" data-img="/assets/img/p/6992757784734/1.webp" data-mat="paper" data-pack="400組/件">加入購物車</button>
+          <button type="button" class="op-order-btn" data-order-add data-model="(下單生產) 12規天地盒_喜兔望月" data-url="/products/12-_-9/" data-img="/assets/img/p/6992757784734/1.webp" data-mat="paper" data-pack="400組/件">加入購物車</button><p class="op-total" aria-live="polite" data-pack="400組/件"></p>
           <small>單位：件（箱）・400組/件。燙金需求會在 LINE 裡選。送出後會進到 LINE，由專員跟您報價。</small>
         </div>
         <p>想要好幾款樣品，就一款一款加入清單，最後一次用 LINE 送出；型號都會幫你填好。每款限申請樣品一只。</p>
@@ -486,6 +486,8 @@
 .op-order-btn:hover { background: var(--brand-purple); }
 .op-order-btn.is-in { background: var(--white); color: var(--deep-blue); box-shadow: inset 0 0 0 2px var(--deep-blue); }
 .op-order small { flex-basis: 100%; font-size: 13px; color: var(--ink-soft); }
+.op-total { flex-basis: 100%; margin: 4px 0 0; font-size: 15px; color: var(--deep-blue); }
+.op-total b { font-size: 18px; font-weight: 700; }
 </style>
 <a class="cf-fab" id="cfFab" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E6%83%B3%E5%81%9A%E5%85%AC%E7%89%88%E5%8C%85%E8%A3%9D%E5%A5%97%E7%89%88" target="_blank" rel="noopener" data-k="stock"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.8-3.4 7.9-5.9C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>我想做客製包裝</a>
 <button type="button" class="sl-fab" id="slFab" hidden aria-controls="slPanel" aria-expanded="false">我的清單 <b id="slCount">0</b></button>
@@ -556,7 +558,11 @@
   document.querySelectorAll('.op-order').forEach(function(w){
     var inp = w.querySelector('input'), b = w.querySelector('[data-order-add]');
     var ls = w.parentNode.querySelector('[data-liner]'); /* 加購內襯（2026-12-11）：沒有這個選單的商品 ls 是 null */
-    w.querySelectorAll('[data-step]').forEach(function(s){ s.addEventListener('click', function(){ inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + Number(s.dataset.step)); }); });
+    /* 即時顯示實際採購總數（2026-12-15 §08）：件數 × 每件入數 */
+    var totEl = w.querySelector('.op-total');
+    function showTotal(){ if (!totEl) return; var m = /([0-9][0-9,]*)\s*([^0-9\/]*)\/件/.exec(totEl.dataset.pack || ''); if (!m) { totEl.textContent = ''; return; } var per = parseInt(m[1].replace(/,/g, ''), 10), u = (m[2] || '只').trim(), q = Math.max(1, parseInt(inp.value, 10) || 1); totEl.innerHTML = '實際採購總數 <b>' + (per * q).toLocaleString('en-US') + ' ' + u + '</b>'; }
+    w.querySelectorAll('[data-step]').forEach(function(s){ s.addEventListener('click', function(){ inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + Number(s.dataset.step)); showTotal(); }); });
+    inp.addEventListener('input', showTotal); showTotal();
     b.addEventListener('click', function(){
       var q = Math.max(1, parseInt(inp.value, 10) || 1), o = load(O), it = o.find(function(x){ return x.m === b.dataset.model; });
       var liner = ls ? ls.value : '';
