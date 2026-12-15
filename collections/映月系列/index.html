@@ -553,6 +553,10 @@
   /* 購物車跟著帳號（2026-12-14）：會員登入後，購物車存到伺服器，換裝置也看得到。登入憑證＝localStorage 的 sd_member。 */
   var API = 'https://shinding-line.sd-design.workers.dev', pushT;
   function tok(){ try { return localStorage.getItem('sd_member') || ''; } catch (e) { return ''; } }
+  /* 會員寄送資料（2026-12-15 姿穎）：登入會員送樣品／訂購時，寄送資料自動帶入、仍可改；沒登入＝空白讓客人自己填 */
+  var meP = null;
+  function shipBlock(){ var p = meP; return '寄送資料：\n公司／店名：' + ((p && p.company) || '') + '\n收件人：' + ((p && p.recipient) || '') + '\n電話：' + ((p && p.phone) || '') + '\n地址：' + ((p && p.address) || ''); }
+  function setSampleOne(){ document.querySelectorAll('[data-sample-one]').forEach(function(x){ x.href = LINE + '?' + encodeURIComponent('樣品申請\n想申請的樣品（一只）：\n' + x.dataset.sampleOne + '\n商品頁：' + location.origin + location.pathname + '\n\n' + shipBlock()); }); }
   function pushCart(){ if (!tok()) return; clearTimeout(pushT); pushT = setTimeout(function(){ fetch(API + '/web/cart', { method: 'POST', headers: { authorization: 'Bearer ' + tok(), 'content-type': 'application/json' }, body: JSON.stringify({ cart: load(O) }) }).catch(function(){}); }, 600); }
   var fab = document.getElementById('slFab'), panel = document.getElementById('slPanel'), cnt = document.getElementById('slCount');
   var sList = document.getElementById('slList'), oList = document.getElementById('slOrders');
@@ -561,7 +565,7 @@
   var FOIL = { large: '・大盒', small: '・小盒', no: '・不燙金' };
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function packTxt(x, q){ var m = /([0-9][0-9,]*)\s*([^0-9\/]*)\/件/.exec(x.pack || ''); if (!m) return x.pack ? '（' + x.pack + '）' : ''; var n = parseInt(m[1].replace(/,/g, ''), 10), u = m[2] || '只'; return '（' + n + u + '/件，共 ' + (n * q).toLocaleString('en-US') + ' ' + u + '）'; }
-  function sampleMsg(a){ return '樣品申請\n想申請的樣品（每款一只）：\n' + a.map(function(x, i){ return (i + 1) + '. ' + x.m; }).join('\n') + '\n\n寄送資料：\n公司／店名：\n收件人：\n電話：\n地址：'; }
+  function sampleMsg(a){ return '樣品申請\n想申請的樣品（每款一只）：\n' + a.map(function(x, i){ return (i + 1) + '. ' + x.m; }).join('\n') + '\n\n' + shipBlock(); }
   function orderMsg(a){ return '訂購\n' + a.map(function(x, i){ return (i + 1) + '. 〔' + (MAT[x.mat] || '紙盒') + (FOIL[x.foil] || '') + '〕' + x.m + '｜' + x.q + ' 件' + packTxt(x, x.q) + (x.liner ? '｜內襯：' + x.liner : ''); }).join('\n'); }
   function render(){
     var s = load(S), o = load(O), n = s.length + o.length;
@@ -636,8 +640,9 @@
       .catch(function(){ go(''); });
   }, true);
   /* 登入後：帳號已有購物車就以帳號為準，否則把這台目前的購物車存上去 */
+  if (tok()) { fetch(API + '/web/me', { headers: { authorization: 'Bearer ' + tok() } }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (j && j.ok) { meP = j; render(); setSampleOne(); } }).catch(function(){}); }
   if (tok()) { fetch(API + '/web/cart', { headers: { authorization: 'Bearer ' + tok() } }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (!j || !j.ok) return; if (j.cart && j.cart.length) { save(O, j.cart); render(); } else if (load(O).length) { pushCart(); } }).catch(function(){}); }
-  document.querySelectorAll('[data-sample-one]').forEach(function(x){ x.href = LINE + '?' + encodeURIComponent('樣品申請\n想申請的樣品（一只）：\n' + x.dataset.sampleOne + '\n商品頁：' + location.origin + location.pathname + '\n\n寄送資料：\n公司／店名：\n收件人：\n電話：\n地址：'); });
+  setSampleOne();
   render();
 })();
 </script><style>
