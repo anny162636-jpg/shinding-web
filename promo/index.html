@@ -20,6 +20,7 @@
   .hero .sub{margin-top:7px;font-size:14px;color:#6a5a72}
   .teal-rule{height:5px;background:var(--teal)}
   main{padding:20px 16px 40px}
+  .count{font-weight:700;color:var(--mute);font-size:13.5px;letter-spacing:1px;margin:0 2px 16px;text-align:center}
   .empty{text-align:center;color:var(--mute);padding:64px 24px;font-size:16px;line-height:1.7;}
   .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
   .card{border:1px solid #ece8e1;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(40,25,60,.06);margin-bottom:22px;}
@@ -54,17 +55,20 @@ function fmt(d){ var x=new Date(d); return x.getFullYear()+"/"+String(x.getMonth
 function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 function render(offers){
   var now = new Date();
-  var live = (offers||[]).filter(function(o){ return o.end && new Date(o.end) >= now; }).sort(function(a,b){ return new Date(a.end)-new Date(b.end); });
+  var live = (offers||[]).filter(function(o){ return o.end && new Date(o.end) >= now; })
+    .sort(function(a,b){ var s=(a.sort||0)-(b.sort||0); return s!==0 ? s : (new Date(a.end)-new Date(b.end)); });
   var host = document.getElementById("offers");
   if(!live.length){ host.innerHTML = '<div class="empty"><b>目前沒有優惠</b>新的優惠檔期上架後會顯示在這裡。</div>'; return; }
-  host.innerHTML = live.map(function(o){
+  var header = '<div class="count">本月活動　'+live.length+' 檔</div>';
+  host.innerHTML = header + live.map(function(o){
     var days = Math.ceil((new Date(o.end)-now)/86400000);
     var leftBadge = days>0 ? '<span class="daysleft">剩 '+days+' 天</span>' : "";
     var cls = TAGCLASS[o.category] || "";
     var tagtxt = o.category==="綜合" ? "綜合（紙＋塑膠）" : (o.category||"優惠");
-    return '<article class="card"><div class="card-top"><span class="tag '+cls+'">'+esc(tagtxt)+'</span><h2 class="card-title">'+esc(o.title)+'</h2>'+leftBadge+'</div>'
+    var titleTxt = o.title || "優惠活動";
+    return '<article class="card"><div class="card-top"><span class="tag '+cls+'">'+esc(tagtxt)+'</span><h2 class="card-title">'+esc(titleTxt)+'</h2>'+leftBadge+'</div>'
       +'<div class="period"><span class="dot"></span>活動期間　'+fmt(o.start)+' – '+fmt(o.end)+'</div>'
-      +'<a class="imgwrap" href="'+esc(o.img)+'" target="_blank" rel="noopener"><img src="'+esc(o.img)+'" alt="'+esc(o.title)+'" loading="lazy"></a>'
+      +'<a class="imgwrap" href="'+esc(o.img)+'" target="_blank" rel="noopener"><img src="'+esc(o.img)+'" alt="'+esc(titleTxt)+'" loading="lazy"></a>'
       +'<div class="card-foot"><div class="note">'+esc(o.note||"")+'</div><a class="zoom" href="'+esc(o.img)+'" target="_blank" rel="noopener">看大圖</a></div></article>';
   }).join("");
 }
