@@ -364,6 +364,9 @@
 .aif-hint { opacity: .72; font-size: 13px; line-height: 1.6; }
 .aif-err { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.3); border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.6; }
 .aif-err a { color: var(--accent-yellow); font-weight: 700; }
+.aif-line { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); font-size: 14px; }
+.aif-line-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--white); color: var(--deep-purple); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.aif-line-btn:hover { background: var(--purple-10); }
 .aif-small { font-size: 12px; opacity: .65; margin: 14px 0 0; line-height: 1.6; }
 @media (max-width: 820px) { .aif-grid { grid-template-columns: 1fr; } .aif-cards { grid-template-columns: repeat(2, 1fr); } }
 </style>
@@ -471,6 +474,7 @@
         h += '<div class="aif-cards">' + j.matches.map(function (m) {
           return '<a class="aif-card" href="' + esc(m.url) + '"><span class="im"><img src="' + esc(m.img) + '" alt="' + esc(m.title) + '" loading="lazy"></span><span class="bd"><b>' + esc(m.title) + '</b><small>' + esc(m.spec || '') + '</small></span></a>';
         }).join('') + '</div>';
+        h += '<div class="aif-line"><span>沒有剛好的款式，或想問尺寸、數量、客製？</span><a class="aif-line-btn" href="' + LINE + '">到 LINE 問客服</a></div>';
         if (typeof j.left === 'number') h += '<p class="aif-small">今天還可以再找 ' + j.left + ' 次。</p>';
         res.innerHTML = h;
       })
