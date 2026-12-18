@@ -1585,3 +1585,11 @@ html.lb-lock { overflow: hidden; }
 /* 公版套版按鈕＋說明（2026-12-09） */
 .op-tpl { margin: 14px 0 0; }
 .op-tpl p { margin: 8px 0 0; font-size: 13px; line-height: 1.7; color: var(--ink-soft); }
+
+/* 頁首微調（姿穎 2026-12-18）：GLOBAL SITE 移到最上面社群列旁，主選單不再斷行 */
+.social .global-link { display: inline-flex; align-items: center; width: auto; height: auto; border: 0; border-radius: 0; padding: 0 4px; font-size: 11px; letter-spacing: 0.1em; white-space: nowrap; }
+.theme-core[data-nav="1"] .social, .theme-core[data-nav="3"] .social { align-items: center; }
+.theme-core[data-nav="1"] .social .global-link, .theme-core[data-nav="3"] .social .global-link { color: rgba(255,255,255,0.92); font-size: 11px; }
+.theme-core[data-nav="1"] .social .global-link:hover, .theme-core[data-nav="3"] .social .global-link:hover { color: #fff; }
+.theme-core[data-nav="1"] .nav > .wrap > ul, .theme-core[data-nav="3"] .nav > .wrap > ul { flex-wrap: nowrap; }
+.theme-core[data-nav="1"] .nav-link, .theme-core[data-nav="3"] .nav-link { padding-inline: 8px; white-space: nowrap; }
