@@ -778,7 +778,7 @@ MANUFACTURER</p>
   go.addEventListener('click',function(){
     if(!dataUrl)return;
     go.disabled=true;res.innerHTML='<p class="hvai-hint">AI 看圖中，請稍等…</p>';
-    fetch('/ai-find',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:dataUrl})})
+    fetch('https://shinding-line.sd-design.workers.dev/ai-find',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:dataUrl})})
       .then(function(r){return r.json();})
       .then(function(j){
         go.disabled=false;
