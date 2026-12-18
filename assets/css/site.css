@@ -1603,3 +1603,5 @@ html.lb-lock { overflow: hidden; }
 .aif-pill:hover { background: var(--brand-purple); color: var(--white); }
 @media (max-width: 720px) { .aif-pill { padding: 0 12px; } .aif-pill span { font-size: 13px; } }
 @media (max-width: 420px) { .aif-pill span { display: none; } }
+/* 中等寬度頁首太擠（加了 AI 找包裝後「線上目錄」會壓到搜尋）：搜尋只留圖示、膠囊縮窄（2026-12-18） */
+@media (max-width: 1240px) { .topbar-right .search-open span { display: none; } .topbar-right .search-open { padding: 0 12px; } .topbar-right .aif-pill { padding: 0 12px; } }
