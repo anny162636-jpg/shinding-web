@@ -749,8 +749,8 @@ MANUFACTURER</p>
 <section class="hvai">
   <div class="hvai-in">
     <span class="hvai-badge">AI 找包裝・測試版</span>
-    <h2>上傳一張你想要的蛋糕盒，AI 幫你找最接近的款</h2>
-    <p class="lead">不知道料號、不會搜尋也沒關係——丟一張照片上來，AI 會從我們的蛋糕盒裡挑最像的幾款給你。（測試版，目前只認蛋糕盒／烘焙盒）</p>
+    <h2>上傳一張你想要的盒子，AI 幫你找最接近的款</h2>
+    <p class="lead">不知道料號、不會搜尋也沒關係——丟一張照片上來，AI 會從我們的包裝裡挑最像的幾款給你。（測試版）</p>
     <div class="hvai-grid">
       <div class="hvai-up">
         <label>
@@ -762,7 +762,7 @@ MANUFACTURER</p>
           <span class="hvai-pick" id="aiPick">選擇照片</span>
           <input type="file" id="aiFile" accept="image/*" hidden>
         </label>
-        <button class="hvai-go" id="aiGo" disabled>找相似蛋糕盒</button>
+        <button class="hvai-go" id="aiGo" disabled>找相似包裝</button>
       </div>
       <div class="hvai-res" id="aiRes"><p class="hvai-hint">上傳照片後，推薦結果會出現在這裡。</p></div>
     </div>
@@ -783,7 +783,7 @@ MANUFACTURER</p>
       .then(function(j){
         go.disabled=false;
         if(j.error){res.innerHTML='<div class="hvai-err">'+(j.message||j.error)+'</div>';return;}
-        if(!j.matches||!j.matches.length){res.innerHTML='<div class="hvai-err">找不到很接近的蛋糕盒。'+(j.note||'')+'</div>';return;}
+        if(!j.matches||!j.matches.length){res.innerHTML='<div class="hvai-err">找不到很接近的包裝。'+(j.note||'')+'</div>';return;}
         var h=j.note?'<p class="hvai-note">'+j.note+'</p>':'';
         h+='<div class="hvai-cards">'+j.matches.map(function(m){
           return '<a class="hvai-card" href="'+m.url+'"><span class="im"><img src="'+m.img+'" alt="'+m.title+'" loading="lazy"></span><span class="bd"><b>'+m.title+'</b><small>'+(m.spec||'')+'</small></span></a>';
