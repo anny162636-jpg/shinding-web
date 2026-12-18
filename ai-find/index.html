@@ -337,6 +337,7 @@
 .aif-cats { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
 .aif-cat { border: 1.5px solid rgba(255,255,255,.55); background: transparent; color: var(--white); border-radius: 999px; padding: 9px 18px; font-size: 14px; font-family: inherit; cursor: pointer; transition: background .2s, color .2s; }
 .aif-cat:hover { background: rgba(255,255,255,.12); }
+.aif-all { border-style: dashed; }
 .aif-cat[aria-pressed="true"] { background: var(--white); color: var(--deep-purple); border-color: var(--white); font-weight: 700; }
 .aif-grid { display: grid; grid-template-columns: 320px 1fr; gap: 26px; align-items: start; }
 .aif-up { background: rgba(255,255,255,.08); border: 1.5px dashed rgba(255,255,255,.4); border-radius: 16px; padding: 22px; text-align: center; }
@@ -345,6 +346,8 @@
 .aif-ph { width: 100%; aspect-ratio: 1/1; border-radius: 12px; background: rgba(0,0,0,.2); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; margin-bottom: 14px; font-size: 14px; opacity: .75; }
 .aif-ph svg { width: 40px; height: 40px; opacity: .7; }
 .aif-pick { display: inline-block; background: var(--white); color: var(--deep-purple); font-weight: 600; padding: 9px 18px; border-radius: 999px; font-size: 14px; }
+.aif-rm { display: block; margin: 10px auto 0; background: none; border: 0; color: var(--white); opacity: .8; font: 13px var(--font-zh); text-decoration: underline; cursor: pointer; }
+.aif-rm:hover { opacity: 1; }
 .aif-tx-l { display: block; text-align: left; font-size: 13px; opacity: .8; margin: 16px 0 6px; }
 .aif-tx { width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.95); color: var(--ink); font: 14px/1.6 var(--font-zh); padding: 10px 12px; resize: vertical; }
 .aif-go { width: 100%; margin-top: 14px; background: var(--accent-yellow); color: var(--deep-purple); font-weight: 700; border: 0; border-radius: 999px; padding: 13px; font-size: 15px; font-family: inherit; cursor: pointer; }
@@ -369,13 +372,14 @@
     <span class="aif-badge">AI 找包裝・測試版</span>
     <h1 class="aif-h">上傳照片或打字描述，AI 幫你找最接近的包裝</h1>
     <p class="lead">不知道料號、不會搜尋也沒關係——先選要找哪一類，再丟一張喜歡的包裝照片，或直接寫下要裝幾個、裝什麼、產品多大，AI 會從薪鼎現有的包裝裡挑最接近的幾款。</p>
-    <p class="aif-step">① 要找哪一類？</p>
+    <p class="aif-step">① 要找哪一類？（可以多選）</p>
     <div class="aif-cats" id="aifCats" role="group" aria-label="包裝品類">
       <button type="button" class="aif-cat" data-cat="plastic" aria-pressed="false">塑膠食品盒</button>
       <button type="button" class="aif-cat" data-cat="cake" aria-pressed="false">蛋糕盒</button>
       <button type="button" class="aif-cat" data-cat="snack" aria-pressed="false">點心盒・餐盒</button>
       <button type="button" class="aif-cat" data-cat="moon" aria-pressed="false">中秋・年節禮盒</button>
       <button type="button" class="aif-cat" data-cat="gift" aria-pressed="false">伴手禮・彌月・其他禮盒</button>
+      <button type="button" class="aif-cat aif-all" data-all aria-pressed="false">不確定，全部找找看</button>
     </div>
     <p class="aif-step">② 上傳照片、打字描述（擇一或都給）</p>
     <div class="aif-grid">
@@ -389,6 +393,7 @@
           <span class="aif-pick" id="aifPick">選擇照片</span>
           <input type="file" id="aifFile" accept="image/*" hidden>
         </label>
+        <button type="button" class="aif-rm" id="aifRm" hidden>移除照片，只用文字找</button>
         <label class="aif-tx-l" for="aifText">或打字描述</label>
         <textarea class="aif-tx" id="aifText" maxlength="200" rows="3" placeholder="例：6 入、裝直徑 5 公分的馬卡龍，想要開窗"></textarea>
         <button type="button" class="aif-go" id="aifGo" disabled>先選要找哪一類</button>
@@ -404,21 +409,28 @@
   var LINE = 'https://line.me/R/ti/p/@476tyayj';
   var $ = function (id) { return document.getElementById(id); };
   var file = $('aifFile'), prev = $('aifPrev'), ph = $('aifPh'), go = $('aifGo'), res = $('aifRes'), pick = $('aifPick');
-  var dataUrl = '', thumb = '', cat = '', txt = $('aifText');
+  var dataUrl = '', thumb = '', txt = $('aifText'), rm = $('aifRm');
+  var chips = [].slice.call(document.querySelectorAll('#aifCats .aif-cat[data-cat]')), allBtn = document.querySelector('#aifCats [data-all]');
+  function picked() { return chips.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.getAttribute('data-cat'); }); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function sync() {
     var t = txt.value.trim();
+    var cat = picked().length;
+    allBtn.setAttribute('aria-pressed', cat === chips.length ? 'true' : 'false');
     go.disabled = !(cat && (dataUrl || t));
     go.textContent = !cat ? '先選要找哪一類' : !(dataUrl || t) ? '上傳照片或打字描述' : '幫我找包裝';
   }
-  document.querySelectorAll('#aifCats .aif-cat').forEach(function (b) {
-    b.addEventListener('click', function () {
-      cat = b.getAttribute('data-cat');
-      document.querySelectorAll('#aifCats .aif-cat').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      sync();
-    });
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); sync(); });
+  });
+  allBtn.addEventListener('click', function () {
+    var on = picked().length !== chips.length;
+    chips.forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); sync();
   });
   txt.addEventListener('input', sync);
+  rm.addEventListener('click', function () {
+    dataUrl = ''; thumb = ''; file.value = ''; prev.removeAttribute('src'); prev.style.display = 'none'; ph.style.display = ''; pick.textContent = '選擇照片'; rm.hidden = true; sync(); txt.focus();
+  });
   function shrink(img, max, q) {
     var s = Math.min(1, max / Math.max(img.width, img.height));
     var c = document.createElement('canvas');
@@ -437,14 +449,14 @@
   file.addEventListener('change', function () {
     var f = file.files[0]; if (!f) return;
     resize(f).then(function (u) {
-      dataUrl = u; prev.src = u; prev.style.display = 'block'; ph.style.display = 'none'; pick.textContent = '換一張'; sync();
+      dataUrl = u; prev.src = u; prev.style.display = 'block'; ph.style.display = 'none'; pick.textContent = '換一張'; rm.hidden = false; sync();
     }, function () { res.innerHTML = '<div class="aif-err">這張照片讀不出來，請換一張。</div>'; });
   });
   go.addEventListener('click', function () {
-    var t = txt.value.trim();
-    if (!cat || !(dataUrl || t)) return;
+    var t = txt.value.trim(), cats = picked();
+    if (!cats.length || !(dataUrl || t)) return;
     go.disabled = true; res.innerHTML = '<p class="aif-hint">AI 看圖中，請稍等…</p>';
-    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: dataUrl, thumb: thumb, text: t, cat: cat }) })
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: dataUrl, thumb: thumb, text: t, cats: cats }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         sync();
@@ -453,7 +465,7 @@
           res.innerHTML = '<div class="aif-err">' + esc(j.message || '暫時找不到，請稍後再試。') + more + '</div>'; return;
         }
         if (!j.matches || !j.matches.length) {
-          res.innerHTML = '<div class="aif-err">這一類裡找不到很接近的款式。' + esc(j.note || '') + ' 可以換一類試試，或 <a href="' + LINE + '">傳到 LINE 問我們</a>。</div>'; return;
+          res.innerHTML = '<div class="aif-err">選的品類裡找不到很接近的款式。' + esc(j.note || '') + ' 可以多選幾類或按「全部找找看」，或 <a href="' + LINE + '">傳到 LINE 問我們</a>。</div>'; return;
         }
         var h = j.note ? '<p class="aif-note">' + esc(j.note) + '</p>' : '';
         h += '<div class="aif-cards">' + j.matches.map(function (m) {
