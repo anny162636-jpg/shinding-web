@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>薪鼎包裝 SENIOR DEED</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="薪鼎包裝 SENIOR DEED：食品級塑膠包裝製造與紙類包裝，提供公版產品與客製服務。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true" data-mode="session" data-style="deep">
+  <div class="intro-stack">
+    <svg class="intro-box" viewBox="0 0 120 96" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <g class="intro-box-spark"><path d="M60 6v9"/><path d="M40 12l4 7"/><path d="M80 12l-4 7"/></g>
+      <g class="intro-box-body">
+        <g class="intro-box-lid"><path pathLength="1" d="M20 47l7-17a7 7 0 0 1 6.500-4.500h53a7 7 0 0 1 6.500 4.500l7 17"/><path pathLength="1" d="M42 33v8M60 33v8M78 33v8"/></g>
+        <rect pathLength="1" x="15" y="47" width="90" height="8" rx="4"/>
+        <path pathLength="1" d="M22 55l6 28a7 7 0 0 0 7 5.500h50a7 7 0 0 0 7-5.500l6-28"/>
+        <g class="intro-box-face"><circle cx="50" cy="68" r="2.600" fill="#fff" stroke="none"/><circle cx="70" cy="68" r="2.600" fill="#fff" stroke="none"/><path d="M54.500 75q5.500 5 11 0"/></g>
+      </g>
+    </svg>
+    <div class="intro-logo"><i class="p e"></i><i class="p c1"></i><i class="p c2"></i><i class="p c3"></i><i class="p c4"></i><i class="p en"></i></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var el = document.getElementById("intro"), root = document.documentElement, seen = false, tpl = el.outerHTML;
+  try { seen = sessionStorage.getItem("sd-intro") === "1"; } catch (e) {}
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function go() { root.classList.remove("hero-wait"); root.classList.add("hero-go"); }
+  function play(node) {
+    function done() {
+      if (!node.parentNode) return;
+      node.remove(); root.classList.remove("intro-lock"); go();
+      try { sessionStorage.setItem("sd-intro", "1"); } catch (e) {}
+    }
+    root.classList.add("intro-lock");
+    node.addEventListener("animationstart", function (e) { if (e.animationName === "intro-leave") go(); });
+    node.addEventListener("animationend", function (e) { if (e.animationName === "intro-leave") done(); });
+    node.addEventListener("click", done);
+    setTimeout(done, 6500);
+    node.classList.add("is-playing");
+  }
+  var picker = document.getElementById("introPicker");
+  if (picker) picker.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var old = document.getElementById("intro"); if (old) old.remove();
+    var box = document.createElement("div"); box.innerHTML = tpl; var node = box.firstElementChild;
+    node.setAttribute("data-style", b.getAttribute("data-style")); document.body.appendChild(node); play(node);
+  });
+  if (reduce) { el.remove(); return; }
+  root.classList.add("hero-wait");
+  if (el.getAttribute("data-mode") === "session" && seen) { el.remove(); requestAnimationFrame(go); return; }
+  /* 進站動畫播完要停在頁面最上面：重新整理時瀏覽器會記住上次捲到哪裡，動畫蓋著看不到，打開就會在第二屏。這裡關掉那個記憶並捲回頂端。 */
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  window.scrollTo(0, 0);
+  el.addEventListener("animationstart", function (e) { if (e.animationName === "intro-leave") window.scrollTo(0, 0); });
+  play(el);
+})();
+</script>
+
+<div class="page theme-core" data-division="brand" data-nav="1" data-bar="1">
+<div class="announce"><div class="wrap"><span>聖誕包裝系列開放訂購｜索樣、報價與訂購請洽官方 LINE</span></div></div>
+<header class="header">
+  <div class="wrap topbar">
+    <div class="social">
+      <a class="global-link" href="https://www.seniordeed.com/">GLOBAL SITE</a>
+      <a href="https://line.me/R/ti/p/@476tyayj" aria-label="LINE">LINE</a>
+      <a href="#instagram" aria-label="IG">IG</a>
+      <a href="#facebook" aria-label="FB">FB</a>
+    </div>
+    <a class="logo" href="/" aria-label="薪鼎包裝 首頁"><img src="/assets/img/logo/sd-logo-pack-horizontal-color.svg" alt="薪鼎包裝 SENIOR DEED" width="197" height="44"></a>
+    <div class="topbar-right">
+      <button class="search-open" type="button" data-search-open aria-label="搜尋產品"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><span>搜尋</span></button>
+      <a class="member-cta" href="/member/" data-member-link><span>會員</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">選單</button>
+    </div>
+  </div>
+  <nav class="nav" id="site-nav" aria-label="主選單">
+    <div class="wrap">
+      <ul>
+        <li>
+          <a class="nav-link" href="/about/">關於薪鼎</a>
+        </li>
+        <li class="has-sub has-mega">
+          <a class="nav-link" href="/plastic/series/" aria-haspopup="true" aria-expanded="false" aria-controls="mega-plastic">塑膠包裝</a>
+          <div class="mega" id="mega-plastic" data-mega>
+  <div class="mega-in">
+    <div class="mega-rail" role="tablist" aria-label="塑膠包裝分類">
+      <p class="mega-cap">依用途</p>
+      <a href="/collections/壽司盒系列/" role="tab" class="mega-tab mega-tab--2l" aria-selected="true" aria-controls="pp-1" id="pt-1"><span class="mega-tl"><b>壽司盒系列</b><small>壽司</small></span><span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/collections/日式便當-定食餐盒/" role="tab" class="mega-tab mega-tab--2l" aria-selected="false" aria-controls="pp-2" id="pt-2"><span class="mega-tl"><b>便當／定食系列</b><small>便當、定食、烤魚</small></span><span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/collections/外燴盒系列/" role="tab" class="mega-tab mega-tab--2l" aria-selected="false" aria-controls="pp-3" id="pt-3"><span class="mega-tl"><b>外燴盒系列</b><small>拼盤、小點心、料理、壽司</small></span><span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/collections/專業烘焙系列/" role="tab" class="mega-tab mega-tab--2l" aria-selected="false" aria-controls="pp-4" id="pt-4"><span class="mega-tl"><b>烘焙系列</b><small>蛋糕、切片蛋糕、三明治、漢堡</small></span><span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/collections/塑膠中秋系列/" role="tab" class="mega-tab mega-tab--2l" aria-selected="false" aria-controls="pp-5" id="pt-5"><span class="mega-tl"><b>中秋系列</b><small>蛋黃酥、月餅、鳳梨酥</small></span><span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/collections/萬用盒系列/" role="tab" class="mega-tab mega-tab--2l" aria-selected="false" aria-controls="pp-6" id="pt-6"><span class="mega-tl"><b>萬用盒系列</b><small>萬用、拜拜</small></span><span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/collections/蔬果盒系列/" role="tab" class="mega-tab mega-tab--2l" aria-selected="false" aria-controls="pp-7" id="pt-7"><span class="mega-tl"><b>蔬果盒系列</b><small>水果拼盤</small></span><span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/collections/生鮮托盤系列/" role="tab" class="mega-tab mega-tab--2l" aria-selected="false" aria-controls="pp-8" id="pt-8"><span class="mega-tl"><b>生鮮托盤系列</b><small>肉片、香腸、海鮮、串物</small></span><span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/collections/li-he-nei-chen-zhuan-qu/" role="tab" class="mega-tab mega-tab--2l" aria-selected="false" aria-controls="pp-9" id="pt-9"><span class="mega-tl"><b>禮盒內襯系列</b><small>內襯規格系統</small></span><span class="mega-arrow" aria-hidden="true">→</span></a>
+      <div class="mega-extra"><a href="/collections/complete-range-of-plastic-packaging/">看全部塑膠包裝 →</a></div>
+    </div>
+    <div class="mega-body">
+      <section class="mega-pane" role="tabpanel" id="pp-1" aria-labelledby="pt-1">
+        <div class="mega-head"><h3>壽司盒系列</h3><p>壽司</p><a href="/collections/壽司盒系列/">看全部壽司盒系列（7）→</a></div>
+        <ul class="mega-series mega-series--pl">
+          <li><a href="/collections/壽司盒系列/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7006047240350.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">壽司盒系列<i>7 款</i></span></a></li>
+        </ul>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="pp-2" aria-labelledby="pt-2" hidden>
+        <div class="mega-head"><h3>便當／定食系列</h3><p>便當、定食、烤魚</p><a href="/collections/日式便當-定食餐盒/">看全部便當／定食系列（2）→</a></div>
+        <ul class="mega-series mega-series--pl">
+          <li><a href="/collections/日式便當-定食餐盒/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7008503759006.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">便當／定食<i>2 款</i></span></a></li>
+        </ul>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="pp-3" aria-labelledby="pt-3" hidden>
+        <div class="mega-head"><h3>外燴盒系列</h3><p>拼盤、小點心、料理、壽司</p><a href="/collections/外燴盒系列/">看全部外燴盒系列（9）→</a></div>
+        <ul class="mega-series mega-series--pl">
+          <li><a href="/collections/外燴盒系列/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7006043537566.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">外燴盒<i>9 款</i></span></a></li>
+        </ul>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="pp-4" aria-labelledby="pt-4" hidden>
+        <div class="mega-head"><h3>烘焙系列</h3><p>蛋糕、切片蛋糕、三明治、漢堡</p><a href="/collections/專業烘焙系列/">看全部烘焙系列（34）→</a></div>
+        <ul class="mega-series mega-series--pl">
+          <li><a href="/collections/專業烘焙系列/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7017404661918.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">烘焙蛋糕盒<i>34 款</i></span></a></li>
+        </ul>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="pp-5" aria-labelledby="pt-5" hidden>
+        <div class="mega-head"><h3>中秋系列</h3><p>蛋黃酥、月餅、鳳梨酥</p><a href="/collections/塑膠中秋系列/">看全部中秋系列（8）→</a></div>
+        <ul class="mega-series mega-series--pl">
+          <li><a href="/collections/塑膠中秋系列/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7025442226334.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">塑膠中秋系列<i>8 款</i></span></a></li>
+          <li><a href="/collections/li-he-nei-chen-zhuan-qu/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7031385751710.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">禮盒內襯<i>14 款</i></span></a></li>
+        </ul>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="pp-6" aria-labelledby="pt-6" hidden>
+        <div class="mega-head"><h3>萬用盒系列</h3><p>萬用、拜拜</p><a href="/collections/萬用盒系列/">看全部萬用盒系列（26）→</a></div>
+        <ul class="mega-series mega-series--pl">
+          <li><a href="/collections/有格系列-副本/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7022615756958.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">H系列<i>10 款</i></span></a></li>
+          <li><a href="/collections/拜拜系列-副本/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7025493934238.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">有格系列<i>8 款</i></span></a></li>
+          <li><a href="/collections/生鮮蔬果盒系列-副本/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-8522848108702.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">拜拜系列<i>8 款</i></span></a></li>
+        </ul>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="pp-7" aria-labelledby="pt-7" hidden>
+        <div class="mega-head"><h3>蔬果盒系列</h3><p>水果拼盤</p><a href="/collections/蔬果盒系列/">看全部蔬果盒系列（10）→</a></div>
+        <ul class="mega-series mega-series--pl">
+          <li><a href="/collections/蔬果盒系列/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7022608679070.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">蔬果盒系列<i>10 款</i></span></a></li>
+        </ul>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="pp-8" aria-labelledby="pt-8" hidden>
+        <div class="mega-head"><h3>生鮮托盤系列</h3><p>肉片、香腸、海鮮、串物</p><a href="/collections/生鮮托盤系列/">看全部生鮮托盤系列（13）→</a></div>
+        <ul class="mega-series mega-series--pl">
+          <li><a href="/collections/生鮮托盤系列/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7008465846430.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">生鮮托盤系列<i>13 款</i></span></a></li>
+        </ul>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="pp-9" aria-labelledby="pt-9" hidden>
+        <div class="mega-head"><h3>禮盒內襯系列</h3><p>內襯規格系統</p><a href="/collections/li-he-nei-chen-zhuan-qu/">看全部禮盒內襯系列（14）→</a></div>
+        <ul class="mega-series mega-series--pl">
+          <li><a href="/collections/li-he-nei-chen-zhuan-qu/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7031370875038.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">禮盒內襯全部<i>14 款</i></span></a></li>
+          <li><a href="/collections/禮盒內襯-6規小-副本/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-8735841648798.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">6規(大)<i>1 款</i></span></a></li>
+          <li><a href="/collections/禮盒內襯-副本/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7031340236958.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">6規(小)<i>1 款</i></span></a></li>
+          <li><a href="/collections/禮盒內襯-8規/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7031385751710.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">8規(小)<i>1 款</i></span></a></li>
+          <li><a href="/collections/禮盒內襯-12規-副本-1/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7491416588446.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">9規<i>1 款</i></span></a></li>
+          <li><a href="/collections/禮盒內襯-6規大-副本/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7031347839134.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">12規<i>4 款</i></span></a></li>
+          <li><a href="/collections/禮盒內襯-12規-副本/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7031360192670.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">15規<i>3 款</i></span></a></li>
+          <li><a href="/collections/禮盒內襯-15規-副本/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7031380705438.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">20規<i>1 款</i></span></a></li>
+          <li><a href="/collections/禮盒內襯-喜餅與其他/"><span class="mega-thumb mega-thumb--sq"><img src="/assets/img/c/m-food-7038545068190.webp" alt="" loading="lazy" width="480" height="480"></span><span class="mega-sname">喜餅與其他<i>2 款</i></span></a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+
+        </li>
+        <li class="has-sub has-mega">
+          <a class="nav-link" href="/paper/overview/" aria-haspopup="true" aria-expanded="false" aria-controls="mega-paper">公版紙盒</a>
+          <div class="mega" id="mega-paper" data-mega>
+  <div class="mega-in">
+    <div class="mega-rail" role="tablist" aria-label="公版紙盒分類">
+      <p class="mega-cap">依設計系列</p>
+      <a href="/collections/紙類包裝-設計系列款/" role="tab" class="mega-tab" aria-selected="true" aria-controls="mp-series" id="mt-series">公版設計系列<span class="mega-n">37</span></a>
+      <p class="mega-cap">依盒型規格</p>
+      <a href="/paper/spec/christmas/" role="tab" class="mega-tab" aria-selected="false" aria-controls="mp-1" id="mt-1">聖誕特輯<em class="mega-tag mega-tag--hot">HOT</em><span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/paper/spec/mid-autumn/" role="tab" class="mega-tab" aria-selected="false" aria-controls="mp-2" id="mt-2">中秋系列<span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/paper/spec/cake/" role="tab" class="mega-tab" aria-selected="false" aria-controls="mp-3" id="mt-3">蛋糕盒<span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/paper/spec/pastry/" role="tab" class="mega-tab" aria-selected="false" aria-controls="mp-4" id="mt-4">糕點盒系列<span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/paper/spec/snack-picnic/" role="tab" class="mega-tab" aria-selected="false" aria-controls="mp-5" id="mt-5">手提點心盒/野餐盒<span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/paper/spec/roll-cake/" role="tab" class="mega-tab" aria-selected="false" aria-controls="mp-6" id="mt-6">瑞士捲/生乳捲盒<span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/paper/spec/gift/" role="tab" class="mega-tab" aria-selected="false" aria-controls="mp-7" id="mt-7">伴手禮盒系列<span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/paper/spec/baby/" role="tab" class="mega-tab" aria-selected="false" aria-controls="mp-8" id="mt-8">彌月系列<span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/paper/spec/bags/" role="tab" class="mega-tab" aria-selected="false" aria-controls="mp-9" id="mt-9">提袋<span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/paper/spec/accessories/" role="tab" class="mega-tab" aria-selected="false" aria-controls="mp-10" id="mt-10">包裝配件<span class="mega-arrow" aria-hidden="true">→</span></a>
+      <a href="/paper/spec/wedding/" role="tab" class="mega-tab" aria-selected="false" aria-controls="mp-11" id="mt-11">婚禮系列<span class="mega-arrow" aria-hidden="true">→</span></a>
+      <div class="mega-extra"><a href="/paper/folding/">折法教學</a><a href="/collections/紙盒包裝全系列/">看全部公版紙盒 →</a></div>
+    </div>
+    <div class="mega-body">
+      <section class="mega-pane" role="tabpanel" id="mp-series" aria-labelledby="mt-series">
+        <div class="mega-head"><h3>公版設計系列</h3><p>套用公版盒型，免設計費。</p><a href="/collections/紙類包裝-設計系列款/">看全部系列 →</a></div>
+        <ul class="mega-series">
+          <li><a href="/collections/設計系列-流盈金兔系列-副本/"><span class="mega-thumb"><img src="/assets/img/c/t-347267367070.webp" alt="" loading="lazy" width="640" height="360"><em class="mega-tag mega-tag--new">NEW</em></span><span class="mega-sname">相聚&amp;耀月同心</span></a></li>
+          <li><a href="/collections/微光系列/"><span class="mega-thumb"><img src="/assets/img/c/t-327770308766.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">微光&amp;煙花讚月</span></a></li>
+          <li><a href="/collections/花開富貴系列/"><span class="mega-thumb"><img src="/assets/img/c/t-327770177694.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">花開富貴</span></a></li>
+          <li><a href="/collections/星夢系列/"><span class="mega-thumb"><img src="/assets/img/c/t-304796106910.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">星夢系列</span></a></li>
+          <li><a href="/collections/花朝系列/"><span class="mega-thumb"><img src="/assets/img/c/t-304796205214.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">花朝系列</span></a></li>
+          <li><a href="/collections/甜夢熊熊系列/"><span class="mega-thumb"><img src="/assets/img/c/t-314943144094.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">甜夢熊熊系列</span></a></li>
+          <li><a href="/collections/月光星河系列/"><span class="mega-thumb"><img src="/assets/img/c/t-304796172446.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">月光星河系列</span></a></li>
+          <li><a href="/collections/告白月亮系列/"><span class="mega-thumb"><img src="/assets/img/c/t-304796270750.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">告白月亮系列</span></a></li>
+          <li><a href="/collections/日日好日系列/"><span class="mega-thumb"><img src="/assets/img/c/t-304796303518.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">日日好日系列</span></a></li>
+          <li><a href="/collections/予月系列/"><span class="mega-thumb"><img src="/assets/img/c/t-292690428062.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">予月系列</span></a></li>
+          <li><a href="/collections/暮光系列/"><span class="mega-thumb"><img src="/assets/img/c/t-292690264222.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">暮光系列</span></a></li>
+          <li><a href="/collections/流盈金兔系列/"><span class="mega-thumb"><img src="/assets/img/c/t-292690329758.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">流盈金兔系列</span></a></li>
+          <li><a href="/collections/憩熙系列/"><span class="mega-thumb"><img src="/assets/img/c/t-292690296990.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">憩熙系列</span></a></li>
+          <li><a href="/collections/綻放系列/"><span class="mega-thumb"><img src="/assets/img/c/t-292690460830.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">綻放系列</span></a></li>
+          <li><a href="/collections/星辰系列/"><span class="mega-thumb"><img src="/assets/img/c/t-292690362526.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">星辰系列</span></a></li>
+          <li><a href="/collections/逐夢微光/"><span class="mega-thumb"><img src="/assets/img/c/t-291602202782.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">逐夢微光</span></a></li>
+          <li><a href="/collections/設計系列-絮語系列/"><span class="mega-thumb"><img src="/assets/img/c/t-342548283550.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">絮語</span></a></li>
+          <li><a href="/collections/設計系列_紅花/"><span class="mega-thumb"><img src="/assets/img/c/t-289770438814.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">紅花</span></a></li>
+          <li><a href="/collections/商品系列_似錦/"><span class="mega-thumb"><img src="/assets/img/c/t-289864581278.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">似錦</span></a></li>
+          <li><a href="/collections/cong-xiang-bai-he/"><span class="mega-thumb"><img src="/assets/img/c/t-315698380958.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">叢香百合</span></a></li>
+          <li><a href="/collections/闔心/"><span class="mega-thumb"><img src="/assets/img/c/t-289705623710.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">闔心</span></a></li>
+          <li><a href="/collections/映月系列/"><span class="mega-thumb"><img src="/assets/img/c/t-286218485918.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">映月系列</span></a></li>
+          <li><a href="/collections/耀輝系列/"><span class="mega-thumb"><img src="/assets/img/c/t-286218649758.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">耀輝系列</span></a></li>
+          <li><a href="/collections/錦雀系列/"><span class="mega-thumb"><img src="/assets/img/c/t-286218354846.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">錦雀系列</span></a></li>
+          <li><a href="/collections/眾星捧月系列/"><span class="mega-thumb"><img src="/assets/img/c/t-286218387614.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">眾星捧月系列</span></a></li>
+          <li><a href="/collections/月光系列/"><span class="mega-thumb"><img src="/assets/img/c/t-286216913054.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">月光系列</span></a></li>
+          <li><a href="/collections/白鹿逐月系列/"><span class="mega-thumb"><img src="/assets/img/c/t-286218322078.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">白鹿逐月系列</span></a></li>
+          <li><a href="/collections/設計系列-純粹/"><span class="mega-thumb"><img src="/assets/img/c/t-342519218334.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">純粹 PURE</span></a></li>
+          <li><a href="/collections/mi-sheng-yayoi/"><span class="mega-thumb"><img src="/assets/img/c/t-315698446494.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">彌生 YAYOI</span></a></li>
+          <li><a href="/collections/設計系列-春暖系列/"><span class="mega-thumb"><img src="/assets/img/c/t-342548578462.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">春暖</span></a></li>
+          <li><a href="/collections/設計系列-陽光雨林系列/"><span class="mega-thumb"><img src="/assets/img/c/t-342548545694.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">陽光雨林 SUNNY RAINFOREST</span></a></li>
+          <li><a href="/collections/圓舞曲/"><span class="mega-thumb"><img src="/assets/img/c/t-279417028766.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">圓舞曲</span></a></li>
+          <li><a href="/collections/設計系列-月燦系列/"><span class="mega-thumb"><img src="/assets/img/c/t-342548512926.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">月燦</span></a></li>
+          <li><a href="/collections/設計系列-紫藕金系列/"><span class="mega-thumb"><img src="/assets/img/c/t-342548447390.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">紫藕金 SIMPLICITY SOLID MAUVE</span></a></li>
+          <li><a href="/collections/中秋趣/"><span class="mega-thumb"><img src="/assets/img/c/t-279416963230.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">中秋趣</span></a></li>
+          <li><a href="/collections/設計系列-貝兒與羅伯特系列/"><span class="mega-thumb"><img src="/assets/img/c/t-342548414622.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">貝兒與羅伯特 BELL &amp; ROBERT</span></a></li>
+          <li><a href="/collections/設計系列-喜兔望月/"><span class="mega-thumb"><img src="/assets/img/c/t-346489520286.webp" alt="" loading="lazy" width="640" height="360"></span><span class="mega-sname">喜兔望月</span></a></li>
+        </ul>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="mp-1" aria-labelledby="mt-1" hidden>
+        <div class="mega-head"><h3>聖誕特輯</h3><p>聖誕包裝系列開放訂購中。</p><a href="/paper/spec/christmas/">看全部聖誕特輯 →</a></div>
+        <a class="mega-empty" href="/paper/spec/christmas/"><strong>聖誕特輯</strong><span>直接看全部商品</span><span class="mega-go">前往 →</span></a>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="mp-2" aria-labelledby="mt-2" hidden>
+        <div class="mega-head"><h3>中秋系列</h3><a href="/paper/spec/mid-autumn/">看全部中秋系列 →</a></div>
+        <div class="mega-cols">
+          <div class="mega-col"><h4><a href="/paper/spec/mid-autumn/#g1">中秋全系列</a></h4>
+            <ul><li><a href="/collections/中秋-天地盒/">中秋-天地盒</a></li><li><a href="/collections/中秋盒型_雙掀手提盒/">中秋-雙掀平放盒</a></li><li><a href="/collections/手提禮盒/">中秋-手提禮盒</a></li><li><a href="/collections/中秋_平放盒-一片上掀盒/">中秋-平放盒/一片上掀盒</a></li><li><a href="/collections/中秋-提袋/">中秋-提袋</a></li><li><a href="/collections/zhong-qiu-zong-he-li-he/">中秋-綜合禮盒</a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/mid-autumn/#g2">天地盒</a></h4>
+            <ul><li><a href="/collections/中秋-12規天地盒-副本/">6規天地盒</a></li><li><a href="/collections/中秋_8規大天地盒-副本/">8規(小)天地盒</a></li><li><a href="/collections/中秋_8入禮盒天地盒/">8規天地盒</a></li><li><a href="/collections/中秋_6規大天地盒-副本/">9規天地盒</a></li><li><a href="/collections/中秋-天地盒-副本/">12規天地盒</a></li><li><a href="/collections/中秋_15入禮盒天地盒/">15規天地盒</a></li><li><a href="/paper/spec/mid-autumn/#g2">20規天地盒</a></li><li><a href="/collections/中秋-提袋/">中秋提袋</a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/mid-autumn/#g3">雙掀平放盒</a></h4>
+            <ul><li><a href="/collections/雙掀平放盒-副本/">6規(小)雙掀平放盒</a></li><li><a href="/collections/中秋_6規小雙掀平放盒-副本/">6規雙掀平放盒</a></li><li><a href="/collections/中秋_6規大雙掀平放盒-副本/">9規雙掀平放盒</a></li><li><a href="/collections/中秋_9規雙掀平放盒-副本/">12規雙掀平放盒</a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/mid-autumn/#g4">手提禮盒</a></h4>
+            <ul><li><a href="/collections/中秋-6規大天地盒-副本/">6規(小)手提禮盒</a></li><li><a href="/collections/中秋_6規小手提禮盒-副本/">6規手提禮盒</a></li><li><a href="/collections/中秋_6規大手提禮盒-副本/">8規(小)手提禮盒</a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/mid-autumn/#g5">平放盒/一片上掀盒</a></h4>
+            <ul><li><a href="/collections/平放盒-一片上掀盒-副本/">6規平放盒</a></li><li><a href="/collections/6規大平放盒-副本/">9規一片上掀盒</a></li><li><a href="/collections/9規一片上掀盒-副本/">12規一片上掀盒</a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/mid-autumn/#g6">提袋</a></h4>
+            <ul><li><a href="/collections/中秋提袋-副本/">6規提袋</a></li><li><a href="/collections/8規大提袋-副本/">8規(小)提袋</a></li><li><a href="/collections/6規小提袋-副本/">8規提袋</a></li><li><a href="/collections/8規小提袋-副本/">9規提袋</a></li><li><a href="/collections/中秋-提袋/">中秋提袋(12規、15規)</a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/mid-autumn/#g7">綜合禮盒</a></h4>
+            <ul><li><a href="/collections/抽屜禮盒-m-副本/">8吋綜合禮盒</a></li><li><a href="/collections/8吋綜合禮盒-副本/">夾鏈袋禮盒(XL)</a></li><li><a href="/collections/吉祥盒-副本/">抽屜禮盒 (L)</a></li><li><a href="/collections/抽屜禮盒-l-副本/">抽屜禮盒 (M)</a></li></ul></div>
+        </div>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="mp-3" aria-labelledby="mt-3" hidden>
+        <div class="mega-head"><h3>蛋糕盒</h3><a href="/paper/spec/cake/">看全部蛋糕盒 →</a></div>
+        <div class="mega-cols">
+          <div class="mega-col"><h4><a href="/paper/spec/cake/#g1">蛋糕盒</a></h4>
+            <ul><li><a href="/collections/8吋派盒-副本/">千層蛋塔/葡式蛋塔盒</a></li><li><a href="/collections/4吋-8吋-薪鼎包裝/">4吋~8吋</a></li><li><a href="/collections/7吋蛋糕盒/">7吋蛋糕盒</a></li><li><a href="/collections/切片蛋糕盒/">切片蛋糕</a></li><li><a href="/collections/派盒系列/">派盒</a></li><li><a href="/collections/ru-luo-dan-gao-he-xi-lie/">乳酪盒</a></li><li><a href="/collections/起司蛋糕盒系列/">起司蛋糕</a></li><li><a href="/collections/杯子蛋糕盒系列/">杯子蛋糕</a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/cake/#g2">手提蛋糕盒</a></h4>
+            <ul><li><a href="/collections/8吋手提蛋糕盒-副本/">4吋手提蛋糕盒</a></li><li><a href="/collections/4入杯子-6吋小手提開窗蛋糕盒/">4入杯子/6吋(小)手提開窗蛋糕盒<em class="mega-tag mega-tag--new">NEW</em></a></li><li><a href="/collections/6吋上下蓋蛋糕盒-副本-1/">6吋(小)手提蛋糕盒</a></li><li><a href="/collections/6吋手提開窗蛋糕盒/">6吋手提開窗蛋糕盒</a></li><li><a href="/collections/6吋手提蛋糕盒-副本/">8吋手提蛋糕盒</a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/cake/#g3">上下蓋蛋糕盒</a></h4>
+            <ul><li><a href="/collections/5吋上下蓋蛋糕盒/">5吋上下蓋蛋糕盒</a></li><li><a href="/collections/蛋糕盒-副本/">6吋(大)上下蓋生日蛋糕盒</a></li><li><a href="/collections/8吋上下蓋蛋糕盒-副本/">6吋(大)上下蓋生日蛋糕盒(加高)</a></li><li><a href="/collections/6吋上下蓋蛋糕盒-副本/">8吋上下蓋生日蛋糕盒</a></li><li><a href="/collections/6吋上下蓋蛋糕盒加高-副本/">8吋上下蓋生日蛋糕盒(加高)</a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/cake/#g4">派盒</a></h4>
+            <ul><li><a href="/collections/6吋派盒專用內襯-副本/">8吋派盒</a></li></ul></div>
+        </div>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="mp-4" aria-labelledby="mt-4" hidden>
+        <div class="mega-head"><h3>糕點盒系列</h3><a href="/paper/spec/pastry/">看全部糕點盒系列 →</a></div>
+        <div class="mega-cols">
+          <div class="mega-col"><h4><a href="/paper/spec/pastry/#g1">糕點盒</a></h4>
+            <ul><li><a href="/collections/蛋塔盒-副本/">6入泡芙盒</a></li><li><a href="/collections/6入泡芙盒-副本/">起司蛋糕盒</a></li><li><a href="/collections/起司蛋糕盒-副本/">乳酪盒</a></li><li><a href="/collections/乳酪盒-副本/">5吋蛋糕盒(側開盒)</a></li><li><a href="/collections/5吋蛋糕盒側開盒-副本/">開窗手提盒(飛機盒)</a></li><li><a href="/collections/手提開窗盒飛機盒-副本/">天使盒</a></li><li><a href="/collections/6入杯子蛋糕盒-副本/">洋菓子餅乾盒</a></li><li><a href="/collections/卡通盒/">卡通盒</a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/pastry/#g2">蛋塔盒</a></h4>
+            <ul><li><a href="/collections/1入生甜甜圈底托-副本/">3入一片手提千層蛋塔盒</a></li><li><a href="/collections/3入一片手提千層蛋塔盒-副本-1/">3入手提千層蛋塔盒</a></li><li><a href="/collections/3入一片手提千層蛋塔盒-副本/">6入千層蛋塔盒</a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/pastry/#g3">杯子蛋糕盒</a></h4>
+            <ul><li><a href="/collections/杯子蛋糕盒-副本/">4入杯子蛋糕盒</a></li><li><a href="/collections/4入杯子蛋糕盒-副本/">6入杯子蛋糕盒</a></li></ul></div>
+        </div>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="mp-5" aria-labelledby="mt-5" hidden>
+        <div class="mega-head"><h3>手提點心盒/野餐盒</h3><a href="/paper/spec/snack-picnic/">看全部手提點心盒/野餐盒 →</a></div>
+        <div class="mega-cols">
+          <div class="mega-col"><h4><a href="/paper/spec/snack-picnic/#g1">手提點心盒</a></h4>
+            <ul><li><a href="/collections/2k手提點心盒/">2K手提點心盒(特大)</a></li><li><a href="/collections/5k手提點心盒-副本/">4K手提點心盒</a></li><li><a href="/collections/8k手提點心盒-副本/">5K手提點心盒<em class="mega-tag mega-tag--new">NEW</em></a></li><li><a href="/collections/手提點心盒-副本/">6K手提點心盒<em class="mega-tag mega-tag--new">NEW</em></a></li><li><a href="/collections/6k手提點心盒-副本/">8K手提點心盒<em class="mega-tag mega-tag--new">NEW</em></a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/snack-picnic/#g2">野餐盒</a></h4>
+            <ul><li><a href="/collections/8k野餐盒-副本/">4K野餐盒<em class="mega-tag mega-tag--new">NEW</em></a></li><li><a href="/collections/4k野餐盒-副本/">6K野餐盒<em class="mega-tag mega-tag--new">NEW</em></a></li><li><a href="/collections/手提點心盒-副本-1/">8K野餐盒<em class="mega-tag mega-tag--new">NEW</em></a></li></ul></div>
+        </div>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="mp-6" aria-labelledby="mt-6" hidden>
+        <div class="mega-head"><h3>瑞士捲/生乳捲盒</h3><a href="/paper/spec/roll-cake/">看全部瑞士捲/生乳捲盒 →</a></div>
+        <div class="mega-cols">
+          <div class="mega-col"><h4><a href="/paper/spec/roll-cake/#g1">瑞士捲</a></h4>
+            <ul><li><a href="/collections/瑞士捲盒系列-副本/">手提瑞士捲盒</a></li><li><a href="/paper/spec/roll-cake/#g1">小瑞士捲盒</a></li><li><a href="/products/sheng-tian-tian-quan-di-tuo/">可搭配：生甜甜圈底托<em class="mega-tag mega-tag--new">NEW</em></a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/roll-cake/#g2">彌月蛋糕盒</a></h4>
+            <ul><li><a href="/collections/彌月蛋糕盒/">彌月蛋糕盒</a></li></ul></div>
+        </div>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="mp-7" aria-labelledby="mt-7" hidden>
+        <div class="mega-head"><h3>伴手禮盒系列</h3><a href="/paper/spec/gift/">看全部伴手禮盒系列 →</a></div>
+        <div class="mega-cols">
+          <div class="mega-col"><h4><a href="/paper/spec/gift/#g1">伴手禮盒系列</a></h4>
+            <ul><li><a href="/collections/綜合伴手禮/">伴手禮盒</a></li><li><a href="/collections/中秋-手提盒全-副本/">吉祥盒</a></li><li><a href="/collections/吉祥盒-副本/">抽屜禮盒 (L)</a></li><li><a href="/collections/抽屜禮盒-l-副本/">抽屜禮盒 (M)</a></li><li><a href="/collections/抽屜禮盒-m-副本/">8吋綜合禮盒</a></li><li><a href="/collections/20規防水禮盒-副本/">綜合禮盒</a></li><li><a href="/collections/綜合塔盒-副本/">綜合手提盒</a></li><li><a href="/collections/8吋綜合禮盒-副本/">夾鏈袋禮盒</a></li><li><a href="/collections/夾鏈袋禮盒-副本/">20規防水禮盒</a></li><li><a href="/collections/8入老婆餅禮盒/">8入老婆餅禮盒</a></li><li><a href="/collections/8入老婆餅禮盒-副本/">綜合塔盒</a></li><li><a href="/collections/牛軋糖盒/">牛軋糖盒</a></li><li><a href="/collections/卡通盒/">卡通盒</a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/gift/#g2">專用盒</a></h4>
+            <ul><li><a href="/collections/咖啡-酒禮盒系列-副本/">咖啡禮盒</a></li><li><a href="/collections/咖啡-酒禮盒系列/">酒禮盒</a></li></ul></div>
+        </div>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="mp-8" aria-labelledby="mt-8" hidden>
+        <div class="mega-head"><h3>彌月系列</h3><a href="/paper/spec/baby/">看全部彌月系列 →</a></div>
+        <div class="mega-cols">
+          <div class="mega-col"><h4><a href="/paper/spec/baby/#g1">彌月油飯盒</a></h4>
+            <ul><li><a href="/collections/油飯盒系列/">彌月油飯盒</a></li><li><a href="/collections/彌月油飯盒大-副本/">彌月油飯盒(豪華版)</a></li><li><a href="/collections/彌月油飯盒小-副本/">彌月油飯盒(大)</a></li><li><a href="/collections/彌月系列-副本/">彌月油飯盒(小)</a></li></ul></div>
+          <div class="mega-col"><h4><a href="/paper/spec/baby/#g2">彌月蛋糕盒</a></h4>
+            <ul><li><a href="/collections/彌月蛋糕盒/">彌月蛋糕盒</a></li></ul></div>
+        </div>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="mp-9" aria-labelledby="mt-9" hidden>
+        <div class="mega-head"><h3>提袋</h3><a href="/paper/spec/bags/">看全部提袋 →</a></div>
+        <div class="mega-cols">
+          <div class="mega-col"><h4><a href="/paper/spec/bags/#g1">提袋</a></h4>
+            <ul><li><a href="/paper/spec/bags/#g1">提袋</a></li></ul></div>
+        </div>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="mp-10" aria-labelledby="mt-10" hidden>
+        <div class="mega-head"><h3>包裝配件</h3><a href="/paper/spec/accessories/">看全部包裝配件 →</a></div>
+        <div class="mega-cols">
+          <div class="mega-col"><h4><a href="/paper/spec/accessories/#g1">包裝配件</a></h4>
+            <ul><li><a href="/collections/包裝配件系列/">包裝全配件</a></li><li><a href="/collections/吊牌-副本/">吊牌/插卡</a></li><li><a href="/collections/吊牌-插卡-副本/">蝴蝶結</a></li><li><a href="/collections/綜合插卡-副本/">繩/織帶/魔帶</a></li><li><a href="/collections/繩-織帶-魔帶-副本/">刀/叉/盤餐具</a></li><li><a href="/products/sheng-tian-tian-quan-di-tuo/">生甜甜圈底托(有10種花色)<em class="mega-tag mega-tag--new">NEW</em></a></li></ul></div>
+        </div>
+      </section>
+      <section class="mega-pane" role="tabpanel" id="mp-11" aria-labelledby="mt-11" hidden>
+        <div class="mega-head"><h3>婚禮系列</h3><a href="/paper/spec/wedding/">看全部婚禮系列 →</a></div>
+        <div class="mega-cols">
+          <div class="mega-col"><h4><a href="/paper/spec/wedding/#g1">婚禮系列</a></h4>
+            <ul><li><a href="/collections/婚禮系列/">婚禮系列</a></li><li><a href="/collections/hun-li-xiao-wu/">婚禮小物</a></li></ul></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+        </li>
+        <li class="has-sub">
+          <a class="nav-link" href="/custom-plastic/">塑膠客製</a>
+          <ul class="subnav">
+            <li><a href="/custom-plastic/capacity/">產能與自動化產線</a></li>
+            <li><a href="/custom-plastic/process/">開模與打樣流程</a></li>
+            <li><a href="/custom-plastic/quality/">品質與認證</a></li>
+            <li><a href="/custom-plastic/industries/">服務產業</a></li>
+            <li><a href="/custom-plastic/inquiry/">詢價表單</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a class="nav-link" href="/custom-paper/">紙類客製</a>
+          <ul class="subnav">
+            <li><a href="/custom-paper/brand-design/">品牌包裝設計</a></li>
+            <li><a href="/cases/">設計作品</a></li>
+            <li><a href="/custom-paper/planning/">設計與生產規劃</a></li>
+            <li><a href="/custom-paper/process/">客製流程</a></li>
+            <li><a href="/custom-paper/faq/">包裝知識與常見問題</a></li>
+          </ul>
+        </li>
+        <li>
+          <a class="nav-link" href="https://anny162636-jpg.github.io/shinding-web/">線上目錄</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+
+
+
+<div class="hx-screen" id="hxScreen">
+<section class="hx hx-c" id="hx" data-fx="1">
+  <div class="hx-c-media"><video class="hx-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-banner-poster.jpg" aria-hidden="true"><source src="/assets/video/hero-banner.mp4" type="video/mp4"></video><div class="hx-c-tone"></div></div>
+  <div class="hx-c-dark"></div>
+  <p class="hx-c-word" aria-hidden="true" data-default="FOOD PACKAGING">FOOD PACKAGING</p>
+MANUFACTURER</p>
+  
+  <div class="hx-c-box" data-i="0" data-blend="screen">
+    <div class="hx-c-shots">
+      <div class="hx-c-slide is-on" data-label="萬用盒" data-blend="screen"><img src="/assets/img/samples/sd-sample-sd8h-a.jpg" alt="薪鼎 萬用盒" width="1040" height="780"><img class="hx-c-glint" src="/assets/img/samples/sd-sample-sd8h-a.jpg" alt="" width="1040" height="780" aria-hidden="true">
+      </div>
+      <div class="hx-c-slide" data-label="壽司盒" data-blend="normal"><img src="/assets/img/samples/sd-pack-lid-base.webp" alt="薪鼎 壽司盒" width="1040" height="780">
+      </div>
+      <div class="hx-c-slide" data-label="外燴盒" data-blend="normal"><img src="/assets/img/samples/sd-pack-platter.webp" alt="薪鼎 外燴盒" width="1040" height="780">
+      </div>
+    </div>
+    <p class="hx-c-tag" aria-hidden="true"><b>萬用盒</b><span class="hx-c-dots"><i class="is-on"></i><i></i><i></i></span></p>
+  </div>
+  <div class="wrap">
+    
+    <div class="hx-copy">
+      
+      <div class="hx-creds"><p class="hx-kicker">SINCE 1995</p><ul class="hx-certline" aria-label="認證"><li>ISO 22000</li><li>HACCP</li><li>Sedex</li><li>SMETA</li></ul></div>
+      <h1 class="hx-title"><span>食品包裝製造專家</span></h1>
+      <p class="hx-sub">塑膠容器・外帶包裝・客製紙盒</p>
+      <p class="hero-lead">專營食品級塑膠容器與餐飲外帶包裝，整合紙盒設計、開模開發及客製化生產，提供從包裝規劃到量產交付的一站式服務。</p>
+      <div class="hero-actions"><a class="hero-cta" href="/contact/">聯絡詢價<span class="hero-cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="hero-link" href="/collections/全部產品/">探索包裝產品</a></div>
+    </div>
+  </div>
+</section>
+<div class="hx-dock">
+  <div class="wrap">
+    <div class="hx-stats">
+      <button type="button" class="hx-stat" data-word="31 YEARS"><span class="stat-num"><i data-count="31">31</i><small>年</small></span><span class="stat-label">包裝製造經驗</span><span class="muted">SINCE 1995</span></button>
+      <button type="button" class="hx-stat" data-word="10,000+ CLIENTS"><span class="stat-num"><i data-count="10000">10,000</i><small>+</small></span><span class="stat-label">服務客戶</span><span class="muted">烘焙、餐飲與食品品牌</span></button>
+      <button type="button" class="hx-stat" data-word="95% ON TIME"><span class="stat-num"><i data-count="95">95</i><small>%</small></span><span class="stat-label">準時交貨</span><span class="muted">產能穩定可預期</span></button>
+    </div>
+    
+    <a class="hx-teaser" href="#promo"><span class="hx-teaser-text">本月精選包裝</span><span class="hx-teaser-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+  </div>
+</div>
+</div>
+
+
+
+<script>
+(function () {
+  var cc = document.getElementById("hx"), root = document.documentElement, stats = document.querySelectorAll(".hx-stat"), back = 0;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* 包裝輪播：沒人碰的時候每隔幾秒換一種包裝；滑過（或點）下面的數字，換成對應的那一種並停住，移開再繼續輪 */
+  var pbox = cc.querySelector(".hx-c-box"), slides = cc.querySelectorAll(".hx-c-slide"), dots = cc.querySelectorAll(".hx-c-dots i"), tagBox = cc.querySelector(".hx-c-tag"), tag = tagBox.querySelector("b"), word = cc.querySelector(".hx-c-word"), timer = 0;
+  function show(n) {
+    n = (n + slides.length) % slides.length;
+    if (String(n) === pbox.getAttribute("data-i")) return;
+    pbox.setAttribute("data-i", String(n)); pbox.setAttribute("data-blend", slides[n].getAttribute("data-blend"));
+    slides.forEach(function (el, i) { el.classList.toggle("is-on", i === n); });
+    dots.forEach(function (el, i) { el.classList.toggle("is-on", i === n); });
+    tag.textContent = slides[n].getAttribute("data-label");
+  }
+  function setWord(t) { if (word.textContent === t) return; word.textContent = t; word.classList.remove("is-swap"); void word.offsetWidth; word.classList.add("is-swap"); }
+  function run() { clearInterval(timer); if (reduce || slides.length < 2) return; timer = setInterval(function () { show(Number(pbox.getAttribute("data-i")) + 1); }, 3600); }
+  stats.forEach(function (b, i) {
+    function on() { clearTimeout(back); clearInterval(timer); stats.forEach(function (x) { x.classList.toggle("is-on", x === b); }); cc.classList.add("is-linked"); show(i); setWord(b.getAttribute("data-word")); }
+    function off() { back = setTimeout(function () { stats.forEach(function (x) { x.classList.remove("is-on"); }); cc.classList.remove("is-linked"); setWord(word.getAttribute("data-default")); run(); }, 250); }
+    b.addEventListener("pointerenter", on); b.addEventListener("focus", on); b.addEventListener("click", on);
+    b.addEventListener("pointerleave", off); b.addEventListener("blur", off);
+  });
+  run();
+  /* 進場後數字從 0 跑到定位 */
+  function count() {
+    if (reduce) return;
+    document.querySelectorAll(".hx-stat [data-count]").forEach(function (el) {
+      var to = Number(el.getAttribute("data-count")), t0 = 0;
+      function tick(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1300), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = v.toLocaleString("en-US"); if (k < 1) requestAnimationFrame(tick); }
+      el.textContent = "0"; setTimeout(function () { requestAnimationFrame(tick); }, 1500);
+    });
+  }
+  new MutationObserver(function () { if (root.classList.contains("hero-go") && !cc.hasAttribute("data-counted")) { cc.setAttribute("data-counted", ""); count(); } }).observe(root, { attributes: true, attributeFilter: ["class"] });
+  /* 3 景深：往下捲時影片走得比頁面慢、背景字往左移，盒子不動 */
+  window.addEventListener("scroll", function () { if (cc.getAttribute("data-fx") === "3") cc.style.setProperty("--sy", Math.max(0, Math.min(window.scrollY, 700)) + "px"); }, { passive: true });
+  function replay() {
+    window.scrollTo(0, 0); cc.style.setProperty("--sy", "0px"); cc.removeAttribute("data-counted");
+    root.classList.remove("hero-go"); root.classList.add("hero-wait"); void cc.offsetWidth;
+    root.classList.remove("hero-wait"); root.classList.add("hero-go");
+  }
+  /* 往下捲時的分層：把捲動進度寫成 --sp（0 到 1，捲完第一個畫面＝1）和 --sd（第一個畫面貼到頂之後又捲了幾 px），樣式照這兩個數字動 */
+  var page = cc.closest(".page"), screenEl = document.getElementById("hxScreen"), mainEl = document.querySelector("main"), ticking = false;
+  function measure() {
+    ticking = false;
+    var start = mainEl.getBoundingClientRect().top + window.scrollY, h = screenEl.offsetHeight || 1, y = window.scrollY;
+    page.style.setProperty("--sp", Math.max(0, Math.min(1, y / h)).toFixed(4));
+    page.style.setProperty("--sd", Math.max(0, y - start).toFixed(1) + "px");
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(measure); } }, { passive: true });
+  window.addEventListener("resize", measure); measure();
+  /* 「本月精選包裝」按下去是滑過去，不是直接跳 */
+  var teaser = document.querySelector(".hx-teaser");
+  if (teaser) teaser.addEventListener("click", function (e) {
+    var id = (teaser.getAttribute("href") || "").replace(/^.*#/, ""), target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault(); target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
+  var bpk = document.getElementById("barPicker");
+  if (bpk) bpk.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    page.setAttribute("data-bar", b.getAttribute("data-bar")); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  var picker = document.getElementById("heroPicker");
+  if (picker) picker.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    cc.setAttribute("data-fx", b.getAttribute("data-fx"));
+    var v = cc.querySelector("video"); try { v.currentTime = 0; v.play(); } catch (err) {}
+    replay();
+  });
+  /* 選單結構試看：site.json 的 navLay = 0 現在的｜1 一列式｜2 左標誌兩層｜3 浮動膠囊 */
+  var nav = document.getElementById("navPicker");
+  if (nav) nav.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    cc.closest(".page").setAttribute("data-nav", b.getAttribute("data-nav")); window.scrollTo(0, 0);
+  });
+})();
+</script>
+
+
+<style>
+.so { position: absolute; inset: 0; z-index: 4; transition: opacity .9s, visibility .9s; }
+.so.off { opacity: 0; visibility: hidden; }
+.so-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s, visibility 1s; background: var(--white); }
+.so-slide.on { opacity: 1; visibility: visible; }
+.so-slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; transform: scale(1.08); transition: transform 6s cubic-bezier(.2,.7,.2,1); }
+.so-slide.on > img { transform: none; }
+.so-slide::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, color-mix(in srgb, var(--white) 80%, transparent) 0%, color-mix(in srgb, var(--white) 45%, transparent) 30%, transparent 50%); }
+.so-tx { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; }
+.so-tx .wrap { width: 100%; }
+.so-box { max-width: min(380px, 32vw); }
+.so-box > * { opacity: 0; transform: translateY(18px); transition: opacity .8s, transform .8s cubic-bezier(.2,.7,.2,1); }
+.so-slide.on .so-box > * { opacity: 1; transform: none; }
+.so-slide.on .so-box > :nth-child(2) { transition-delay: .12s; } .so-slide.on .so-box > :nth-child(3) { transition-delay: .24s; }
+.so-slide.on .so-box > :nth-child(4) { transition-delay: .36s; } .so-slide.on .so-box > :nth-child(5) { transition-delay: .48s; }
+.so-k { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-size: 14px; font-weight: 700; }
+.so-en { display: block; margin-top: 18px; font: 700 13px var(--font-en); letter-spacing: .22em; color: var(--brand-purple); }
+.so-h { margin: 8px 0 0; font-size: clamp(40px, 4vw, 60px); line-height: 1.12; color: var(--deep-blue); }
+.so-p { margin: 14px 0 0; font-size: 16px; line-height: 1.8; color: var(--ink-soft); }
+.so-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.so-btns a { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .25s, background .25s, color .25s; }
+.so-btns a:hover { transform: translateY(-2px); }
+.so-b1 { background: var(--brand-purple); color: var(--white); }
+.so-b1:hover { background: var(--white); color: var(--brand-purple); box-shadow: inset 0 0 0 2px var(--brand-purple); }
+.so-b2 { background: var(--white); color: var(--deep-blue); box-shadow: inset 0 0 0 1px var(--line); }
+.so-b2 i { font-style: normal; display: inline-block; animation: soDown 1.6s ease-in-out infinite; }
+@keyframes soDown { 50% { transform: translateY(4px); } }
+.so-snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.so-snow i { position: absolute; top: -10px; border-radius: 50%; background: var(--white); box-shadow: 0 0 6px color-mix(in srgb, var(--white) 80%, transparent); animation: soFall linear infinite; }
+@keyframes soFall { to { transform: translate(var(--dx, 30px), 100vh); } }
+
+/* 主打圖本身已經排好字（設計好的整張 Banner）：season 填 art:true，就不疊文字，整張可點 */
+.so-art { position: absolute; inset: 0; z-index: 2; }
+.so-slide--art::before { display: none; }
+/* 整張設計好的圖：完整顯示不裁切（字和產品都看得到），兩側用同一張圖放大模糊補滿 */
+.so-slide--art > img:not(.so-fill) { object-fit: contain; object-position: 100% 0; transform: none; padding-bottom: calc(var(--dock, 64px) + 4px); }
+.so-slide--art > .so-fill { object-fit: cover; filter: blur(28px) saturate(1.1); transform: scale(1.15); opacity: .9; }
+.so-art-cta { position: absolute; left: max(16px, calc((100vw - var(--container)) / 2 + 16px)); bottom: calc(var(--dock, 64px) + 40px); padding: 13px 24px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-weight: 700; transition: transform .25s, background .25s, color .25s; }
+.so-art:hover .so-art-cta { transform: translateY(-2px); background: var(--white); color: var(--brand-purple); box-shadow: inset 0 0 0 2px var(--brand-purple); }
+/* 季節版的數字列：跟 Banner 一起換。蓋在原本白色數字列的同一個位置，切回機台那張就換回原本的 */
+.theme-core .hx-stats { position: relative; }
+.so-dock { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 0 clamp(20px, 3vw, 40px); overflow: hidden; color: var(--white); background: var(--deep-blue); box-shadow: 0 20px 44px rgba(14, 36, 64, 0.18); transition: opacity .7s, visibility .7s; }
+.so-dock.off { opacity: 0; visibility: hidden; }
+.so-dock video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.so-dock::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 92%, transparent) 30%, color-mix(in srgb, var(--deep-blue) 60%, transparent)); }
+.so-dock > div { position: relative; z-index: 1; }
+.so-id small { display: block; font: 700 12px var(--font-en); letter-spacing: .2em; color: color-mix(in srgb, var(--white) 65%, transparent); }
+.so-id b { display: block; margin-top: 4px; font-size: 20px; }
+.so-id span { display: block; margin-top: 2px; font-size: 13px; color: color-mix(in srgb, var(--white) 75%, transparent); }
+.so-stats { display: flex; gap: clamp(24px, 4vw, 60px); }
+.so-stats b { display: block; font: 700 clamp(26px, 2.6vw, 38px)/1 var(--font-en); }
+.so-stats b small { font-size: .45em; margin-left: 2px; }
+.so-stats span { display: block; margin-top: 6px; font-size: 13px; color: color-mix(in srgb, var(--white) 75%, transparent); }
+.so-dock:not(.so-dock--cred) { padding: 0; gap: 0; justify-content: stretch; }
+.so-it { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 14px; height: 100%; padding: 0 clamp(16px, 2vw, 28px); color: var(--white); text-decoration: none; border-left: 1px solid rgba(255,255,255,.16); transition: background .3s; }
+.so-it:first-of-type { border-left: 0; }
+.so-it:hover { background: rgba(255,255,255,.08); }
+.so-it img { flex: 0 0 auto; width: 64px; height: 64px; object-fit: contain; background: var(--white); border-radius: 10px; }
+.so-it span { min-width: 0; }
+.so-it em { display: inline-block; font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--brand-purple); color: var(--white); }
+.so-it b { display: block; margin-top: 6px; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.so-it small { display: block; margin-top: 2px; font-size: 13px; color: color-mix(in srgb, var(--white) 72%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.so-it::after { content: "→"; margin-left: auto; padding-left: 8px; opacity: .5; transition: opacity .3s, transform .3s; }
+.so-it:hover::after { opacity: 1; transform: translateX(3px); }
+/* 服務條（2026-12-01）：像購物站那種「現貨快速出貨／樣品申請」，線稿 icon，滑過會重畫一次 */
+.so-dock--ben { justify-content: center; gap: 0; padding: 0; }
+.so-ben { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; padding: 0 clamp(28px, 6vw, 96px); color: var(--white); text-decoration: none; }
+.so-ben + .so-ben { border-left: 2px dashed color-mix(in srgb, var(--white) 35%, transparent); }
+.so-ic { width: 58px; height: 58px; flex: 0 0 auto; }
+.so-ic path { stroke-dasharray: 120; stroke-dashoffset: 0; }
+.so-ben:hover .so-ic path, .so-dock--ben:not(.off) .so-ic path { animation: soDraw 1.4s ease both; }
+.so-ic .sp { stroke: color-mix(in srgb, var(--white) 60%, transparent); }
+@keyframes soDraw { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+.so-ben b { display: block; font-size: clamp(20px, 1.8vw, 26px); letter-spacing: .06em; }
+.so-ben em { display: block; margin-top: 4px; font-style: normal; font-size: clamp(15px, 1.3vw, 19px); font-weight: 700; color: color-mix(in srgb, var(--white) 75%, transparent); }
+.so-ben:hover em { color: var(--white); }
+/* 輪播控制：一直在最上層，兩種 Banner 都看得到 */
+.so-nav { position: absolute; z-index: 4; right: max(16px, calc((100vw - var(--container)) / 2 + 16px)); top: 22px; display: flex; align-items: center; gap: 10px; }
+.so-dot { position: relative; min-width: 96px; padding: 0 0 8px; border: 0; background: none; text-align: left; font: inherit; font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--ink) 55%, transparent); cursor: pointer; }
+.so-dot i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--ink) 18%, transparent); overflow: hidden; }
+.so-dot i::after { content: ""; position: absolute; inset: 0; background: var(--brand-purple); transform: scaleX(0); transform-origin: left; }
+.so-dot.on { color: var(--deep-blue); }
+.so-dot.on i::after { animation: soProg var(--dur) linear forwards; }
+.so-paused .so-dot.on i::after { animation-play-state: paused; }
+@keyframes soProg { to { transform: scaleX(1); } }
+.so-arr { width: 34px; height: 34px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); background: color-mix(in srgb, var(--white) 70%, transparent); color: var(--deep-blue); font-size: 20px; line-height: 1; cursor: pointer; }
+.so-dark .so-dot { color: color-mix(in srgb, var(--white) 60%, transparent); }
+.so-dark .so-dot.on { color: var(--white); }
+.so-dark .so-dot i { background: rgba(255,255,255,.25); }
+.so-dark .so-dot.on i::after { background: var(--white); }
+.so-dark .so-arr { background: transparent; color: var(--white); border-color: rgba(255,255,255,.4); }
+@media (max-width: 760px) {
+  .so-slide::before { background: linear-gradient(0deg, color-mix(in srgb, var(--white) 92%, transparent) 40%, transparent 75%); }
+  .so-slide:not(.so-slide--art) > img { object-position: 75% 0 !important; height: 55%; }
+  .so-slide--art > img:not(.so-fill) { object-position: 50% 30%; padding-bottom: 0; }
+  .so-tx { align-items: flex-end; padding-bottom: 96px; }
+  .so-box { max-width: none; }
+  .so-nav { top: auto; right: auto; left: 16px; bottom: calc(var(--dock, 64px) + 12px); }
+  .so-h { font-size: 36px; }
+  .so-btns a { padding: 12px 20px; }
+}
+@media (max-width: 760px) { .so-ben { padding: 0 14px; gap: 8px; } .so-ic { width: 34px; height: 34px; } .so-ben b { font-size: 15px; } .so-ben em { font-size: 12px; } .so-id { display: none; } .so-stats { width: 100%; justify-content: space-between; } .so-stats span { font-size: 12px; } .so-it { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 0 10px; } .so-it img { display: none; } .so-it::after { display: none; } .so-it b { font-size: 13px; white-space: normal; } .so-it small { display: none; } }
+@media (prefers-reduced-motion: reduce) { .so-snow { display: none; } }
+</style>
+<div class="so" id="so" aria-roledescription="carousel" aria-label="本月主打">
+  
+  <div class="so-slide">
+    <img src="/assets/img/c/291952459934.webp" alt="聖誕系列" style="object-position: 72% 50%" loading="lazy">
+    
+    <div class="so-snow" aria-hidden="true"></div>
+    <div class="so-tx"><div class="wrap"><div class="so-box">
+      <span class="so-k">本月主打</span><span class="so-en">CHRISTMAS COLLECTION</span>
+      <h2 class="so-h">聖誕系列</h2><p class="so-p">掌握當季銷售商機，提前準備合適的食品包裝。</p>
+      <div class="so-btns"><a class="so-b1" href="/collections/聖誕盒系列/">看聖誕系列 →</a><a class="so-b2" href="#promo">本季包裝精選 <i>↓</i></a></div>
+    </div></div></div>
+    
+  </div>
+  
+</div>
+<div class="so-nav" id="soNav" style="--dur: 8s">
+  <button type="button" class="so-arr" data-d="-1" aria-label="上一張">‹</button>
+  <button type="button" class="so-dot on" data-t="core"><span>薪鼎製造</span><i></i></button><button type="button" class="so-dot" data-t="o"><span>聖誕主打</span><i></i></button>
+  <button type="button" class="so-arr" data-d="1" aria-label="下一張">›</button>
+</div>
+<div class="so-docks" id="soDocks">
+<div class="so-dock so-dock--cred so-dock--ben">
+  <a class="so-ben" href="/collections/全部產品/">
+    <svg class="so-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="d" d="M22 18l18-8 18 8v22l-18 8-18-8z"/><path class="d" d="M22 18l18 8 18-8M40 26v22"/><path class="d" d="M31 14l18 8v8"/><path class="sp" d="M4 26h12M8 33h9M2 40h14"/></svg>
+    
+    <span><b>現貨商品</b><em>快速出貨</em></span>
+  </a><a class="so-ben" href="/contact/">
+    <svg class="so-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="d" d="M8 44h10l10 4h14c3 0 4-4 1-5l-10-3"/><path class="d" d="M18 40l8-6c3-2 6-2 9 0l12 8 9-5c3-1 5 2 3 4l-15 11-18-1"/><path class="d" d="M28 8h18v18H28z"/><path class="d" d="M28 15h18M37 8v7"/></svg>
+    <span><b>樣品申請</b><em>索樣請洽官方 LINE</em></span>
+  </a>
+</div>
+</div>
+</div>
+<script>
+(function(){
+  var hx = document.getElementById('hx'), so = document.getElementById('so'), nav = document.getElementById('soNav');
+  if (!hx || !so) return;
+  hx.appendChild(so); hx.appendChild(nav);
+  var docks = [].slice.call(document.querySelectorAll('#soDocks .so-dock')), stats = document.querySelector('.hx-stats'); if (stats) docks.forEach(function(d){ stats.appendChild(d); });
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
+  var slides = so.querySelectorAll('.so-slide'), dots = nav.querySelectorAll('.so-dot'), n = dots.length, k = 0, t, t0 = 0;
+  var oi = 0; dots.forEach(function(d){ if (d.dataset.t === 'o') d.dataset.t = String(oi++); });
+  var dur = (parseFloat(nav.style.getPropertyValue('--dur')) || 8) * 1000, left = dur;
+  /* 原本 Banner 的進場特效重播一次（跟第一次進站看到的一樣） */
+  function replayCore(){ root.classList.remove('hero-go'); root.classList.add('hero-wait'); void hx.offsetWidth; root.classList.remove('hero-wait'); root.classList.add('hero-go'); try { var v = hx.querySelector('video'); v.currentTime = 0; v.play(); } catch (e) {} }
+  function go(i, first){
+    k = (i + n) % n;
+    var tg = dots[k].dataset.t, core = tg === 'core';
+    slides.forEach(function(s, j){ s.classList.toggle('on', !core && j === Number(tg)); });
+    so.classList.toggle('off', core); nav.classList.toggle('so-dark', core);
+    docks.forEach(function(d){ d.classList.toggle('off', core); });
+    dots.forEach(function(d, j){ d.classList.remove('on'); void d.offsetWidth; d.classList.toggle('on', j === k); });
+    if (core && !first) replayCore();
+    left = dur; if (!first) arm();
+  }
+  function arm(){ clearTimeout(t); if (reduce || nav.classList.contains('so-paused')) return; t0 = Date.now(); t = setTimeout(function(){ go(k + 1); }, left); }
+  dots.forEach(function(d, j){ d.addEventListener('click', function(){ go(j); }); });
+  nav.querySelectorAll('.so-arr').forEach(function(a){ a.addEventListener('click', function(){ go(k + Number(a.dataset.d)); }); });
+  hx.addEventListener('pointerenter', function(){ nav.classList.add('so-paused'); clearTimeout(t); left = Math.max(800, left - (Date.now() - t0)); });
+  hx.addEventListener('pointerleave', function(){ nav.classList.remove('so-paused'); arm(); });
+  /* 進站動畫播完才開始計時 */
+  go(0, true);
+  function start(){ if (root.classList.contains('hero-go')) arm(); else setTimeout(start, 300); }
+  start();
+  so.querySelectorAll('.so-b2').forEach(function(a){ a.addEventListener('click', function(e){ var el = document.querySelector(a.getAttribute('href')); if (!el) return; e.preventDefault(); el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }); });
+  so.querySelectorAll('.so-snow').forEach(function(sn){ if (reduce) return; for (var i = 0; i < 26; i++) { var f = document.createElement('i'), s = 3 + Math.random() * 5; f.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + s + 'px;height:' + s + 'px;opacity:' + (.35 + Math.random() * .5) + ';animation-duration:' + (9 + Math.random() * 10) + 's;animation-delay:' + (-Math.random() * 18) + 's;--dx:' + (Math.random() * 80 - 40) + 'px'; sn.appendChild(f); } });
+})();
+</script>
+
+<style>
+.va { font-family: var(--font-zh); color: var(--ink); --va-tint: color-mix(in srgb, var(--deep-blue) 5%, var(--white)); }
+.va-sec { padding-block: clamp(72px, 9vw, 128px); }
+.va-en { display: block; font: 700 12px var(--font-en); letter-spacing: .2em; color: var(--brand-purple); }
+.va-h2 { margin: 12px 0 0; font-size: clamp(30px, 4vw, 54px); line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+.va-lead { margin: 16px 0 0; max-width: 34em; color: var(--ink-soft); line-height: 1.9; }
+.va-link { display: inline-flex; gap: 10px; align-items: center; font-weight: 700; color: var(--deep-blue); text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 4px; }
+.va-link:hover { color: var(--brand-purple); }
+.va-rv { opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.va-rv.in { opacity: 1; transform: none; }
+.va-badge { display: inline-block; margin: 0 0 16px; padding: 6px 12px; font-size: 12px; font-weight: 700; background: var(--purple-10); color: var(--brand-purple); border-radius: 6px; }
+
+/* 01 分類：大字清單＋游標跟隨圖 */
+.va-cat { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
+.va-cat ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+.va-cat li a { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); font-size: clamp(20px, 2vw, 28px); font-weight: 700; transition: color .3s, padding .3s; }
+.va-cat li a::after { content: "→"; font-weight: 400; color: var(--brand-purple); transform: translateX(-8px); opacity: 0; transition: .3s; }
+.va-cat li a:hover { color: var(--brand-purple); padding-left: 10px; }
+.va-cat li a:hover::after { transform: none; opacity: 1; }
+.va-float { position: fixed; z-index: 30; width: 220px; height: 220px; pointer-events: none; border-radius: 50%; overflow: hidden; opacity: 0; transform: translate(-50%, -50%) scale(.6); transition: opacity .25s, transform .35s cubic-bezier(.2,.7,.2,1); background: var(--white); box-shadow: 0 24px 60px rgba(8,59,116,.22); }
+.va-float.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.va-float img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 02 本季精選：橫向軌道 */
+.va-pick-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.va-rail { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 40px max(16px, calc((100vw - var(--container)) / 2 + 16px)) 24px; scrollbar-width: none; cursor: grab; }
+.va-rail::-webkit-scrollbar { display: none; }
+.va-rail a { flex: 0 0 clamp(240px, 24vw, 340px); scroll-snap-align: start; text-decoration: none; color: var(--ink); }
+.va-rail .im { display: block; aspect-ratio: 1; overflow: hidden; background: var(--va-tint); }
+.va-rail img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform .6s; }
+.va-rail a:hover img { transform: scale(1.06); }
+.va-rail b { display: block; margin-top: 16px; font-size: 18px; }
+.va-rail small { display: block; margin-top: 4px; color: var(--ink-soft); }
+.va-rail em { font-style: normal; font: 700 11px var(--font-en); letter-spacing: .14em; color: var(--brand-purple); }
+.va-prog { height: 2px; background: var(--line); max-width: var(--container); margin: 0 auto; position: relative; }
+.va-prog i { position: absolute; left: 0; top: 0; bottom: 0; width: 20%; background: var(--deep-blue); transition: left .2s; }
+
+/* 03 新品：滿版大圖 */
+.va-new { position: relative; min-height: 78vh; display: flex; align-items: flex-end; color: var(--white); overflow: hidden; }
+.va-new > img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; will-change: transform; }
+.va-new::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--deep-blue) 78%, transparent), transparent 70%); }
+.va-new .wrap { position: relative; z-index: 1; padding-block: 80px; width: 100%; }
+.va-new .va-en { color: color-mix(in srgb, var(--white) 75%, transparent); }
+.va-new ul { list-style: none; margin: 32px 0 0; padding: 0; display: flex; gap: 32px; flex-wrap: wrap; }
+.va-new ul a { color: var(--white); text-decoration: none; font-size: 20px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: 6px; }
+.va-new ul a:hover { border-color: var(--white); }
+
+/* 04 三大專業：欄線＋大數字 */
+.va-exp { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); margin-top: 56px; }
+.va-exp a { position: relative; padding: 0 32px 0 0; text-decoration: none; color: var(--ink); }
+.va-exp a + a { padding-left: 32px; border-left: 1px solid var(--line); }
+.va-exp .n { font: 300 72px/1 var(--font-en); color: var(--purple-30); }
+.va-exp .ph { display: block; margin: 20px 0 22px; aspect-ratio: 16 / 10; overflow: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 1.2s cubic-bezier(.7,0,.2,1); }
+.va-exp .in .ph, .va-exp a.in .ph { clip-path: inset(0); }
+.va-exp .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.va-exp a:hover .ph img { transform: scale(1.05); }
+.va-exp b { display: block; font-size: 24px; color: var(--deep-blue); }
+.va-exp span { display: block; margin-top: 8px; color: var(--ink-soft); }
+.va-sols { margin-top: 64px; padding-top: 32px; border-top: 2px solid var(--deep-blue); display: grid; grid-template-columns: 1fr 3fr; gap: 32px; }
+.va-sols h3 { margin: 0; font-size: 18px; }
+.va-sols ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px; }
+.va-sols b { display: block; font-size: 18px; color: var(--deep-blue); }
+.va-sols em { display: block; margin: 4px 0 10px; font-style: normal; color: var(--brand-purple); font-weight: 700; font-size: 14px; }
+.va-sols a { font-size: 14px; font-weight: 700; color: var(--ink); }
+
+/* 05 78 款：巨大外框字 */
+.va-match { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; }
+.va-78 { position: relative; height: clamp(320px, 36vw, 480px); }
+.va-78 strong { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font: 800 clamp(200px, 28vw, 400px)/1 var(--font-en); color: transparent; -webkit-text-stroke: 2px var(--purple-30); letter-spacing: -.04em; }
+.va-78 img { position: absolute; width: 46%; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; transition: transform .2s linear; }
+.va-78 .a { left: 6%; top: 8%; }
+.va-78 .b { right: 4%; bottom: 4%; }
+
+/* 06 產業：橫向手風琴 */
+.va-acc { display: flex; gap: 8px; height: clamp(380px, 46vw, 560px); margin-top: 48px; }
+.va-acc a { position: relative; flex: 1; overflow: hidden; color: var(--white); text-decoration: none; transition: flex .7s cubic-bezier(.2,.7,.2,1); }
+.va-acc a:hover, .va-acc a.on { flex: 4; }
+.va-acc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.va-acc a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--deep-blue) 80%, transparent)); }
+.va-acc b { position: absolute; left: 20px; bottom: 20px; z-index: 1; font-size: 20px; writing-mode: vertical-rl; transition: .4s; }
+.va-acc a:hover b, .va-acc a.on b { writing-mode: horizontal-tb; font-size: 26px; }
+
+/* 07 設計案例：左右交錯 */
+.va-case { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; margin-top: 64px; text-decoration: none; color: var(--ink); }
+.va-case:nth-of-type(even) { grid-template-columns: 1fr 1.3fr; }
+.va-case:nth-of-type(even) .im { order: 2; }
+.va-case .im { aspect-ratio: 4 / 3; overflow: hidden; }
+.va-case img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s; }
+.va-case:hover img { transform: scale(1.04); }
+.va-case .n { font: 300 56px/1 var(--font-en); color: var(--purple-30); }
+.va-case b { display: block; margin-top: 12px; font-size: clamp(26px, 3vw, 40px); }
+.va-case small { display: block; margin-top: 8px; color: var(--ink-soft); font-size: 15px; }
+
+/* 08 為什麼：編號文字清單 */
+.va-why { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; counter-reset: w; }
+.va-why li { display: grid; grid-template-columns: 56px 1fr; padding: 26px 0; border-top: 1px solid var(--line); counter-increment: w; }
+.va-why li::before { content: "0" counter(w); font: 600 14px var(--font-en); color: var(--brand-purple); padding-top: 6px; }
+.va-why b { display: block; font-size: 21px; }
+.va-why p { margin: 8px 0 0; color: var(--ink-soft); line-height: 1.85; }
+
+/* 09 關於：大字數據句 */
+.va-about { background: var(--deep-blue); color: var(--white); }
+.va-about .va-en { color: color-mix(in srgb, var(--white) 70%, transparent); }
+.va-stat-line { margin: 28px 0 40px; font: 700 clamp(36px, 6vw, 88px)/1.15 var(--font-en); letter-spacing: -.01em; }
+.va-stat-line span { color: color-mix(in srgb, var(--white) 45%, transparent); margin-inline: .25em; }
+.va-stat-line small { font: 500 .32em var(--font-zh); margin-left: .2em; vertical-align: middle; }
+.va-about .va-link { color: var(--white); }
+
+@media (max-width: 960px) {
+  .va-cat, .va-match, .va-sols, .va-case, .va-case:nth-of-type(even) { grid-template-columns: 1fr; }
+  .va-case:nth-of-type(even) .im { order: 0; }
+  .va-cat ul, .va-why, .va-sols ol { grid-template-columns: 1fr; }
+  .va-exp { grid-template-columns: 1fr; gap: 40px; }
+  .va-exp a + a { padding-left: 0; border-left: 0; }
+  .va-acc { flex-direction: column; height: auto; }
+  .va-acc a { flex: none; height: 120px; }
+  .va-acc a:hover, .va-acc a.on { flex: none; height: 260px; }
+  .va-acc b { writing-mode: horizontal-tb; }
+  .va-float { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .va-rv { opacity: 1; transform: none; } .va-exp .ph { clip-path: none; } }
+</style>
+
+<div class="va">
+  
+  
+<style>
+.sd-vice { position: relative; overflow: hidden; background: color-mix(in srgb, var(--ink) 4%, var(--white)); }
+.sd-vice img { display: block; width: 100%; aspect-ratio: 2400 / 750; object-fit: cover; transform: scale(1.06); transition: transform 2.4s cubic-bezier(.2,.7,.2,1); }
+.sd-vice.in img { transform: none; }
+.sd-vice .tx .wrap { width: 100%; }
+.sd-vice .tx { position: absolute; inset: 0; display: flex; align-items: center; }
+.sd-vice::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--white) 72%, transparent) 0%, color-mix(in srgb, var(--white) 40%, transparent) 30%, transparent 46%); }
+.sd-vice .tx { z-index: 2; }
+.sd-vice .box { max-width: min(30%, 380px); opacity: 0; transform: translateX(-24px); transition: opacity .9s .3s, transform .9s .3s cubic-bezier(.2,.7,.2,1); }
+.sd-vice.in .box { opacity: 1; transform: none; }
+.sd-vice .k { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-size: 13px; font-weight: 700; }
+.sd-vice .en { display: block; margin-top: 16px; font: 700 12px var(--font-en); letter-spacing: .2em; color: var(--brand-purple); }
+.sd-vice h2 { margin: 8px 0 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.2; color: var(--deep-blue); }
+.sd-vice p { margin: 12px 0 22px; color: var(--ink-soft); line-height: 1.8; }
+.sd-vice .btn { display: inline-block; padding: 13px 26px; border-radius: 999px; background: var(--brand-purple); color: var(--white); font-weight: 700; text-decoration: none; transition: transform .25s; }
+.sd-vice .btn:hover { transform: translateY(-2px); }
+.sd-caps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.sd-caps button { font: inherit; font-size: 14px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; transition: .25s; }
+.sd-caps button[aria-pressed="true"] { background: var(--deep-blue); border-color: var(--deep-blue); color: var(--white); }
+[data-k][hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .sd-vice img { aspect-ratio: 4 / 3; object-position: 78% 50%; }
+  .sd-vice .tx .wrap { width: 100%; }
+.sd-vice .tx { position: static; padding-block: 24px 8px; }
+  .sd-vice .box { max-width: none; }
+}
+</style>
+<div class="sd-vice" id="promo"><a href="/collections/聖誕盒系列/" aria-hidden="true" tabindex="-1"><img src="/assets/img/c/291952459934.webp" alt=""></a>
+  <div class="tx"><div class="wrap"><div class="box"><span class="k">本月主打</span><span class="en">CHRISTMAS COLLECTION</span><h2>聖誕系列</h2><p>掌握當季銷售商機，提前準備合適的食品包裝。</p><a class="btn" href="/collections/聖誕盒系列/">看聖誕系列 →</a></div></div></div>
+</div>
+<script>
+(function(){
+  var v = document.getElementById('promo');
+  new IntersectionObserver(function(es, o){ if (es[0].isIntersecting){ v.classList.add('in'); o.disconnect(); } }, { threshold: .25 }).observe(v);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.sd-caps button'); if (!b) return;
+    var sec = b.closest('section') || document, f = b.dataset.f;
+    sec.querySelectorAll('.sd-caps button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    sec.querySelectorAll('[data-k]').forEach(function(el){ el.hidden = !(f === 'all' || el.dataset.k === f); });
+    sec.dispatchEvent(new Event('sd:filter'));
+  });
+})();
+</script>
+
+<style>
+/* ===== home-v2 打樣專用樣式（hv- 前綴，之後併入 site.css）===== */
+.hv-sec{padding-block:72px}
+.hv-sec .wrap{max-width:1200px;margin:0 auto;padding-inline:24px}
+.hv-en{display:block;font-size:12px;letter-spacing:.18em;color:var(--brand-purple,#924898);font-weight:600;margin-bottom:10px}
+.hv-h2{font-size:30px;line-height:1.25;margin:0 0 10px;color:var(--ink,#3e3a39)}
+.hv-lead{color:#6b6766;max-width:640px;margin:0 0 4px;line-height:1.7}
+.hv-tint{background:#f6f4f7}
+.hv-link{color:var(--brand-purple,#924898);font-weight:600;text-decoration:none;white-space:nowrap}
+.hv-link:hover{text-decoration:underline}
+
+/* 四選一入口 */
+.hv-lane-head{text-align:center;margin-bottom:34px}
+.hv-lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.hv-lane{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;background:#2b2440}
+.hv-lane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .5s}
+.hv-lane::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,30,.05) 30%,rgba(20,16,30,.82));z-index:1}
+.hv-lane:hover img{transform:scale(1.06)}
+.hv-lane-in{position:relative;z-index:2;padding:22px}
+.hv-lane-klist{font-size:12px;letter-spacing:.12em;opacity:.85;margin-bottom:6px}
+.hv-lane-t{font-size:21px;font-weight:700;margin-bottom:6px}
+.hv-lane-d{font-size:13px;line-height:1.6;opacity:.92}
+.hv-lane-go{display:inline-block;margin-top:12px;font-size:13px;font-weight:600}
+
+/* 熱銷精選 rail */
+.hv-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.hv-card{scroll-snap-align:start;text-decoration:none;color:var(--ink,#3e3a39);background:#fff;border:1px solid #ece9ee;border-radius:14px;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.hv-card:hover{box-shadow:0 10px 30px rgba(60,40,70,.1);transform:translateY(-2px)}
+.hv-card .im{display:block;aspect-ratio:1/1;background:#f3f1f4}
+.hv-card .im img{width:100%;height:100%;object-fit:cover}
+.hv-card .bd{padding:12px 14px 16px}
+.hv-card em{font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--brand-purple,#924898);font-weight:600}
+.hv-card b{display:block;font-size:15px;margin:6px 0 2px;line-height:1.35}
+.hv-card small{color:#9a9699;font-size:12px}
+
+/* 快速找包裝 */
+.hv-cats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.hv-cat{position:relative;display:block;aspect-ratio:1/1;border-radius:12px;overflow:hidden;text-decoration:none}
+.hv-cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hv-cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.55))}
+.hv-cat span{position:absolute;left:12px;bottom:10px;z-index:2;color:#fff;font-weight:600;font-size:14px}
+
+/* 客製兩路 */
+.hv-cm2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hv-cm{display:flex;flex-direction:column;padding:34px;border-radius:18px;min-height:240px}
+.hv-cm--tpl{background:#eef5f1;border:1px solid #d9e8e0}
+.hv-cm--design{background:linear-gradient(135deg,#2b2440,#4a2e6b);color:#fff}
+.hv-cm-tag{font-size:12px;letter-spacing:.12em;font-weight:600;opacity:.8;margin-bottom:10px}
+.hv-cm-t{font-size:24px;font-weight:800;line-height:1.3;margin-bottom:10px}
+.hv-cm-d{line-height:1.7;margin-bottom:auto}
+.hv-cm--tpl .hv-cm-d{color:#4c6a5c}
+.hv-cm-save{display:inline-flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.hv-cm-save b{background:#1f8a5b;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.hv-cm-cta{align-self:flex-start;margin-top:14px;padding:11px 22px;border-radius:999px;font-weight:600;text-decoration:none}
+.hv-cm--tpl .hv-cm-cta{background:#1f8a5b;color:#fff}
+.hv-cm--design .hv-cm-cta{background:#fff;color:#3a2060}
+
+/* 公司厲害點 */
+.hv-why-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:28px 0 8px}
+.hv-why-stat b{display:block;font-size:40px;font-weight:800;color:var(--ink,#3e3a39);line-height:1}
+.hv-why-stat span{display:block;margin-top:8px;color:#6b6766;font-size:14px}
+.hv-why-points{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px;margin-top:22px}
+.hv-why-points li{list-style:none;padding-left:26px;position:relative;line-height:1.6;color:#4a4648}
+.hv-why-points li::before{content:"✓";position:absolute;left:0;color:#1f8a5b;font-weight:700}
+.hv-certs{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hv-certs li{list-style:none;border:1px solid #d8d4dc;border-radius:999px;padding:6px 16px;font-size:13px;color:#6b6766}
+
+.hv-note{max-width:1200px;margin:0 auto 0;padding:14px 24px;}
+.hv-note span{display:inline-block;background:#fff6d8;border:1px solid #e9d99a;color:#8a6d1f;font-size:12px;padding:6px 12px;border-radius:8px}
+
+@media(max-width:900px){
+  .hv-lanes{grid-template-columns:1fr 1fr}
+  .hv-cats{grid-template-columns:repeat(3,1fr)}
+  .hv-cm2{grid-template-columns:1fr}
+  .hv-why-stats{grid-template-columns:1fr}
+  .hv-why-points{grid-template-columns:1fr}
+}
+</style>
+
+<div class="hv-note"><span>⚠ 這是打樣頁（/home-v2/），不是正式首頁。文案為提案版、熱銷款為示意，確認方向後再換上正式首頁。</span></div>
+
+<!-- 1. 四選一入口 -->
+<section class="hv-sec">
+  <div class="wrap">
+    <div class="hv-lane-head">
+      <span class="hv-en">WHAT ARE YOU LOOKING FOR</span>
+      <h2 class="hv-h2">你想找什麼包裝？</h2>
+      <p class="hv-lead" style="margin-inline:auto">選一個方向，馬上帶你去對的地方。</p>
+    </div>
+    <div class="hv-lanes">
+      <a class="hv-lane" href="/plastic/series/">
+        <img src="/assets/img/home/cat-0.webp" alt="塑膠公版">
+        <div class="hv-lane-in"><div class="hv-lane-kist hv-lane-kist">現貨・直接選</div><div class="hv-lane-t">塑膠公版</div><div class="hv-lane-d">壽司、便當、烘焙、外燴……現貨塑膠容器直接挑。</div><span class="hv-lane-go">看塑膠容器 →</span></div>
+      </a>
+      <a class="hv-lane" href="/collections/紙盒包裝全系列/">
+        <img src="/assets/img/home/cat-4.webp" alt="紙類公版">
+        <div class="hv-lane-in"><div class="hv-lane-kist">現貨・直接選</div><div class="hv-lane-t">紙類公版</div><div class="hv-lane-d">公版彩盒、手提盒、伴手禮盒，省開版、現成就能用。</div><span class="hv-lane-go">看公版紙盒 →</span></div>
+      </a>
+      <a class="hv-lane" href="/cases/">
+        <img src="/assets/img/home/cat-1.webp" alt="客製設計">
+        <div class="hv-lane-in"><div class="hv-lane-kist">設計・看作品</div><div class="hv-lane-t">客製設計</div><div class="hv-lane-d">想做自己的包裝？先看我們的設計實力與作品。</div><span class="hv-lane-go">看設計作品 →</span></div>
+      </a>
+      <a class="hv-lane" href="/contact/">
+        <img src="/assets/img/home/cat-3.webp" alt="生產製作與套版">
+        <div class="hv-lane-in"><div class="hv-lane-kist">生產・比價・套版</div><div class="hv-lane-t">生產製作／套版</div><div class="hv-lane-d">自有工廠、產能穩定；或用公版套版，省刀模與設計費。</div><span class="hv-lane-go">了解生產與套版 →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 熱銷公版精選 -->
+<section class="hv-sec hv-tint">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px">
+      <div><span class="hv-en">BEST SELLERS</span><h2 class="hv-h2">熱銷公版精選</h2><p class="hv-lead">大家都在買的現貨款，塑膠、紙盒都有，看到喜歡的可以直接索樣。</p></div>
+      <a class="hv-link" href="/collections/全部產品/">看全部現貨 →</a>
+    </div>
+    <div class="hv-rail">
+      <a class="hv-card" href="/products/sd-s40_catering-trays/"><span class="im"><img src="/assets/img/home/pick-7006043537566.webp" alt="SD-S40" loading="lazy"></span><span class="bd"><em>塑膠容器・現貨</em><b>SD-S40 四方盒</b><small>內徑 180×180×70 mm</small></span></a>
+      <a class="hv-card" href="/products/4kshou-ti-dian-xin-he-_sheng-dan-qiu-qiu-1/"><span class="im"><img src="/assets/img/home/pick-7367269089438.webp" alt="4K手提點心盒" loading="lazy"></span><span class="bd"><em>紙盒包裝・現貨</em><b>4K 手提點心盒</b><small>內徑 238×151×88 mm</small></span></a>
+      <a class="hv-card" href="/products/sd-b3001_bakery-container/"><span class="im"><img src="/assets/img/home/pick-7017404661918.webp" alt="SD-B3001" loading="lazy"></span><span class="bd"><em>塑膠容器・現貨</em><b>SD-B3001 三角盒</b><small>嵌合式・113×74×60 mm</small></span></a>
+      <a class="hv-card" href="/products/6k手提點心盒_聖誕祈願-食品級/"><span class="im"><img src="/assets/img/home/pick-7535999320222.webp" alt="6K手提點心盒" loading="lazy"></span><span class="bd"><em>紙盒包裝・現貨</em><b>6K 手提點心盒</b><small>內徑 214×117×89 mm</small></span></a>
+      <a class="hv-card" href="/products/sd-041_bakery-container/"><span class="im"><img src="/assets/img/home/pick-7014676660382.webp" alt="SD-041" loading="lazy"></span><span class="bd"><em>塑膠容器・現貨</em><b>SD-041 虎皮捲盒</b><small>嵌合式・200×105×80 mm</small></span></a>
+      <a class="hv-card" href="/products/bing-gan-he-sheng-dan-qi-ji/"><span class="im"><img src="/assets/img/home/pick-7004120121502.webp" alt="洋菓子餅乾盒" loading="lazy"></span><span class="bd"><em>紙盒包裝・現貨</em><b>洋菓子餅乾盒</b><small>內徑 98×57×150 mm</small></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 快速找包裝（精簡） -->
+<section class="hv-sec">
+  <div class="wrap">
+    <div style="margin-bottom:24px"><span class="hv-en">FIND YOUR PACKAGING</span><h2 class="hv-h2">快速找包裝</h2><p class="hv-lead">知道要哪一類？直接從這裡進去，完整分類在上方選單。</p></div>
+    <div class="hv-cats">
+      <a class="hv-cat" href="/collections/萬用盒系列/"><img src="/assets/img/home/cat-0.webp" alt=""><span>塑膠嵌盒</span></a>
+      <a class="hv-cat" href="/collections/專業烘焙系列/"><img src="/assets/img/home/cat-1.webp" alt=""><span>蛋糕甜點盒</span></a>
+      <a class="hv-cat" href="/collections/外燴盒系列/"><img src="/assets/img/home/cat-3.webp" alt=""><span>餐飲外燴盒</span></a>
+      <a class="hv-cat" href="/collections/紙盒包裝全系列/"><img src="/assets/img/home/cat-4.webp" alt=""><span>公版彩盒</span></a>
+      <a class="hv-cat" href="/paper/spec/gift/"><img src="/assets/img/home/cat-5.webp" alt=""><span>伴手禮盒</span></a>
+      <a class="hv-cat" href="/paper/spec/bags/"><img src="/assets/img/home/cat-7.webp" alt=""><span>紙袋提袋</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 客製兩路 -->
+<section class="hv-sec hv-tint">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:30px"><span class="hv-en">MAKE IT YOURS</span><h2 class="hv-h2">想做自己的品牌包裝？兩種做法</h2><p class="hv-lead" style="margin-inline:auto">想省錢快速，或完整客製，都可以。</p></div>
+    <div class="hv-cm2">
+      <div class="hv-cm hv-cm--tpl">
+        <div class="hv-cm-tag">省錢・快速</div>
+        <div class="hv-cm-t">公版套版<br>快速做出你的品牌包裝</div>
+        <div class="hv-cm-d">用現成的公版盒型，套上你的 Logo 與設計，最快就能有專屬包裝。</div>
+        <div class="hv-cm-save"><b>省刀模費</b><b>省設計費</b><b>交期更快</b></div>
+        <a class="hv-cm-cta" href="/contact/">看公版套版怎麼做 →</a>
+      </div>
+      <div class="hv-cm hv-cm--design">
+        <div class="hv-cm-tag">完整客製・設計力</div>
+        <div class="hv-cm-t">全客製設計<br>從零打造你的專屬包裝</div>
+        <div class="hv-cm-d">從品牌策略、視覺識別到盒型結構，完整客製。先看我們的設計實力與作品。</div>
+        <a class="hv-cm-cta" href="/cases/">看設計作品 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 公司厲害點 -->
+<section class="hv-sec">
+  <div class="wrap">
+    <span class="hv-en">WHY SHIN DING</span>
+    <h2 class="hv-h2">自有工廠、31 年製造，<br>讓採購更簡單、經營更有效率。</h2>
+    <div class="hv-why-stats">
+      <div class="hv-why-stat"><b>31 年</b><span>食品包裝製造經驗（SINCE 1995）</span></div>
+      <div class="hv-why-stat"><b>10,000+</b><span>服務客戶，烘焙、餐飲與食品品牌</span></div>
+      <div class="hv-why-stat"><b>95%</b><span>準時交貨，產能穩定可預期</span></div>
+    </div>
+    <ul class="hv-why-points">
+      <li>塑膠容器自有工廠生產，產能與品質自己掌握</li>
+      <li>公版現貨＋客製，從小量到量產都接得住</li>
+      <li>紙塑配對：外盒與內襯一次配齊，不用分頭找廠商</li>
+      <li>設計、開版、生產一站整合，少一次反覆確認</li>
+    </ul>
+    <ul class="hv-certs"><li>ISO 22000</li><li>HACCP</li><li>Sedex</li><li>SMETA</li></ul>
+  </div>
+</section>
+
+
+<section class="cta">
+  <div class="wrap">
+    <div class="prose">
+      <h2 class="h2">需要報價或索取樣品？</h2>
+      <p>加入官方 LINE 最快；企業採購與海外客戶可填寫詢價表單，業務於 1–2 個工作天內回覆。</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="https://line.me/R/ti/p/@476tyayj">LINE 詢價</a>
+      <a class="btn btn--ghost" href="/contact/">詢價表單</a>
+    </div>
+  </div>
+</section>
+
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-brand">
+      <img src="/assets/img/logo/sd-logo-pack-horizontal-color.svg" alt="薪鼎包裝 SENIOR DEED" width="179" height="40">
+      <p>薪鼎企業有限公司<br>PROTECT WHAT YOU LOVE</p>
+      <div class="social">
+        <a href="https://line.me/R/ti/p/@476tyayj" aria-label="LINE">LINE</a>
+        <a href="#instagram" aria-label="IG">IG</a>
+        <a href="#facebook" aria-label="FB">FB</a>
+      </div>
+    </div>
+    <div>
+      <h4>產品</h4>
+      <ul>
+        <li><a href="/collections/全部產品/">全系列產品</a></li>
+        <li><a href="/plastic/series/">塑膠包裝</a></li>
+        <li><a href="/paper/overview/">公版紙盒</a></li>
+        <li><a href="/offers/">本期優惠</a></li>
+        <li><a href="https://anny162636-jpg.github.io/shinding-web/">線上目錄</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>客製服務</h4>
+      <ul>
+        <li><a href="/custom-plastic/">塑膠客製</a></li>
+        <li><a href="/custom-paper/">紙類客製</a></li>
+        <li><a href="/cases/">設計作品</a></li>
+        <li><a href="/custom-paper/faq/">包裝知識與常見問題</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>聯絡</h4>
+      <ul>
+        <li>電話 04-8532559</li>
+        <li>info@shinding.com</li>
+        <li><a href="/contact/">聯絡我們</a></li>
+        <li><a href="/about/">關於薪鼎</a></li>
+        <li><a href="/careers/">人才招募</a></li>
+        <li><a href="/privacy/">隱私權政策</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap">
+      <span>© 薪鼎企業有限公司 SENIOR DEED INDUSTRY CO., LTD</span>
+      <a href="https://www.seniordeed.com/">GLOBAL SITE</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+.sl-fab { position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px 12px 16px; border: 0; border-radius: 999px; background: var(--brand-purple); color: var(--white); font: inherit; font-weight: 700; box-shadow: 0 12px 30px -10px rgba(30,20,60,.45); cursor: pointer; transform: translateY(0); transition: transform .3s; }
+.sl-fab[hidden] { display: none; }
+.sl-fab b { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: var(--white); color: var(--brand-purple); font-size: 13px; }
+.sl-fab.bump { animation: slBump .5s; }
+@keyframes slBump { 40% { transform: scale(1.12); } }
+.cf-fab { position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: var(--deep-blue); color: var(--white); font-weight: 700; text-decoration: none; box-shadow: 0 12px 30px -10px rgba(14,36,64,.5); transition: bottom .3s, transform .2s, background .2s; }
+.cf-fab:hover { transform: translateY(-2px); background: var(--brand-purple); }
+.has-samples .cf-fab { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+.sl-panel { position: fixed; z-index: 61; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: min(380px, calc(100vw - 32px)); max-height: min(70vh, 560px); display: flex; flex-direction: column; background: var(--white); border-radius: 18px; box-shadow: 0 24px 60px -20px rgba(14,36,64,.4); overflow: hidden; }
+.sl-panel[hidden] { display: none; }
+.sl-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--deep-blue); }
+.sl-head button { border: 0; background: none; font-size: 22px; line-height: 1; color: var(--ink-soft); cursor: pointer; }
+.sl-list { list-style: none; margin: 0; padding: 6px 18px; overflow: auto; }
+.sl-list li { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.sl-list img { width: 48px; height: 48px; object-fit: contain; background: color-mix(in srgb, var(--ink) 5%, var(--white)); border-radius: 8px; }
+.sl-list a { color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4; }
+.sl-list button { border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 13px; cursor: pointer; }
+.sl-foot { padding: 14px 18px 18px; }
+.sl-foot p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); }
+.sl-send { display: flex; justify-content: center; padding: 13px; border-radius: 999px; background: #06c755; color: #fff; font-weight: 700; text-decoration: none; }
+.op-sample-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.op-sample-btn { border: 0; cursor: pointer; font: inherit; }
+.op-sample-btn.is-in { background: var(--white); color: var(--brand-purple); box-shadow: inset 0 0 0 2px var(--brand-purple); }
+.op-sample-one { font-size: 14px; font-weight: 700; color: var(--deep-blue); }
+@media (max-width: 760px) { .cf-fab, .sl-fab { padding: 10px 14px; font-size: 14px; } }
+.sl-sec h3 { margin: 0; padding: 14px 18px 4px; font-size: 14px; color: var(--deep-blue); display: flex; justify-content: space-between; }
+.sl-sec h3 small { font-weight: 400; color: var(--ink-soft); }
+.sl-sec[hidden] { display: none; }
+.sl-sec + .sl-sec { border-top: 6px solid color-mix(in srgb, var(--ink) 5%, var(--white)); }
+.sl-qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.sl-qty button { width: 28px; height: 28px; font-size: 16px !important; color: var(--deep-blue) !important; }
+.sl-qty input { width: 40px; height: 28px; border: 0; text-align: center; font: inherit; font-size: 14px; -moz-appearance: textfield; }
+.sl-qty input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.sl-list .sl-meta { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-soft); }
+.sl-list .sl-r { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.op-liner { display: block; margin: 18px 0 0; font-weight: 700; color: var(--deep-blue); }
+.op-liner select { display: block; width: 100%; max-width: 420px; margin: 6px 0 4px; padding: 10px 12px; font: inherit; font-weight: 400; color: var(--ink); background: var(--white); border: 1px solid var(--deep-blue); border-radius: 8px; }
+.op-liner small { display: block; font-weight: 400; color: var(--ink-soft); }
+.op-order { margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.op-order .sl-qty input { width: 52px; height: 40px; font-size: 16px; }
+.op-order .sl-qty button { width: 40px; height: 40px; border: 0; background: none; cursor: pointer; font-size: 20px; color: var(--deep-blue); }
+.op-order-btn { padding: 12px 24px; border-radius: 999px; border: 0; background: var(--deep-blue); color: var(--white); font: inherit; font-weight: 700; cursor: pointer; transition: background .2s; }
+.op-order-btn:hover { background: var(--brand-purple); }
+.op-order-btn.is-in { background: var(--white); color: var(--deep-blue); box-shadow: inset 0 0 0 2px var(--deep-blue); }
+.op-order small { flex-basis: 100%; font-size: 13px; color: var(--ink-soft); }
+.op-total { flex-basis: 100%; margin: 4px 0 0; font-size: 15px; color: var(--deep-blue); }
+.op-total b { font-size: 18px; font-weight: 700; }
+</style>
+<a class="cf-fab" id="cfFab" href="https://line.me/R/oaMessage/@476tyayj/?%E5%BD%A9%E7%9B%92%E8%A3%BD%E4%BD%9C" target="_blank" rel="noopener" data-k="general"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.8-3.4 7.9-5.9C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>我想做客製包裝</a>
+<button type="button" class="sl-fab" id="slFab" hidden aria-controls="slPanel" aria-expanded="false">我的清單 <b id="slCount">0</b></button>
+<div class="sl-panel" id="slPanel" hidden role="dialog" aria-label="我的清單">
+  <div class="sl-head"><span>我的清單</span><button type="button" id="slClose" aria-label="關閉">×</button></div>
+  <div style="overflow:auto">
+    <section class="sl-sec" id="slOrderSec" hidden>
+      <h3>購物車 <small>單位：件（箱）</small></h3>
+      <ul class="sl-list" id="slOrders"></ul>
+      <div class="sl-foot"><p>送出後會進到 LINE，由專員跟您報價。您確認價格後才算訂購。</p><a class="sl-send" id="slOrderSend" href="#" target="_blank" rel="noopener">送到 LINE，由專員報價</a></div>
+    </section>
+    <section class="sl-sec" id="slSampleSec" hidden>
+      <h3>樣品清單 <small>每款一只</small></h3>
+      <ul class="sl-list" id="slList"></ul>
+      <div class="sl-foot"><p>按下去會打開薪鼎官方 LINE，型號已列好，送出就完成申請；業務會在 LINE 跟你確認寄送資料。</p><a class="sl-send" id="slSend" href="#" target="_blank" rel="noopener">用 LINE 送出樣品申請</a></div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+  /* 樣品清單＋訂購清單（2026-12-09 加訂購）：都存在客人自己的瀏覽器，用 LINE 送出。
+     訂購訊息第一行「訂購」＝LINE 觸發指令；每行格式「1. 〔紙盒〕品名｜2 件（200只/件，共 400 只）」，LINE 端照這格式解析後問燙金。
+     塑膠的標籤會多帶燙金分類：〔塑膠・大盒〕〔塑膠・小盒〕〔塑膠・不燙金〕（2026-12-09）。 */
+  var LINE = 'https://line.me/R/oaMessage/@476tyayj/', mem = {};
+  function load(k){ try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return mem[k] || []; } }
+  function save(k, a){ mem[k] = a; try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} if (k === O) pushCart(); }
+  var S = 'sd-samples', O = 'sd-orders';
+  /* 購物車跟著帳號（2026-12-14）：會員登入後，購物車存到伺服器，換裝置也看得到。登入憑證＝localStorage 的 sd_member。 */
+  var API = 'https://shinding-line.sd-design.workers.dev', pushT;
+  function tok(){ try { return localStorage.getItem('sd_member') || ''; } catch (e) { return ''; } }
+  /* 會員寄送資料（2026-12-15 姿穎）：登入會員送樣品／訂購時，寄送資料自動帶入、仍可改；沒登入＝空白讓客人自己填 */
+  var meP = null;
+  function shipBlock(){ var p = meP; return '寄送資料：\n公司／店名：' + ((p && p.company) || '') + '\n收件人：' + ((p && p.recipient) || '') + '\n電話：' + ((p && p.phone) || '') + '\n地址：' + ((p && p.address) || ''); }
+  function setSampleOne(){ document.querySelectorAll('[data-sample-one]').forEach(function(x){ x.href = LINE + '?' + encodeURIComponent('樣品申請\n想申請的樣品（一只）：\n' + x.dataset.sampleOne + '\n商品頁：' + location.origin + location.pathname + '\n\n' + shipBlock()); }); }
+  function pushCart(){ if (!tok()) return; clearTimeout(pushT); pushT = setTimeout(function(){ fetch(API + '/web/cart', { method: 'POST', headers: { authorization: 'Bearer ' + tok(), 'content-type': 'application/json' }, body: JSON.stringify({ cart: load(O) }) }).catch(function(){}); }, 600); }
+  var fab = document.getElementById('slFab'), panel = document.getElementById('slPanel'), cnt = document.getElementById('slCount');
+  var sList = document.getElementById('slList'), oList = document.getElementById('slOrders');
+  var MAT = { paper: '紙盒', plastic: '塑膠', acc: '配件' };
+  /* 塑膠燙金分類（_data/foil.js 判定，寫在按鈕 data-foil）：帶進訂購訊息的標籤，LINE 照標籤算價或跳過。規格見 08 文件第三、五節。 */
+  var FOIL = { large: '・大盒', small: '・小盒', no: '・不燙金' };
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function packTxt(x, q){ var m = /([0-9][0-9,]*)\s*([^0-9\/]*)\/件/.exec(x.pack || ''); if (!m) return x.pack ? '（' + x.pack + '）' : ''; var n = parseInt(m[1].replace(/,/g, ''), 10), u = m[2] || '只'; return '（' + n + u + '/件，共 ' + (n * q).toLocaleString('en-US') + ' ' + u + '）'; }
+  function sampleMsg(a){ return '樣品申請\n想申請的樣品（每款一只）：\n' + a.map(function(x, i){ return (i + 1) + '. ' + x.m; }).join('\n') + '\n\n' + shipBlock(); }
+  function orderMsg(a){ return '訂購\n' + a.map(function(x, i){ return (i + 1) + '. 〔' + (MAT[x.mat] || '紙盒') + (FOIL[x.foil] || '') + '〕' + x.m + '｜' + x.q + ' 件' + packTxt(x, x.q) + (x.liner ? '｜內襯：' + x.liner : ''); }).join('\n'); }
+  function render(){
+    var s = load(S), o = load(O), n = s.length + o.length;
+    cnt.textContent = n; fab.hidden = !n; document.documentElement.classList.toggle('has-samples', !!n); if (!n) close();
+    document.getElementById('slSampleSec').hidden = !s.length; document.getElementById('slOrderSec').hidden = !o.length;
+    sList.innerHTML = s.map(function(x, i){ return '<li><img src="' + esc(x.img || '') + '" alt=""><a href="' + esc(x.u) + '">' + esc(x.m) + '</a><button type="button" data-rm="' + i + '">移除</button></li>'; }).join('');
+    oList.innerHTML = o.map(function(x, i){ return '<li><img src="' + esc(x.img || '') + '" alt=""><a href="' + esc(x.u) + '">' + esc(x.m) + '<span class="sl-meta">' + (MAT[x.mat] || '') + ' ' + esc(packTxt(x, x.q)) + (x.liner ? '<br>內襯：' + esc(x.liner) : '') + '</span></a><span class="sl-r"><span class="sl-qty"><button type="button" data-oq="' + i + '" data-d="-1" aria-label="減少">−</button><input type="number" min="1" value="' + x.q + '" data-oi="' + i + '" aria-label="件數"><button type="button" data-oq="' + i + '" data-d="1" aria-label="增加">＋</button></span><button type="button" data-orm="' + i + '">移除</button></span></li>'; }).join('');
+    document.getElementById('slSend').href = LINE + '?' + encodeURIComponent(sampleMsg(s));
+    document.getElementById('slOrderSend').href = LINE + '?' + encodeURIComponent(orderMsg(o));
+    document.querySelectorAll('[data-sample-add]').forEach(function(b){ var on = s.some(function(x){ return x.m === b.dataset.model; }); b.classList.toggle('is-in', on); b.querySelector('[data-sample-label]').textContent = on ? '已加入樣品清單 ✓' : '加入樣品清單'; });
+    document.querySelectorAll('[data-order-add]').forEach(function(b){ var it = o.find(function(x){ return x.m === b.dataset.model; }); b.classList.toggle('is-in', !!it); b.textContent = it ? '已加入購物車（' + it.q + ' 件）✓' : '加入購物車'; });
+  }
+  function open(){ panel.hidden = false; var cf = document.getElementById('cfFab'); if (cf) cf.style.visibility = 'hidden'; fab.setAttribute('aria-expanded', 'true'); }
+  function close(){ panel.hidden = true; var cf = document.getElementById('cfFab'); if (cf) cf.style.visibility = ''; fab.setAttribute('aria-expanded', 'false'); }
+  function bump(){ fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump'); }
+  fab.addEventListener('click', function(){ panel.hidden ? open() : close(); });
+  document.getElementById('slClose').addEventListener('click', close);
+  panel.addEventListener('click', function(e){
+    var b = e.target.closest('[data-rm]'); if (b) { var a = load(S); a.splice(Number(b.dataset.rm), 1); save(S, a); render(); return; }
+    b = e.target.closest('[data-orm]'); if (b) { var o = load(O); o.splice(Number(b.dataset.orm), 1); save(O, o); render(); return; }
+    b = e.target.closest('[data-oq]'); if (b) { var o2 = load(O), it = o2[Number(b.dataset.oq)]; it.q = Math.max(1, it.q + Number(b.dataset.d)); save(O, o2); render(); }
+  });
+  panel.addEventListener('change', function(e){ var t = e.target.closest('[data-oi]'); if (!t) return; var o = load(O), it = o[Number(t.dataset.oi)]; it.q = Math.max(1, parseInt(t.value, 10) || 1); save(O, o); render(); });
+  document.querySelectorAll('[data-sample-add]').forEach(function(b){ b.addEventListener('click', function(){
+    var a = load(S); if (a.some(function(x){ return x.m === b.dataset.model; })) { open(); return; }
+    a.push({ m: b.dataset.model, u: b.dataset.url, img: b.dataset.img }); save(S, a); render(); bump();
+  }); });
+  /* 商品頁：件數 −／＋，加入訂購清單（已在清單就更新件數） */
+  document.querySelectorAll('.op-order').forEach(function(w){
+    var inp = w.querySelector('input'), b = w.querySelector('[data-order-add]');
+    var ls = w.parentNode.querySelector('[data-liner]'); /* 加購內襯（2026-12-11）：沒有這個選單的商品 ls 是 null */
+    /* 即時顯示實際採購總數（2026-12-15 §08）：件數 × 每件入數 */
+    var totEl = w.querySelector('.op-total');
+    function showTotal(){ if (!totEl) return; var m = /([0-9][0-9,]*)\s*([^0-9\/]*)\/件/.exec(totEl.dataset.pack || ''); if (!m) { totEl.textContent = ''; return; } var per = parseInt(m[1].replace(/,/g, ''), 10), u = (m[2] || '只').trim(), q = Math.max(1, parseInt(inp.value, 10) || 1); totEl.innerHTML = '實際採購總數 <b>' + (per * q).toLocaleString('en-US') + ' ' + u + '</b>'; }
+    w.querySelectorAll('[data-step]').forEach(function(s){ s.addEventListener('click', function(){ inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + Number(s.dataset.step)); showTotal(); }); });
+    inp.addEventListener('input', showTotal); showTotal();
+    b.addEventListener('click', function(){
+      var q = Math.max(1, parseInt(inp.value, 10) || 1), o = load(O), it = o.find(function(x){ return x.m === b.dataset.model; });
+      var liner = ls ? ls.value : '';
+      if (it) { it.q = q; it.foil = b.dataset.foil || ''; it.liner = liner; } else o.push({ m: b.dataset.model, u: b.dataset.url, img: b.dataset.img, mat: b.dataset.mat, pack: b.dataset.pack, foil: b.dataset.foil || '', q: q, liner: liner });
+      save(O, o); render(); bump();
+    });
+  });
+  /* 燙金分類一律以官網最新資料為準（2026-12-09）：清單存在客人瀏覽器裡，分類若照「加入當下」存著，
+     之後規則改了（例如某款改列不可燙金）舊清單會帶著過期的分類送出去。所以每次載入，只要清單裡有塑膠品項，
+     就讀 /search-index.json（裡面有 f）整個重新對一次，有變才存檔重畫。 */
+  (function(){
+    if (!load(O).some(function(x){ return x.mat === 'plastic'; })) return;
+    fetch('/search-index.json', { cache: 'no-cache' }).then(function(r){ return r.json(); }).then(function(a){
+      var map = {}; a.forEach(function(p){ map[p.u] = p.f || ''; });
+      var cur = load(O), hit = false;
+      cur.forEach(function(x){ if (x.mat === 'plastic' && (x.u in map) && x.foil !== map[x.u]) { x.foil = map[x.u]; hit = true; } });
+      if (hit) { save(O, cur); render(); }
+    }).catch(function(){});
+  })();
+  /* 其他頁（會員頁的「再加入購物車」）呼叫：加入後更新面板、推到伺服器、打開清單 */
+  window.sdCart = { add: function(items){ var o = load(O); (items || []).forEach(function(it){ var ex = o.find(function(x){ return x.m === it.m; }); if (ex) ex.q = Math.max(1, (ex.q || 1) + (it.q || 1)); else o.push(it); }); save(O, o); render(); bump(); open(); } };
+  /* §03 閉環（2026-12-15）：登入後按「送到 LINE」前，先在官網建一筆「待送出」詢價單，訊息帶〔官網單號 Wxxxx〕。
+     客人真的在 LINE 送出後，webhook 用單號對上、標成已送出，就算沒送出後台也看得到。沒登入＝照舊直接開 LINE。 */
+  function rfqSig(o){ return JSON.stringify(o.map(function(x){ return [x.m, x.q, x.liner || '']; })); }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('#slOrderSend') : null;
+    if (!a || !tok()) return;
+    if (a.dataset.go === '1') { a.dataset.go = ''; return; } /* 補完單號後重按的那次：放行給後面的 QR／導向 */
+    e.preventDefault(); e.stopImmediatePropagation();
+    var o = load(O); if (!o.length) return;
+    function go(code){ a.href = LINE + '?' + encodeURIComponent(orderMsg(o) + (code ? '\n\u3014官網單號 ' + code + '\u3015' : '')); a.dataset.go = '1'; a.click(); }
+    var sig = rfqSig(o), cached = null; try { cached = JSON.parse(localStorage.getItem('sd-rfq') || 'null'); } catch (x) {}
+    if (cached && cached.sig === sig && cached.code && Date.now() - cached.at < 120000) { go(cached.code); return; } /* 兩分鐘內同一車重按：沿用同一單號，不重建 */
+    fetch(API + '/web/rfq', { method: 'POST', headers: { authorization: 'Bearer ' + tok(), 'content-type': 'application/json' }, body: JSON.stringify({ items: o }) })
+      .then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ var code = j && j.ok ? j.code : ''; if (code) { try { localStorage.setItem('sd-rfq', JSON.stringify({ sig: sig, code: code, at: Date.now() })); } catch (x) {} } go(code); })
+      .catch(function(){ go(''); });
+  }, true);
+  /* 登入後：帳號已有購物車就以帳號為準，否則把這台目前的購物車存上去 */
+  if (tok()) { fetch(API + '/web/me', { headers: { authorization: 'Bearer ' + tok() } }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (j && j.ok) { meP = j; render(); setSampleOne(); } }).catch(function(){}); }
+  if (tok()) { fetch(API + '/web/cart', { headers: { authorization: 'Bearer ' + tok() } }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (!j || !j.ok) return; if (j.cart && j.cart.length) { save(O, j.cart); render(); } else if (load(O).length) { pushCart(); } }).catch(function(){}); }
+  setSampleOne();
+  render();
+})();
+</script><style>
+.lq-back { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(14,36,64,.45); }
+.lq-back[hidden] { display: none; }
+.lq { width: min(420px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--white); border-radius: 20px; padding: 26px 26px 22px; box-shadow: 0 30px 80px -20px rgba(14,36,64,.5); text-align: center; }
+.lq h3 { margin: 0; font-size: 19px; color: var(--deep-blue); }
+.lq > p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--ink-soft); }
+.lq-qr { display: inline-block; margin: 16px 0 6px; padding: 10px; border: 1px solid var(--line); border-radius: 14px; }
+.lq-qr img { display: block; width: 200px; height: 200px; image-rendering: pixelated; }
+.lq pre { margin: 12px 0 0; max-height: 140px; overflow: auto; padding: 12px 14px; text-align: left; white-space: pre-wrap; font: inherit; font-size: 13px; line-height: 1.6; background: color-mix(in srgb, var(--ink) 5%, var(--white)); border-radius: 10px; }
+.lq-btns { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+.lq-btns button { padding: 11px 20px; border-radius: 999px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.lq-copy { background: var(--brand-purple); color: var(--white); }
+.lq-close { background: none; color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--line); }
+</style>
+<div class="lq-back" id="lqBack" hidden><div class="lq" role="dialog" aria-modal="true" aria-labelledby="lqT">
+  <h3 id="lqT">用手機掃描，在 LINE 繼續</h3>
+  <p id="lqSub">用手機相機掃描下方 QR Code，會直接打開薪鼎官方 LINE 的對話，<b>訊息已經幫你填好</b>，按送出就完成。</p>
+  <div class="lq-qr"><img id="lqImg" alt="LINE QR Code"></div>
+  <div id="lqMsgWrap"><p style="margin:10px 0 0;font-size:13px;color:var(--ink-soft)">想用電腦版 LINE：按「複製訊息」，再到電腦版 LINE 打開薪鼎的對話貼上送出（電腦版 LINE 無法自動帶入訊息）。</p><pre id="lqMsg"></pre></div>
+  <div class="lq-btns"><button type="button" class="lq-copy" id="lqCopy">複製訊息</button><button type="button" class="lq-close" id="lqClose">關閉</button></div>
+  <p id="lqTip" style="margin:12px 0 0;font-size:12.5px;color:var(--ink-soft)" hidden>訊息已複製。到電腦版 LINE 打開薪鼎的對話，按 Ctrl+V（Mac 按 ⌘+V）貼上送出。</p>
+</div></div>
+<script>
+(function(){
+  var UA = navigator.userAgent, mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  if (mobile) return;
+  var back = document.getElementById('lqBack'), img = document.getElementById('lqImg'), pre = document.getElementById('lqMsg'), wrap = document.getElementById('lqMsgWrap'), copy = document.getElementById('lqCopy'), lib;
+  function qr(url){ var q = qrcode(0, 'M'); q.addData(url); q.make(); img.src = q.createDataURL(8, 2); }
+  function show(url){
+    var i = url.indexOf('?'), text = i >= 0 ? decodeURIComponent(url.slice(i + 1)) : '';
+    pre.textContent = text; wrap.hidden = !text; copy.hidden = !text; document.getElementById('lqTip').hidden = true;
+    document.getElementById('lqT').textContent = text ? '用手機掃描，在 LINE 繼續' : '用手機掃描，開啟薪鼎 LINE';
+    var sub = document.getElementById('lqSub'); if (sub) sub.innerHTML = text ? '用手機相機掃描下方 QR Code，會直接打開薪鼎官方 LINE 的對話，<b>訊息已經幫你填好</b>，按送出就完成。' : '用手機相機掃描下方 QR Code，會打開薪鼎官方 LINE 的對話，您的報價單就在對話裡。';
+    function go(){ qr(url); back.hidden = false; copy.textContent = '複製訊息'; }
+    if (window.qrcode) go(); else { if (!lib) { lib = document.createElement('script'); lib.src = '/assets/js/qrcode.js'; document.head.appendChild(lib); } lib.addEventListener('load', go, { once: true }); }
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href*="line.me/R/"]'); if (!a) return;
+    e.preventDefault(); show(a.href);
+  }, true);
+  document.getElementById('lqClose').addEventListener('click', function(){ back.hidden = true; });
+  back.addEventListener('click', function(e){ if (e.target === back) back.hidden = true; });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') back.hidden = true; });
+  /* 複製：先用 Clipboard API，被瀏覽器擋就改用 execCommand（內嵌視窗、舊瀏覽器也能複製） */
+  function doCopy(t){
+    return new Promise(function(ok, no){
+      function legacy(){ var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length); var r = false; try { r = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); r ? ok() : no(); }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, legacy); else legacy();
+    });
+  }
+  var tip = document.getElementById('lqTip');
+  function copied(btn, label){ btn.textContent = label; tip.hidden = false; }
+  copy.addEventListener('click', function(){ doCopy(pre.textContent).then(function(){ copied(copy, '已複製 ✓'); }, function(){ var r = document.createRange(); r.selectNodeContents(pre); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); copy.textContent = '請按 Ctrl+C 複製'; }); });
+})();
+</script>
+
+<style>
+.search-open { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 9999px; background: var(--white); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap; }
+.search-open:hover { border-color: var(--brand-purple); color: var(--brand-purple); }
+.sq-back { position: fixed; inset: 0; z-index: 90; display: flex; justify-content: center; align-items: flex-start; padding: 8vh 16px 16px; background: rgba(14,36,64,.45); }
+.sq-back[hidden] { display: none; }
+.sq { width: min(640px, 100%); max-height: 84vh; display: flex; flex-direction: column; background: var(--white); border-radius: 20px; box-shadow: 0 30px 80px -20px rgba(14,36,64,.5); overflow: hidden; }
+.sq-top { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.sq-top input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 9999px; font: inherit; font-size: 16px; color: var(--ink); background: var(--white); }
+.sq-top input:focus { outline: 2px solid var(--brand-purple); outline-offset: 1px; }
+.sq-top button { min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--ink-soft); font: inherit; cursor: pointer; }
+.sq-list { list-style: none; margin: 0; padding: 6px; overflow: auto; }
+.sq-list a { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; text-decoration: none; color: var(--ink); }
+.sq-list a:hover, .sq-list li.is-on a { background: var(--purple-10); }
+.sq-list img { width: 56px; height: 56px; flex: none; object-fit: cover; border-radius: 8px; background: var(--purple-10); }
+.sq-list strong { display: block; font-size: 15.5px; line-height: 1.4; color: var(--deep-blue); }
+.sq-list span { display: block; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.sq-note { margin: 0; padding: 18px 20px 22px; font-size: 14px; color: var(--ink-soft); text-align: center; }
+@media (max-width: 720px) { .search-open { padding: 0 12px; } .search-open span { display: none; } .sq-back { padding-top: 12px; } }
+</style>
+<div class="sq-back" id="sqBack" hidden>
+  <div class="sq" role="dialog" aria-modal="true" aria-label="搜尋產品">
+    <div class="sq-top"><input type="search" id="sqInput" placeholder="輸入品名或編號" autocomplete="off" enterkeyhint="search" aria-label="輸入品名或編號"><button type="button" id="sqClose">關閉</button></div>
+    <ul class="sq-list" id="sqList"></ul>
+    <p class="sq-note" id="sqNote" hidden></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var back = document.getElementById('sqBack'), input = document.getElementById('sqInput'), list = document.getElementById('sqList'), note = document.getElementById('sqNote');
+  var data = null, loading = false, on = -1;
+  /* 正規化：全形轉半形、小寫、常見同音或異體字併成同一個、拿掉空白與符號 */
+  var MAP = { '一': '1', '二': '2', '兩': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8', '九': '9', '吋': '寸', '时': '寸', '臺': '台', '和': '盒', '合': '盒', '禾': '盒', '甦': '酥', '蘇': '酥', '苏': '酥', '梨': '梨', '黎': '梨', '襯': '襯', '趁': '襯', '稱': '襯' };
+  function norm(s){ s = String(s || ''); if (s.normalize) s = s.normalize('NFKC'); s = s.toLowerCase(); var o = ''; for (var i = 0; i < s.length; i++) { var c = MAP[s[i]] || s[i]; if (/[a-z0-9㐀-鿿]/.test(c)) o += c; } return o; }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function lev1(a, b){ /* 編輯距離是否 ≤1 */
+    var la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false; var i = 0, j = 0, d = 0;
+    while (i < la && j < lb) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (la > lb) i++; else if (lb > la) j++; else { i++; j++; } }
+    return d + (la - i) + (lb - j) <= 1;
+  }
+  function near(q, hay){ /* 錯字容忍：在長度相近的視窗裡，q 的字照順序對上幾成 */
+    var n = q.length, w = n + 2, best = 0; if (n < 3) return 0;
+    for (var s = 0; s < hay.length; s++) { if (q.indexOf(hay[s]) < 0) continue; var k = 0, e = Math.min(hay.length, s + w); for (var i = s; i < e && k < n; i++) { var p = q.indexOf(hay[i], k); if (p >= 0 && p - k <= 1) k = p + 1; } var m = 0, kk = 0; for (i = s; i < e; i++) { var p2 = q.indexOf(hay[i], kk); if (p2 >= 0 && p2 - kk <= 1) { m++; kk = p2 + 1; } } if (m > best) best = m; }
+    return best / n;
+  }
+  function score(q, x){
+    var p;
+    if (x.k === q || x.k2 === q) return 100;
+    if (x.k.indexOf(q) === 0 || (x.k2 && x.k2.indexOf(q) === 0)) return 92 - Math.min(10, x.k.length - q.length);
+    if ((p = x.k.indexOf(q)) >= 0) return 84 - Math.min(10, p);
+    if ((p = x.h.indexOf(q)) >= 0) return 74 - Math.min(14, p);
+    if (/^[a-z0-9]+$/.test(q) && q.length >= 3 && (lev1(q, x.k) || (x.k2 && lev1(q, x.k2)))) return 60;
+    var r = near(q, x.h); if (r >= 0.6) return 20 + r * 30;
+    return 0;
+  }
+  function find(raw){
+    var parts = String(raw).split(/\s+/).map(norm).filter(Boolean); if (!parts.length) return null;
+    var whole = norm(raw), out = [];
+    data.forEach(function(x){
+      var s = score(whole, x);
+      if (!s && parts.length > 1) { var sum = 0; for (var i = 0; i < parts.length; i++) { var v = score(parts[i], x); if (!v) { sum = 0; break; } sum += v; } s = sum / parts.length * 0.9; }
+      if (s) out.push([s, x]);
+    });
+    out.sort(function(a, b){ return b[0] - a[0] || a[1].t.length - b[1].t.length; });
+    return out.slice(0, 20).map(function(a){ return a[1]; });
+  }
+  function render(){
+    on = -1; if (!data) return; var r = find(input.value);
+    if (!r) { list.innerHTML = ''; note.hidden = true; return; }
+    list.innerHTML = r.map(function(x){ return '<li><a href="' + esc(x.u) + '">' + (x.i ? '<img src="' + esc(x.i) + '" alt="" loading="lazy" width="56" height="56">' : '') + '<div><strong>' + esc(x.t) + '</strong><span>' + esc([x.n, x.m].filter(Boolean).join('｜')) + '</span></div></a></li>'; }).join('');
+    note.hidden = !!r.length; note.textContent = r.length ? '' : '找不到相符的產品';
+  }
+  function load(){
+    if (data || loading) return; loading = true;
+    fetch('/search-index.json').then(function(r){ return r.json(); }).then(function(a){
+      data = a.map(function(x){ var k = norm(x.t); x.k = k; x.k2 = k.indexOf('sd') === 0 ? k.slice(2) : ''; x.h = norm(x.t + x.n + x.c + x.m); return x; }); render();
+    }).catch(function(){ loading = false; note.hidden = false; note.textContent = '搜尋資料載入失敗，請重新整理後再試'; });
+  }
+  function open(){ back.hidden = false; load(); setTimeout(function(){ input.focus(); input.select(); }, 30); }
+  function close(){ back.hidden = true; }
+  document.addEventListener('click', function(e){ if (e.target.closest('[data-search-open]')) { e.preventDefault(); open(); } else if (e.target === back) close(); });
+  document.getElementById('sqClose').addEventListener('click', close);
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', function(e){
+    var li = list.children;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!li.length) return; e.preventDefault(); if (on >= 0) li[on].classList.remove('is-on'); on = (on + (e.key === 'ArrowDown' ? 1 : -1) + li.length) % li.length; li[on].classList.add('is-on'); li[on].scrollIntoView({ block: 'nearest' }); return; }
+    if (e.key === 'Enter' && li.length) { e.preventDefault(); location.href = li[on >= 0 ? on : 0].querySelector('a').href; }
+  });
+})();
+</script>
+
+
+</div>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
