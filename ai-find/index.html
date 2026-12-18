@@ -363,6 +363,16 @@
 .aif-hint { opacity: .72; font-size: 13px; line-height: 1.6; }
 .aif-err { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.3); border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.6; }
 .aif-err a { color: var(--accent-yellow); font-weight: 700; }
+.aif-head { margin: 0 0 18px; padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.1); }
+.aif-sum { margin: 0 0 4px; font-weight: 700; line-height: 1.6; }
+.aif-lead { margin: 0; opacity: .9; font-size: 14px; line-height: 1.6; }
+.aif-sec { font-size: 16px; margin: 22px 0 8px; }
+.aif-ask { margin-top: 22px; padding: 14px 16px; border-radius: 12px; border: 1px dashed rgba(255,255,255,.35); display: grid; gap: 12px; font-size: 14px; }
+.aif-q span { display: block; margin-bottom: 6px; }
+.aif-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.aif-opt { border: 1.5px solid rgba(255,255,255,.55); background: transparent; color: var(--white); border-radius: 999px; padding: 6px 14px; font: 13px var(--font-zh); cursor: pointer; }
+.aif-opt[aria-pressed="true"] { background: var(--white); color: var(--deep-purple); font-weight: 700; }
+.aif-again { justify-self: start; background: var(--accent-yellow); color: var(--deep-purple); border: 0; border-radius: 999px; padding: 10px 20px; font: 700 14px var(--font-zh); cursor: pointer; }
 .aif-line { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); font-size: 14px; }
 .aif-line-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--white); color: var(--deep-purple); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .aif-line-btn:hover { background: var(--purple-10); }
@@ -459,16 +469,46 @@
           var more = (j.error === 'quota' || j.error === 'limit') ? ' <a href="' + LINE + '">開啟薪鼎 LINE</a>' : '';
           res.innerHTML = '<div class="aif-err">' + esc(j.message || '暫時找不到，請稍後再試。') + more + '</div>'; return;
         }
-        if (!j.matches || !j.matches.length) {
-          res.innerHTML = '<div class="aif-err">找不到很接近的款式。' + esc(j.note || '') + ' 可以改選「兩種都找」，或 <a href="' + LINE + '">傳到 LINE 問我們</a>。</div>'; return;
+        var sim = j.similar || [], sug = j.suggest || (j.similar ? [] : (j.matches || []));
+        if (!sim.length && !sug.length) {
+          res.innerHTML = '<div class="aif-err">' + esc(j.summary || j.note || '找不到很接近的款式。') + ' 可以改選「兩種都找」、打字補充用途或尺寸，或 <a href="' + LINE + '">傳到 LINE 問我們</a>。</div>'; return;
         }
-        var h = j.note ? '<p class="aif-note">' + esc(j.note) + '</p>' : '';
-        h += '<div class="aif-cards">' + j.matches.map(function (m) {
-          return '<a class="aif-card" href="' + esc(m.url) + '"><span class="im"><img src="' + esc(m.img) + '" alt="' + esc(m.title) + '" loading="lazy"></span><span class="bd"><b>' + esc(m.title) + '</b><small>' + esc(m.spec || '') + '</small></span></a>';
-        }).join('') + '</div>';
+        function cards(list) {
+          return '<div class="aif-cards">' + list.map(function (m) {
+            return '<a class="aif-card" href="' + esc(m.url) + '"><span class="im"><img src="' + esc(m.img) + '" alt="' + esc(m.title) + '" loading="lazy"></span><span class="bd"><b>' + esc(m.title) + '</b><small>' + esc(m.spec || '') + '</small></span></a>';
+          }).join('') + '</div>';
+        }
+        var lead = j.exact ? '找到很接近的款式。'
+          : sim.length && sug.length ? '我們沒有一模一樣的盒子，但有外觀相似的款式，也依你的用途推薦了適合的盒型。'
+          : sim.length ? '我們沒有一模一樣的盒子，以下是外觀相似的款式。'
+          : '以下是依你的用途推薦的盒型。';
+        var h = '<div class="aif-head">' + (j.summary ? '<p class="aif-sum">' + esc(j.summary) + '</p>' : '') + '<p class="aif-lead">' + lead + '</p></div>';
+        if (sim.length) h += '<h3 class="aif-sec">外觀相似</h3>' + (j.similarNote ? '<p class="aif-note">' + esc(j.similarNote) + '</p>' : '') + cards(sim);
+        if (sug.length) h += '<h3 class="aif-sec">適合裝你的產品</h3>' + (j.suggestNote ? '<p class="aif-note">' + esc(j.suggestNote) + '</p>' : '') + cards(sug);
+        var qs = j.questions || [];
+        if (qs.length) {
+          h += '<div class="aif-ask"><b>想找得更準？</b>' + qs.map(function (q, qi) {
+            return '<div class="aif-q"><span>' + esc(q.q) + '</span><div class="aif-opts">' + q.options.map(function (o) {
+              return '<button type="button" class="aif-opt" data-q="' + esc(q.q) + '" data-o="' + esc(o) + '">' + esc(o) + '</button>';
+            }).join('') + '</div></div>';
+          }).join('') + '<button type="button" class="aif-again" id="aifAgain" hidden>用這些條件再找一次</button></div>';
+        }
         h += '<div class="aif-line"><span>沒有剛好的款式，或想問尺寸、數量、客製？</span><a class="aif-line-btn" href="' + LINE + '">到 LINE 問客服</a></div>';
         if (typeof j.left === 'number') h += '<p class="aif-small">今天還可以再找 ' + j.left + ' 次。</p>';
         res.innerHTML = h;
+        // 反問：點選項 → 寫進描述欄（同一題會替換），再按「用這些條件再找一次」
+        [].forEach.call(res.querySelectorAll('.aif-opt'), function (btn) {
+          btn.addEventListener('click', function () {
+            var qq = btn.getAttribute('data-q'), oo = btn.getAttribute('data-o');
+            [].forEach.call(res.querySelectorAll('.aif-opt'), function (x) { if (x.getAttribute('data-q') === qq) x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+            var line = qq.replace(/[？?]$/, '') + '：' + oo;
+            var lines = txt.value.split('\n').filter(function (l) { return l.trim() && l.indexOf(qq.replace(/[？?]$/, '') + '：') !== 0; });
+            lines.push(line); txt.value = lines.join('\n'); sync();
+            var ag = $('aifAgain'); if (ag) ag.hidden = false;
+          });
+        });
+        var again = $('aifAgain');
+        if (again) again.addEventListener('click', function () { go.click(); var top = res.getBoundingClientRect().top + window.scrollY - 120; window.scrollTo({ top: top, behavior: 'smooth' }); });
       })
       .catch(function () { sync(); res.innerHTML = '<div class="aif-err">連線失敗，請再試一次。</div>'; });
   });
