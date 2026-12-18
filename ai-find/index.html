@@ -461,7 +461,7 @@
     var t = txt.value.trim();
     if (!group || !(dataUrl || t)) return;
     go.disabled = true; res.innerHTML = '<p class="aif-hint">AI 看圖中，請稍等…</p>';
-    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: dataUrl, thumb: thumb, text: t, group: group }) })
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: dataUrl, thumb: thumb, text: t, group: group, cats: ({ plastic: ['plastic'], paper: ['cake', 'snack', 'moon', 'gift'], all: ['plastic', 'cake', 'snack', 'moon', 'gift'] })[group] }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         sync();
@@ -470,6 +470,13 @@
           res.innerHTML = '<div class="aif-err">' + esc(j.message || '暫時找不到，請稍後再試。') + more + '</div>'; return;
         }
         var sim = j.similar || [], sug = j.suggest || (j.similar ? [] : (j.matches || []));
+        if (!j.similar && j.matches && j.matches.length) { // 單一推薦版（2026-12-19 退回的後端）
+          var hh = (j.note ? '<p class="aif-note">' + esc(j.note) + '</p>' : '') + '<div class="aif-cards">' + j.matches.map(function (m) {
+            return '<a class="aif-card" href="' + esc(m.url) + '"><span class="im"><img src="' + esc(m.img) + '" alt="' + esc(m.title) + '" loading="lazy"></span><span class="bd"><b>' + esc(m.title) + '</b><small>' + esc(m.spec || '') + '</small></span></a>';
+          }).join('') + '</div>';
+          hh += '<div class="aif-line"><span>沒有剛好的款式，或想問尺寸、數量、客製？</span><a class="aif-line-btn" href="' + LINE + '">到 LINE 問客服</a></div>';
+          res.innerHTML = hh; return;
+        }
         if (!sim.length && !sug.length) {
           res.innerHTML = '<div class="aif-err">' + esc(j.summary || j.note || '找不到很接近的款式。') + ' 可以改選「兩種都找」、打字補充用途或尺寸，或 <a href="' + LINE + '">傳到 LINE 問我們</a>。</div>'; return;
         }
