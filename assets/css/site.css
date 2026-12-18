@@ -1593,3 +1593,8 @@ html.lb-lock { overflow: hidden; }
 .theme-core[data-nav="1"] .social .global-link:hover, .theme-core[data-nav="3"] .social .global-link:hover { color: #fff; }
 .theme-core[data-nav="1"] .nav > .wrap > ul, .theme-core[data-nav="3"] .nav > .wrap > ul { flex-wrap: nowrap; }
 .theme-core[data-nav="1"] .nav-link, .theme-core[data-nav="3"] .nav-link { padding-inline: 8px; white-space: nowrap; }
+
+/* 會員 CTA（取代聯絡我們，姿穎 2026-12-18） */
+.member-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 9999px; background: var(--brand-purple); color: var(--white); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.member-cta:hover { color: var(--white); filter: brightness(1.08); }
+@media (max-width: 600px) { .member-cta { padding: 0 16px; } }
