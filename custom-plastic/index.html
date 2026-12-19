@@ -349,6 +349,13 @@
 .pc-case div{padding:18px 20px}
 .pc-case b{display:block;font-size:17px;margin-bottom:4px}
 .pc-case small{color:rgba(255,255,255,.7);font-size:14px}
+.pc-feature{margin-top:36px;padding:36px;border-radius:20px;background:var(--pc-dark);color:#fff}
+.pc-feature .tag{display:inline-block;font-size:12.5px;padding:4px 12px;border-radius:9999px;border:1px solid var(--accent-yellow);color:var(--accent-yellow);margin-bottom:12px}
+.pc-feature h3{font-size:24px;margin:0 0 20px;color:#fff}
+.pc-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pc-feature b{color:var(--accent-yellow);font-size:14px;letter-spacing:.08em}
+.pc-feature p{margin:6px 0 0;line-height:1.85;color:rgba(255,255,255,.82);font-size:15.5px}
+@media (max-width:900px){.pc-feature-grid{grid-template-columns:1fr}.pc-feature{padding:26px}}
 .pc-cost{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .pc-cost svg{width:100%;height:auto}
 .pc-paths{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
@@ -423,7 +430,15 @@
   <div class="wrap">
     <p class="pc-over">CASE STUDIES</p>
     <h2 class="pc-h2">做過的包裝，就是最好的規格書。</h2>
-    <p class="pc-lead">從烘焙點心、蛋糕到生鮮熟食，薪鼎為食品業開過的模，每一款都在長期量產。</p>
+    <p class="pc-lead">115 款自主開發、長年量產的模具，加上為食品客戶量身開發的專屬包裝。</p>
+    <article class="pc-feature">
+      <span class="tag">案例 01・美國食品客戶</span>
+      <h3>鋁製餐盒的客製上蓋</h3>
+      <div class="pc-feature-grid">
+        <div><b>需求</b><p>上蓋要扣在鋁製底盒上。鋁底軟、容易變形，上蓋仍要好蓋、不漏水、防霧，還要可以堆疊。</p></div>
+        <div><b>成果</b><p>量產後連續一年，每月一個貨櫃（每櫃約 32 萬個）穩定出貨美國。</p></div>
+      </div>
+    </article>
     <div class="pc-cases">
       <div class="pc-case"><img src="/assets/img/home/cat-1.webp" alt="烘焙點心塑膠盒" loading="lazy"><div><b>烘焙點心</b><small>嵌合上蓋，堆疊與陳列都穩</small></div></div>
       <div class="pc-case"><img src="/assets/img/c/m-food-7017404661918.webp" alt="蛋糕切片塑膠盒" loading="lazy"><div><b>蛋糕甜點</b><small>高透明度，賣相是第一位</small></div></div>
@@ -486,7 +501,7 @@
     <div class="pc-why" id="capacity">
       <div class="pc-card" id="certs"><span class="n">01</span><h3>食品級工廠，文件齊全</h3><p>從原料、生產環境到成品檢驗都照食品標準管理，並有批次追溯與品質監測。同樣的標準也能延伸到非食品專案。</p></div>
       <div class="pc-card"><span class="n">02</span><h3>嵌合精密度，開模前就能驗證</h3><p>盒蓋嵌得穩不穩、結構正不正，看公版就知道。開模前，歡迎先拿薪鼎的公版盒去測。</p></div>
-      <div class="pc-card"><span class="n">03</span><h3>從 8 萬個到百萬級</h3><p>全自動與半自動產線並行，依你的年用量、規格與採購計畫安排量產，並持續導入自動化。新品上市、持續採購、擴產都接得住。</p></div>
+      <div class="pc-card"><span class="n">03</span><h3>從 8 萬個到百萬級</h3><p>全自動與半自動產線並行，依你的年用量、規格與採購計畫安排量產，並持續導入自動化。新品上市、持續採購、擴產都接得住；曾為美國食品客戶連續一年、每月一櫃穩定出貨。</p></div>
       <div class="pc-card"><span class="n">04</span><h3>合規的材質建議</h3><p>PET、PP、OPS 為主；PP 可微波、耐熱也耐冷凍。環保材質或食品級再生料可以配合；其他新材質（如 CPET）歡迎提出，評估後配合。</p></div>
       <div class="pc-card"><span class="n">05</span><h3>紙與塑膠同一家生產</h3><p>少數紙與塑膠都能生產的廠家，塑膠內襯、紙盒、紙套一次搭好。</p></div>
       <div class="pc-card"><span class="n">06</span><h3>台灣製造，已走進 20 多個國家</h3><p>多年來，各地貿易商持續向薪鼎採購，把我們的包裝帶到美國、加拿大、澳洲、日本、英國、西班牙、新加坡等 20 多個國家的食品業。現在，你也可以直接跟工廠合作。</p></div>
@@ -507,7 +522,7 @@
     <div>
       <p class="pc-over">START FROM OUR RANGE</p>
       <h2 class="pc-h2">公版產品，就是我們的技術證明。</h2>
-      <p class="pc-lead">薪鼎有 115 款長年量產的公版塑膠盒。開模前，先申請樣品，親手測透明度、嵌合手感與結構；也可以直接從現有盒型開始討論客製。</p>
+      <p class="pc-lead">你不需要先花一筆模具費，來驗證我們做不做得好。薪鼎有 115 款自主開發、長年量產的公版塑膠盒。開模前，先申請樣品，親手測透明度、嵌合手感與結構；也可以直接從現有盒型開始討論客製。</p>
       <div class="pc-btns" style="margin-top:24px">
         <a class="btn" href="/plastic/series/">瀏覽公版塑膠包裝</a>
         <a class="btn btn--ghost" href="https://line.me/R/oaMessage/@476tyayj/?%E6%A8%A3%E5%93%81%E7%94%B3%E8%AB%8B" target="_blank" rel="noopener">申請產品樣品</a>
