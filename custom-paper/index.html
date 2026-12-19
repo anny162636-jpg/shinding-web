@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>紙類客製服務｜薪鼎包裝</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="內容待提供。">
+<meta name="description" content="不用開模、不用高額設計費，用現成盒型就能做出你自己的品牌包裝。輕客製、半客製、全客製，升級不用換廠。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap">
@@ -323,69 +323,245 @@
 </header>
 
 <main>
-<section class="pagehead">
-  <div class="wrap">
-    <ol class="crumbs">
-      <li><a href="/">首頁</a></li>
-      <li aria-current="page">紙類客製服務</li>
-    </ol><p class="overline">CUSTOM PAPER PACKAGING</p>
-    <h1 class="h1">紙類客製服務</h1><p class="lead">內容待提供。</p>
+
+<style>
+.cp{--cp-soft:#faf7f2}
+.cp section{padding:88px 0}
+.cp .wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+.cp-over{font-family:var(--font-en);font-size:13px;letter-spacing:.14em;color:var(--brand-purple);margin:0 0 14px;font-weight:600}
+.cp-h2{font-size:clamp(26px,3.2vw,38px);line-height:1.35;margin:0 0 16px;color:var(--ink);text-wrap:balance}
+.cp-lead{font-size:17px;line-height:1.85;color:var(--ink-soft);max-width:44em;margin:0}
+.cp-hero{padding:0!important;background:var(--cp-soft)}
+.cp-hero-in{display:grid;grid-template-columns:1fr 1.15fr;min-height:min(78vh,720px);align-items:stretch}
+.cp-hero-txt{display:flex;flex-direction:column;justify-content:center;padding:64px 48px 64px max(24px,calc((100vw - var(--container))/2 + 24px))}
+.cp-hero h1{font-size:clamp(30px,3.6vw,48px);line-height:1.3;margin:0 0 20px;color:var(--ink);text-wrap:balance}
+.cp-hero p.sub{font-size:17px;line-height:1.9;color:var(--ink-soft);margin:0 0 28px;max-width:30em}
+.cp-hero-img{position:relative;overflow:hidden}
+.cp-hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cp-btns{display:flex;flex-wrap:wrap;gap:12px}
+.cp-badges{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:0;list-style:none}
+.cp-badges li{font-size:13.5px;padding:7px 14px;border-radius:9999px;background:var(--white);border:1px solid var(--line);color:var(--ink)}
+.cp-badges b{color:var(--brand-purple)}
+.cp-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.cp-tier{border:1px solid var(--line);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;background:var(--white)}
+.cp-tier.hot{border:2px solid var(--brand-purple);box-shadow:0 18px 40px -24px rgba(146,72,152,.45)}
+.cp-tier .tag{align-self:flex-start;font-size:12px;padding:4px 10px;border-radius:9999px;background:var(--purple-10);color:var(--brand-purple);font-weight:600;margin-bottom:14px}
+.cp-tier h3{font-size:22px;margin:0 0 6px}
+.cp-tier .one{font-size:16px;color:var(--ink);margin:0 0 18px;font-weight:500}
+.cp-tier dl{margin:0 0 24px;display:grid;gap:12px;font-size:14.5px;line-height:1.7}
+.cp-tier dt{color:var(--ink-soft);font-size:12.5px;letter-spacing:.04em}
+.cp-tier dd{margin:0;color:var(--ink)}
+.cp-tier .acts{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.cp-tier .acts a.lnk{font-size:14px;color:var(--brand-purple);text-decoration:none}
+.cp-tier .acts a.lnk:hover{text-decoration:underline}
+.cp-swap{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;margin-top:48px}
+.cp-swap figure{margin:0}
+.cp-swap img{width:100%;border-radius:16px;display:block}
+.cp-swap figcaption{font-size:13.5px;color:var(--ink-soft);margin-top:10px;text-align:center}
+.cp-swap .arw{font-size:28px;color:var(--brand-purple)}
+.cp-cmp{width:100%;border-collapse:collapse;margin-top:36px;font-size:15px}
+.cp-cmp th,.cp-cmp td{padding:16px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}
+.cp-cmp thead th{font-size:14px;color:var(--ink-soft);font-weight:500}
+.cp-cmp thead th.us{color:var(--brand-purple);font-weight:700}
+.cp-cmp td.us{background:var(--purple-10);color:var(--ink);font-weight:500}
+.cp-cmp th[scope=row]{color:var(--ink-soft);font-weight:500;width:14%}
+.cp-motto{margin-top:28px;font-size:20px;font-weight:600;color:var(--deep-blue)}
+.cp-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:36px 0 40px}
+.cp-tri div{padding:24px;border-radius:16px;background:var(--deep-blue);color:var(--white);font-size:18px;font-weight:600;line-height:1.5}
+.cp-tri small{display:block;font-size:13px;font-weight:400;opacity:.75;margin-bottom:6px}
+.cp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cp-card{padding:28px;border-radius:18px;background:var(--white);border:1px solid var(--line)}
+.cp-card .n{font-family:var(--font-en);color:var(--brand-purple);font-weight:600;font-size:14px}
+.cp-card h3{font-size:19px;margin:8px 0 10px}
+.cp-card p{margin:0;font-size:15px;line-height:1.8;color:var(--ink-soft)}
+.cp-card a{color:var(--brand-purple)}
+.cp-trust{margin-top:28px;font-size:14px;color:var(--ink-soft)}
+.cp-works{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.cp-work{text-decoration:none;color:inherit;display:block}
+.cp-work .im{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--cp-soft)}
+.cp-work img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cp-work:hover img{transform:scale(1.04)}
+.cp-work .t{font-size:13px;color:var(--brand-purple);font-weight:600;margin:16px 0 4px}
+.cp-work h3{font-size:18px;margin:0 0 6px}
+.cp-work p{font-size:14.5px;line-height:1.75;color:var(--ink-soft);margin:0}
+.cp-faq{max-width:820px;margin-top:32px}
+.cp-faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.cp-faq summary{cursor:pointer;font-size:17px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.cp-faq summary::after{content:"+";color:var(--brand-purple);font-size:22px;line-height:1}
+.cp-faq details[open] summary::after{content:"–"}
+.cp-faq p{margin:12px 0 0;font-size:15.5px;line-height:1.85;color:var(--ink-soft)}
+.cp-end{background:var(--deep-blue);color:var(--white);text-align:center}
+.cp-end .cp-h2{color:var(--white)}
+.cp-end p{color:rgba(255,255,255,.82);max-width:36em;margin:0 auto 28px;line-height:1.9}
+.cp-end .btn{background:var(--white);border-color:var(--white);color:var(--deep-blue)}
+.cp-end .btn:hover{background:transparent;color:var(--white)}
+.cp-soft{background:var(--cp-soft)}
+@media (max-width:900px){
+ .cp section{padding:64px 0}
+ .cp-hero-in{grid-template-columns:1fr}
+ .cp-hero-img{aspect-ratio:16/9;order:-1}
+ .cp-hero-txt{padding:40px 24px 48px}
+ .cp-tiers,.cp-cards,.cp-works,.cp-tri{grid-template-columns:1fr}
+ .cp-swap{grid-template-columns:1fr;gap:12px}.cp-swap .arw{transform:rotate(90deg);justify-self:center}
+ .cp-cmp-wrap{overflow-x:auto}.cp-cmp{min-width:560px}
+}
+</style>
+<div class="cp">
+
+<section class="cp-hero" aria-label="紙類客製服務">
+  <div class="cp-hero-in">
+    <div class="cp-hero-txt">
+      <p class="cp-over">CUSTOM PAPER PACKAGING・紙類客製服務</p>
+      <h1>我們懂包裝，更懂你做生意的不容易。</h1>
+      <p class="sub">不用開模、不用高額設計費，用現成盒型就能做出你自己的品牌包裝。需要設計，薪鼎的設計師都有 8 年以上經驗；之後品牌長大要升級，也不用換廠。</p>
+      <div class="cp-btns">
+        <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener">用 LINE 聊聊你的包裝</a>
+        <a class="btn btn--ghost" href="/cases/">看客製作品案例</a>
+      </div>
+      <ul class="cp-badges">
+        <li><b>半客製</b> 免開模・低設計費</li>
+        <li>設計師 <b>8 年以上</b>經驗</li>
+        <li><b>275 款</b>公版盒型可套用</li>
+        <li><b>78 款</b>已配好內襯</li>
+      </ul>
+    </div>
+    <div class="cp-hero-img"><img src="/cases/falemi/s/sc_meiwei.webp" alt="用公版盒型做成的品牌蛋塔盒，放在烘焙坊櫃台上" fetchpriority="high"></div>
   </div>
 </section>
 
-<section class="section" id="help">
+<section id="help">
   <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2">我們能幫你做什麼</h2>
+    <p class="cp-over">THREE WAYS TO START</p>
+    <h2 class="cp-h2">我們希望你做對包裝，而不只是訂購包裝。</h2>
+    <p class="cp-lead">公版就夠用，我們會建議你從公版開始；只需要品牌識別，就從輕客製開始；你的產品真的需要專屬結構，我們再一起從頭開發。</p>
+    <div class="cp-tiers" id="process">
+      <article class="cp-tier">
+        <span class="tag">輕客製</span>
+        <h3>讓公版變成你的品牌包裝</h3>
+        <p class="one">公版紙盒＋燙金 Logo 或品牌貼紙</p>
+        <dl>
+          <div><dt>適合</dt><dd>剛開店、新品試賣、節慶加熱</dd></div>
+          <div><dt>你省下的</dt><dd>開模與設計費，小量就能做</dd></div>
+          <div><dt>製作時間</dt><dd>燙金約 1–2 個工作天</dd></div>
+        </dl>
+        <div class="acts">
+          <a class="btn btn--ghost" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E6%83%B3%E5%81%9A%E5%85%AC%E7%89%88%E5%8C%85%E8%A3%9D%E5%A5%97%E7%89%88" target="_blank" rel="noopener">LINE 問輕客製</a>
+          <a class="lnk" href="/cases/#f=%E5%85%AC%E7%89%88%E7%9B%92%E5%9E%8B">看公版盒型案例 →</a>
+        </div>
+      </article>
+      <article class="cp-tier hot">
+        <span class="tag">半客製・最多人選</span>
+        <h3>沿用成熟盒型，換上專屬外觀</h3>
+        <p class="one">既有盒型＋專屬印刷設計</p>
+        <dl>
+          <div><dt>適合</dt><dd>品牌穩定，想要自己的樣子</dd></div>
+          <div><dt>你省下的</dt><dd>開模費；只付印刷設計，設計費低</dd></div>
+          <div><dt>製作時間</dt><dd>首次約 25 個工作天（製版、刀模）；再版約 15 個工作天</dd></div>
+        </dl>
+        <div class="acts">
+          <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E6%83%B3%E5%81%9A%E5%85%AC%E7%89%88%E5%8C%85%E8%A3%9D%E5%A5%97%E7%89%88" target="_blank" rel="noopener">LINE 問半客製</a>
+          <a class="lnk" href="/cases/#f=%E5%85%AC%E7%89%88%E5%88%80%E6%A8%A1%E5%A5%97%E7%89%88">看半客製案例 →</a>
+        </div>
+      </article>
+      <article class="cp-tier">
+        <span class="tag">全客製</span>
+        <h3>從零開發只屬於你的包裝</h3>
+        <p class="one">盒型結構＋設計＋生產</p>
+        <dl>
+          <div><dt>適合</dt><dd>產品特殊、要做出差異</dd></div>
+          <div><dt>你省下的</dt><dd>跨廠對尺寸、反覆打樣</dd></div>
+          <div><dt>製作時間</dt><dd>設計約 2 週至 1 個月，加上生產首次約 25 個工作天；再版約 15 個工作天</dd></div>
+        </dl>
+        <div class="acts">
+          <a class="btn btn--ghost" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">LINE 問全客製</a>
+          <a class="lnk" href="/cases/#f=%E7%9B%92%E5%9E%8B%E7%B5%90%E6%A7%8B%E8%A8%AD%E8%A8%88">看全客製案例 →</a>
+        </div>
+      </article>
     </div>
-    <p class="note">內容待提供。</p>
-  </div>
-</section>
-<section class="section" id="planning">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2">設計兼顧生產</h2>
-    </div>
-    <p class="note">內容待提供。</p>
-  </div>
-</section>
-<section class="section" id="works">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2">作品精選</h2>
-    </div>
-    <p class="note">內容待提供。完整作品請看「客製作品案例」。</p>
-  </div>
-</section>
-<section class="section" id="process">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2">客製流程</h2>
-    </div>
-    <p class="note">內容待提供。</p>
-  </div>
-</section>
-<section class="section" id="faq">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2">常見問題</h2>
-    </div>
-    <p class="note">內容待提供。</p>
-  </div>
-</section>
-<section class="cta" id="contact">
-  <div class="wrap">
-    <div class="prose">
-      <h2 class="h2">需要報價或索取樣品？</h2>
-      <p>加入官方 LINE 最快；企業採購與海外客戶可填寫詢價表單，業務於 1–2 個工作天內回覆。</p>
-    </div>
-    <div class="btn-row">
-      <a class="btn" href="https://line.me/R/ti/p/@476tyayj">LINE 詢價</a>
-      <a class="btn btn--ghost" href="/contact/">詢價表單</a>
+    <div class="cp-swap">
+      <figure><img src="/cases/falemi/s/gongban.webp" alt="公版盒型原樣" loading="lazy"><figcaption>公版盒型</figcaption></figure>
+      <span class="arw" aria-hidden="true">→</span>
+      <figure><img src="/cases/falemi/s/sc_meiwei.webp" alt="同一個盒型換上品牌設計" loading="lazy"><figcaption>同一個盒型，換上你的品牌</figcaption></figure>
     </div>
   </div>
 </section>
 
+<section id="planning" class="cp-soft">
+  <div class="wrap">
+    <p class="cp-over">A SMARTER WAY</p>
+    <h2 class="cp-h2">同樣是 6 入蛋黃酥禮盒，可以有更聰明的做法。</h2>
+    <div class="cp-cmp-wrap">
+    <table class="cp-cmp">
+      <thead><tr><th></th><th>一般從零開發</th><th class="us">在薪鼎</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">盒型</th><td>重新開發紙盒結構</td><td class="us">先從 275 款公版盒型裡找適合的</td></tr>
+        <tr><th scope="row">內襯</th><td>重新開模做塑膠內襯</td><td class="us">先看現有配好的內襯能不能用</td></tr>
+        <tr><th scope="row">廠商</th><td>紙盒、內襯各找一家，自己對尺寸</td><td class="us">一個窗口，外盒與內襯一起規劃</td></tr>
+        <tr><th scope="row">打樣</th><td>兩邊各自打樣、來回修</td><td class="us">整組一起打樣確認</td></tr>
+        <tr><th scope="row">預算</th><td>多數花在開發與模具</td><td class="us">省下來的放在品牌視覺與燙金、壓紋等加工</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cp-motto">該客製的地方，為你客製；能省的地方，替你省下。</p>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <p class="cp-over">WHY SHIN DING</p>
+    <h2 class="cp-h2">一家廠，三種專業。</h2>
+    <div class="cp-tri">
+      <div><small>比一般印刷廠</small>更懂食品</div>
+      <div><small>比設計公司</small>更懂生產</div>
+      <div><small>比包材供應商</small>更懂品牌</div>
+    </div>
+    <div class="cp-cards">
+      <div class="cp-card"><span class="n">01</span><h3>懂食品的紙塑整合</h3><p>外盒與內襯一起規劃：點心放不放得穩、送貨會不會壓壞、門市包得快不快，一開始就想好。塑膠內襯由薪鼎自己的食品級塑膠工廠生產（ISO 22000、HACCP，2013 年起）。</p></div>
+      <div class="cp-card"><span class="n">02</span><h3>不知道選哪個盒子？拍照問 AI</h3><p>31 年「什麼點心配什麼盒」的經驗，做成了 AI 找包裝。上傳照片或打幾個字，馬上看到適合的盒型。<br><a href="/ai-find/">試試 AI 找包裝 →</a></p></div>
+      <div class="cp-card"><span class="n">03</span><h3>加訂只要一句話</h3><p>規格、刀模、印版都幫你保留，下次在 LINE 說「同上次」就能加訂，再版約 15 個工作天；索樣、燙金、下單也都在 LINE 完成。</p></div>
+    </div>
+    <p class="cp-trust">1995 年成立・累積服務 10,000+ 客戶・Google 評價 5.0</p>
+  </div>
+</section>
+
+<section id="works" class="cp-soft">
+  <div class="wrap">
+    <p class="cp-over">SELECTED WORKS</p>
+    <h2 class="cp-h2">品質，藏在每一個看得見的細節裡。</h2>
+    <div class="cp-works">
+      <a class="cp-work" href="/cases/falemi.html"><div class="im"><img src="/cases/covers/falemi.webp" alt="一個蛋塔盒，三種花色" loading="lazy"></div><p class="t">半客製</p><h3>一個蛋塔盒，三種花色</h3><p>想要自己的外帶盒但不開模，用公版蛋塔盒印上三種專屬花色。</p></a>
+      <a class="cp-work" href="/cases/mijiou.html"><div class="im"><img src="/cases/covers/mijiou.webp" alt="從禮盒到提袋的整套品牌包裝" loading="lazy"></div><p class="t">品牌整套</p><h3>從禮盒到提袋的整套品牌包裝</h3><p>禮盒封套、提袋腰封、酥餅盒到宅配箱，一次整理成同一套樣子。</p></a>
+      <a class="cp-work" href="/cases/bibi.html"><div class="im"><img src="/cases/covers/bibi.webp" alt="炸雞外帶盒，從盒型開始設計" loading="lazy"></div><p class="t">全客製</p><h3>炸雞外帶盒，從盒型開始設計</h3><p>平放盒與手提盒大小兩款，重新設計盒型結構。</p></a>
+    </div>
+    <p style="margin-top:36px"><a class="btn btn--ghost" href="/cases/">看全部客製作品案例</a></p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="cp-over">FAQ</p>
+    <h2 class="cp-h2">常見問題</h2>
+    <div class="cp-faq">
+      <details><summary>要多久？</summary><p>燙金約 1–2 個工作天；套版首次約 25 個工作天（要製版、做刀模），再版約 15 個工作天；全客製再加上設計約 2 週至 1 個月。節慶禮盒建議提早規劃。</p></details>
+      <details><summary>可以先打樣嗎？</summary><p>可以，量產前一定先打樣確認尺寸、顏色與質感，約一週拿到。打樣費用在 LINE 說明。</p></details>
+      <details><summary>最少要做多少？</summary><p>依盒型與加工不同，傳你的數量給我們，我們幫你找最划算的做法。</p></details>
+      <details><summary>只有 Logo，沒有設計稿可以嗎？</summary><p>可以，從輕客製開始，或由薪鼎的設計團隊從頭規劃。</p></details>
+      <details><summary>已經有設計稿了呢？</summary><p>先看稿，確認盒型、紙材、加工做不做得出來，有更省的做法也會告訴你。</p></details>
+      <details><summary>預算有限，怎麼做出質感？</summary><p>質感不一定靠貴的紙，一個燙金 Logo、搭對內襯，公版盒就能很不一樣。</p></details>
+      <details><summary>要多少錢？</summary><p>依盒型、數量與加工而定，傳給我們後在 LINE 報價。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cp-end" id="contact">
+  <div class="wrap">
+    <h2 class="cp-h2">你不需要懂包裝，也能開始做包裝。</h2>
+    <p>不管你手上是完整的設計稿、只有一個 Logo，還是只有一個想法，都可以先傳產品照、想做的數量給我們。從第一個想法，到第一批成品，我們陪你一起完成。</p>
+    <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener">用 LINE 開始聊</a>
+  </div>
+</section>
+
+</div>
 
 </main>
 <footer class="footer">
