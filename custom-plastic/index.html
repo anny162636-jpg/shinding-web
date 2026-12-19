@@ -459,6 +459,11 @@
 .pc-va b{display:block;font-size:16.5px;color:var(--ink);margin-bottom:6px}
 .pc-va p{margin:0;font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
 
+.pc-why8{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.pc-why8 div{padding:24px 20px;border-radius:16px;background:var(--soft);text-align:center}
+.pc-why8 b{display:block;font-size:20px;color:var(--brand-purple);margin-bottom:6px}
+.pc-why8 span{font-size:14.5px;color:var(--ink-soft);line-height:1.6}
+@media (max-width:960px){.pc-why8{grid-template-columns:1fr 1fr}}
 .pc-inds{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
 .pc-inds li{padding:10px 18px;border-radius:9999px;background:#fff;border:1px solid var(--line);font-size:15px}
 .pc-faq{max-width:840px;margin-top:32px}
@@ -716,7 +721,7 @@
       <li><span class="dot">02</span><b>結構與材質</b><span>3D 設計盒型，建議 PET、PP 或 OPS。</span></li>
       <li class="key"><span class="dot">03</span><b>反覆打樣</b><span>一般三到四次，直到尺寸、嵌合、外觀都確認。</span></li>
       <li><span class="dot">04</span><b>開模</b><span>自主模具設計、專業 CNC 精密加工，模具歸你。</span></li>
-      <li><span class="dot">05</span><b>試產與量產</b><span>依年用量規劃產能，量產前提供書面交貨排程。</span></li>
+      <li><span class="dot">05</span><b>首件確認與量產 <span class="tbc">待確認</span></b><span>試產首批由你確認後才放量；量產前提供書面交貨排程。</span></li>
     </ol>
     <p class="pc-time">從設計到模具完成，至少兩個月；從現有模具調整，通常快約一個月。<br>花在打樣的時間，就是之後量產不出錯的保障。</p>
   </div>
@@ -812,6 +817,26 @@
   </div>
 </section>
 
+<!-- 14b WHY (Dordan 式八格) -->
+<section id="why">
+  <div class="wrap">
+    <div class="pc-center">
+      <p class="pc-over">Why Shin Ding</p>
+      <h2 class="pc-h2">選擇薪鼎的八個理由</h2>
+    </div>
+    <div class="pc-why8">
+      <div><b>31 年</b><span>專注食品包裝製造</span></div>
+      <div><b>115 款</b><span>自主開發、長年量產的模具</span></div>
+      <div><b>ISO 22000・HACCP</b><span>食品安全管理認證</span></div>
+      <div><b>SMETA</b><span>Intertek 社會責任稽核</span></div>
+      <div><b>自主模具設計</b><span>專業 CNC 精密加工，模具歸你</span></div>
+      <div><b>紙＋塑膠</b><span>少數兩種都能生產的廠家</span></div>
+      <div><b>每月一櫃</b><span>美國客戶連續 12 個月出貨經驗</span></div>
+      <div><b>台灣製造</b><span>產品透過貿易商走進 20 多國</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- 15 FAQ -->
 <section id="faq">
   <div class="wrap">
@@ -834,7 +859,7 @@
 <section class="pc-blue pc-end" id="contact">
   <div class="wrap">
     <h2 class="pc-h2">讓開發更有把握，讓量產更具競爭力。</h2>
-    <p>告訴我們產品、尺寸、預計年用量與上市時間，我們協助評估合適的製造方案。也可以先從一份樣品開始。</p>
+    <p>告訴我們產品、尺寸、預計年用量與上市時間，我們協助評估合適的製造方案。也可以先從一份樣品開始。<br>一個工作天內回覆 <span class="tbc">待確認</span></p>
     <div class="pc-btns">
       <a class="btn btn--on-dark" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E6%B3%A1%E6%AE%BC" target="_blank" rel="noopener">洽詢客製量產專案</a>
       <a class="btn btn--ghost-on-dark" href="https://line.me/R/oaMessage/@476tyayj/?%E6%A8%A3%E5%93%81%E7%94%B3%E8%AB%8B" target="_blank" rel="noopener">申請產品樣品</a>
