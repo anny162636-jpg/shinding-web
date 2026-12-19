@@ -333,16 +333,16 @@
 .pc-lead{font-size:17px;line-height:1.85;color:var(--ink-soft);max-width:46em;margin:0}
 .pc-dark{background:var(--pc-dark);color:#fff}
 .pc-dark .pc-h2{color:#fff}.pc-dark .pc-lead{color:rgba(255,255,255,.75)}.pc-dark .pc-over{color:var(--accent-yellow)}
-.pc-hero{padding:0!important;background:#000;color:#fff;position:relative;overflow:hidden}
-.pc-hero-in{display:grid;grid-template-columns:1.05fr 1fr;min-height:min(80vh,720px);align-items:center;max-width:var(--container);margin:0 auto;padding:0 24px;gap:32px}
-.pc-hero h1{font-size:clamp(30px,3.8vw,50px);line-height:1.3;margin:0 0 20px;text-wrap:balance}
-.pc-hero .sub{font-size:17px;line-height:1.9;color:rgba(255,255,255,.78);margin:0 0 28px;max-width:32em}
-.pc-hero .pc-over{color:var(--accent-yellow)}
-.pc-hero-img img{width:100%;display:block}
+.pc-hero{padding:0!important;background:var(--pc-soft)}
+.pc-hero-in{display:grid;grid-template-columns:1fr 1.15fr;min-height:min(78vh,720px);align-items:stretch}
+.pc-hero-txt{display:flex;flex-direction:column;justify-content:center;padding:64px 48px 64px max(24px,calc((100vw - var(--container))/2 + 24px))}
+.pc-hero h1{font-size:clamp(30px,3.6vw,48px);line-height:1.3;margin:0 0 20px;color:var(--ink);text-wrap:balance}
+.pc-hero .sub{font-size:17px;line-height:1.9;color:var(--ink-soft);margin:0 0 28px;max-width:30em}
+.pc-hero-img{position:relative;overflow:hidden}
+.pc-hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pc-btns{display:flex;flex-wrap:wrap;gap:12px}
-.pc-hero .btn--ghost{color:#fff;border-color:#fff}.pc-hero .btn--ghost:hover{background:#fff;color:#000}
 .pc-badges{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:0;list-style:none}
-.pc-badges li{font-size:13.5px;padding:7px 14px;border-radius:9999px;border:1px solid rgba(255,255,255,.35);color:#fff}
+.pc-badges li{font-size:13.5px;padding:7px 14px;border-radius:9999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .pc-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
 .pc-case{background:#000;border-radius:18px;overflow:hidden;color:#fff}
 .pc-case img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
@@ -396,8 +396,9 @@
 .pc-soft{background:var(--pc-soft)}
 @media (max-width:900px){
  .pc section{padding:64px 0}
- .pc-hero-in{grid-template-columns:1fr;padding:48px 24px}
- .pc-hero-img{order:-1}
+ .pc-hero-in{grid-template-columns:1fr}
+ .pc-hero-img{aspect-ratio:16/9;order:-1}
+ .pc-hero-txt{padding:40px 24px 48px}
  .pc-cases,.pc-why{grid-template-columns:1fr}
  .pc-cost,.pc-paths,.pc-proof{grid-template-columns:1fr;gap:28px}
  .pc-steps{grid-template-columns:1fr}
@@ -407,7 +408,7 @@
 
 <section class="pc-hero" aria-label="塑膠客製">
   <div class="pc-hero-in">
-    <div>
+    <div class="pc-hero-txt">
       <p class="pc-over">CUSTOM THERMOFORMED PACKAGING・塑膠客製</p>
       <h1>模具一次做好，之後每一個盒子都更穩、更省。</h1>
       <p class="sub">薪鼎是專做食品包裝的熱成型工廠。從現有模具調整到全新開模，打樣到你百分之百確認才開模，模具歸你所有。</p>
@@ -422,7 +423,7 @@
         <li>模具歸客戶</li>
       </ul>
     </div>
-    <div class="pc-hero-img"><img src="/assets/img/home/cat-0.webp" alt="薪鼎熱成型塑膠盒，裝著烘焙點心" fetchpriority="high"></div>
+    <div class="pc-hero-img"><img src="/assets/img/about/scene-bakery.webp" alt="烘焙坊展示櫃裡，裝在薪鼎塑膠盒中的點心" fetchpriority="high"></div>
   </div>
 </section>
 
