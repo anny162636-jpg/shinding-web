@@ -1605,3 +1605,7 @@ html.lb-lock { overflow: hidden; }
 @media (max-width: 420px) { .aif-pill span { display: none; } }
 /* 中等寬度頁首太擠（加了 AI 找包裝後「線上目錄」會壓到搜尋）：搜尋只留圖示、膠囊縮窄（2026-12-18） */
 @media (max-width: 1240px) { .topbar-right .search-open span { display: none; } .topbar-right .search-open { padding: 0 12px; } .topbar-right .aif-pill { padding: 0 12px; } }
+
+/* 2026-12-19 一頁式行銷頁：選單錨點跳段時避開固定頁首 */
+.section[id], .cta[id] { scroll-margin-top: 96px; }
+html { scroll-behavior: smooth; }
