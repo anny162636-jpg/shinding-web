@@ -735,7 +735,7 @@
         <div><h3>食品安全管理</h3><ul><li><img src="/assets/img/about/cert-01_ISO-22000-trim.webp" alt="ISO 22000"></li><li><img src="/assets/img/about/cert-02_HACCP-trim.webp" alt="HACCP"></li><li>ISO 22000・HACCP</li></ul></div>
         <div><h3>國際責任供應鏈</h3><ul><li><img src="/assets/img/about/cert-03_SEDEX-trim.webp" alt="Sedex"></li><li><img src="/assets/img/about/cert-04_SMETA-trim.webp" alt="SMETA"></li></ul></div>
       </div>
-      <p class="pc-certlink"><a href="/about/">認證效期與稽核說明 →</a></p>
+      <ul class="pc-certdocs"><li><a class="doc" href="/assets/img/about/cert-doc-iso22000.webp" target="_blank" rel="noopener"><img src="/assets/img/about/cert-doc-iso22000.webp" alt="薪鼎 ISO 22000:2018 驗證證書" loading="lazy"></a><b>ISO 22000:2018</b><small>法標國際 AFNOR 驗證・2013 年起取得・有效至 2028</small></li><li><a class="doc" href="/assets/img/about/cert-doc-haccp.webp" target="_blank" rel="noopener"><img src="/assets/img/about/cert-doc-haccp.webp" alt="薪鼎 HACCP 驗證證書" loading="lazy"></a><b>HACCP</b><small>法標國際 AFNOR 驗證・2013 年起取得・有效至 2028</small></li><li><a class="doc" href="/assets/img/about/cert-doc-smeta.webp" target="_blank" rel="noopener"><img src="/assets/img/about/cert-doc-smeta.webp" alt="Sedex SMETA 社會責任稽核報告" loading="lazy"></a><b>Sedex／SMETA</b><small>2-Pillar 社會責任稽核・Intertek 執行・2025 年 9 月</small></li></ul><p class="pc-certlink"><a href="/about/">認證效期與稽核說明 →</a></p>
     </div>
     <figure class="real pc-building"><img src="/assets/img/plastic/pc-building.webp" alt="薪鼎廠房外觀" loading="lazy"><figcaption>薪鼎實拍・廠房</figcaption></figure>
   </div>
@@ -978,6 +978,13 @@
 .pc .pc-ecomarks small{font-family:var(--font-en);font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--eco-green)}
 .pc .pc-ecomarks b{font-size:13.5px;color:var(--deep-blue);line-height:1.35}
 @media(max-width:600px){.pc .pc-ecomarks{grid-template-columns:repeat(2,1fr);row-gap:18px}}
+.pc .pc-certdocs{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pc .pc-certdocs li{min-width:0}
+.pc .pc-certdocs .doc{display:block;aspect-ratio:3/4;background:#fff;border:1px solid var(--sky-100);border-radius:12px;padding:8px;box-shadow:0 10px 24px rgba(30,77,129,.12);transition:transform .25s,box-shadow .25s}
+.pc .pc-certdocs .doc:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(30,77,129,.18)}
+.pc .pc-certdocs img{width:100%;height:100%;object-fit:contain;display:block}
+.pc .pc-certdocs b{display:block;margin-top:10px;font-size:14px;color:var(--deep-blue)}
+.pc .pc-certdocs small{display:block;font-size:11.5px;line-height:1.55;color:var(--ink-soft)}
 </style>
 </main>
 <footer class="footer">
