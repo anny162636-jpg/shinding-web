@@ -399,6 +399,23 @@
 .pc-bq article.ask h3{color:var(--ink)}
 .pc-bq article.ask .btn{margin-top:10px}
 @media (max-width:960px){.pc-bq{grid-template-columns:1fr}}
+.pc-hero3{position:relative;padding:0!important;min-height:min(88vh,820px);display:flex;align-items:center;overflow:hidden;color:#fff}
+.pc-hero3 > img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc-hero3::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--deep-blue) 0%,rgba(30,77,129,.88) 38%,rgba(30,77,129,.35) 75%,rgba(30,77,129,.15) 100%);z-index:1}
+.pc-hero3 .wrap{position:relative;z-index:2;width:100%;padding-top:96px;padding-bottom:96px}
+.pc-hero3 .pc-hero-certs{z-index:3}
+.pc-hero3 .num{font-family:var(--font-en);font-size:13px;letter-spacing:.16em;color:var(--accent-yellow);font-weight:600;margin:0 0 14px;text-transform:uppercase}
+.pc-hero3 h1{font-size:clamp(36px,4.8vw,64px);line-height:1.22;margin:0 0 14px;max-width:12em;text-wrap:balance;color:#fff}
+.pc-hero3 .en{font-family:var(--font-en);color:#fff;opacity:.9;font-size:clamp(15px,1.4vw,19px);font-weight:500;letter-spacing:.04em;margin:0 0 20px}
+.pc-hero3 .sub{font-size:17px;line-height:1.9;color:rgba(255,255,255,.86);max-width:32em;margin:0}
+.pc-hero3 .btn--ghost{color:#fff;border-color:#fff}.pc-hero3 .btn--ghost:hover{background:#fff;color:var(--deep-blue)}
+.pc-stats3{padding:0!important;background:#fff;border-bottom:1px solid var(--line)}
+.pc-stats3 ul{list-style:none;margin:0 auto;padding:44px 24px;max-width:var(--container);display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pc-stats3 li{border-left:3px solid var(--brand-purple);padding-left:18px}
+.pc-stats3 b{display:block;font-family:var(--font-en);font-size:clamp(30px,3.4vw,46px);color:var(--deep-blue);line-height:1.1;font-weight:600}
+.pc-stats3 b small{font-size:.42em;font-weight:500;margin-left:4px;color:var(--ink)}
+.pc-stats3 span{display:block;margin-top:8px;font-size:14.5px;color:var(--ink-soft);line-height:1.6}
+@media (max-width:960px){.pc-hero3::before{background:linear-gradient(180deg,rgba(30,77,129,.55),var(--deep-blue) 70%)}.pc-stats3 ul{grid-template-columns:1fr 1fr}.pc-hero3 .wrap{padding-top:120px}}
 /* stats */
 .pc-stats{padding:0!important;background:#fff;border-bottom:1px solid var(--line)}
 .pc-stats ul{list-style:none;margin:0 auto;padding:40px 24px;max-width:var(--container);display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
@@ -585,31 +602,27 @@
 </style>
 <div class="pc">
 
-<!-- 1 HERO -->
-<section class="pc-hero" aria-label="塑膠客製">
-  <div class="pc-hero-in">
-    <div class="pc-hero-txt">
-      <p class="pc-over">Custom Thermoformed Packaging・塑膠客製</p>
-      <h1>為您的產品而設計，<br>為長期量產而製造。</h1>
-      <p class="sub">從結構優化、材料選擇到專屬模具與規模化生產，薪鼎為食品品牌建立更高效率、更具競爭力的客製包裝方案。</p>
-      <div class="pc-btns">
-        <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E6%B3%A1%E6%AE%BC" target="_blank" rel="noopener">洽詢客製量產專案</a>
-        <a class="btn btn--ghost" href="#design">探索製造能力</a>
-      </div>
-    </div>
-    <div class="pc-hero-img"><img src="/assets/img/about/line.webp" alt="薪鼎熱成型設備局部" fetchpriority="high">
-      <div class="pc-hero-certs" aria-label="認證與稽核">
-        <img src="/assets/img/about/cert-01_ISO-22000-trim.webp" alt="ISO 22000">
-        <img src="/assets/img/about/cert-02_HACCP-trim.webp" alt="HACCP">
-        <img src="/assets/img/about/cert-03_SEDEX-trim.webp" alt="Sedex">
-        <img src="/assets/img/about/cert-04_SMETA-trim.webp" alt="SMETA">
-      </div>
+<!-- 1 HERO（改回示意版 v3：滿版設備照＋深藍漸層；認證標章保留在右上） -->
+<section class="pc-hero3" aria-label="塑膠客製">
+  <img class="bg" src="/assets/img/about/line.webp" alt="薪鼎熱成型設備局部" fetchpriority="high">
+  <div class="pc-hero-certs" aria-label="認證與稽核">
+    <img src="/assets/img/about/cert-01_ISO-22000-trim.webp" alt="ISO 22000">
+    <img src="/assets/img/about/cert-02_HACCP-trim.webp" alt="HACCP">
+    <img src="/assets/img/about/cert-03_SEDEX-trim.webp" alt="Sedex">
+    <img src="/assets/img/about/cert-04_SMETA-trim.webp" alt="SMETA">
+  </div>
+  <div class="wrap">
+    <p class="num">Custom Thermoformed Packaging・塑膠客製</p>
+    <h1>從精密成型，<br>到規模化製造。</h1>
+    <p class="en">Precision Engineering. Manufacturing at Scale.</p>
+    <p class="sub">深耕食品包裝製造 31 年，薪鼎整合自主工程設計、精密模具開發、熱成型技術、紙塑包裝與出口交付，為食品企業打造具長期成本效益的包裝方案。</p>
+    <div class="pc-btns">
+      <a class="btn" href="#rfq">洽詢客製量產專案</a>
+      <a class="btn btn--ghost" href="#design">探索製造能力</a>
     </div>
   </div>
 </section>
-
-<!-- 2 STATS -->
-<section class="pc-stats" aria-label="薪鼎數字">
+<section class="pc-stats3" aria-label="薪鼎數字">
   <ul>
     <li><b>31<small>年</small></b><span>食品包裝製造經驗</span></li>
     <li><b>115<small>款</small></b><span>自主開發的公版塑膠產品</span></li>
