@@ -412,6 +412,11 @@
 .pc-hero3 .hero-certs-v{position:absolute;z-index:3;right:max(24px,calc((100vw - var(--container))/2 + 24px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;background:rgba(255,255,255,.95);border-radius:20px;padding:18px 16px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
 .pc-hero3 .hero-certs-v img{display:block;width:auto;max-width:110px;height:auto;max-height:52px;object-fit:contain}
 @media (max-width:960px){.pc-hero3 .hero-certs-v{top:16px;right:16px;transform:none;flex-direction:row;padding:8px 10px;gap:8px}.pc-hero3 .hero-certs-v img{max-height:30px;max-width:64px}}
+.pc-design-top{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.pc-video{margin:0;position:relative;border-radius:20px;overflow:hidden;box-shadow:0 16px 40px rgba(30,77,129,.16);aspect-ratio:16/9;background:#fff}
+.pc-video video{width:100%;height:100%;object-fit:cover;display:block}
+.pc-video figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;background:rgba(255,255,255,.92);color:var(--ink);padding:4px 10px;border-radius:9999px}
+@media (max-width:960px){.pc-design-top{grid-template-columns:1fr;gap:28px}}
 .pc-stats3{padding:0!important;background:#fff;border-bottom:1px solid var(--line)}
 .pc-stats3 ul{list-style:none;margin:0 auto;padding:32px 24px;max-width:var(--container);display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .pc-stats3 li{border-left:3px solid var(--brand-purple);padding-left:18px}
@@ -638,10 +643,18 @@
 <!-- A 結構與設計優化（GPT 05） -->
 <section id="design" class="pc-soft">
   <div class="wrap">
-    <p class="pc-over">Structure &amp; Design Optimization</p>
+    <div class="pc-design-top">
+      <div>
+        <p class="pc-over">Structure &amp; Design Optimization</p>
     <h2 class="pc-h2">從使用需求出發，重新定義每一個包裝細節。</h2>
     <p class="pc-lead">無論是既有盒型的優化，或從零開始的專屬設計，薪鼎皆能從產品特性、使用方式、包裝產線及物流條件出發，進行結構與模具開發。</p>
     <p class="pc-lead" style="margin-top:10px">我們不只是依照圖面製造，更協助您發現包裝可以改善的地方。</p>
+      </div>
+      <figure class="pc-video">
+        <video src="/assets/video/plastic-snap-on.mp4" poster="/assets/video/plastic-snap-on-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="薪鼎塑膠盒扣合示範（SNAP-ON）"></video>
+        <figcaption>薪鼎實拍・SNAP-ON 扣合示範</figcaption>
+      </figure>
+    </div>
     <div class="pc-opt">
       <div><b>精密嵌合</b><span>改善蓋合手感及操作效率</span></div>
       <div><b>堆疊結構</b><span>優化倉儲及運輸空間</span></div>
