@@ -619,12 +619,7 @@
 <!-- 1 HERO（照搬示意版 v3 實際呈現：滿版設備照、無漸層遮罩、無認證標章） -->
 <section class="pc-hero3" aria-label="塑膠客製">
   <img class="bg" src="/assets/img/about/line.webp" alt="薪鼎熱成型設備局部" fetchpriority="high">
-  <div class="hero-certs-v" aria-label="認證與稽核">
-    <img src="/assets/img/about/cert-01_ISO-22000-trim.webp" alt="ISO 22000">
-    <img src="/assets/img/about/cert-02_HACCP-trim.webp" alt="HACCP">
-    <img src="/assets/img/about/cert-03_SEDEX-trim.webp" alt="Sedex">
-    <img src="/assets/img/about/cert-04_SMETA-trim.webp" alt="SMETA">
-  </div>
+  
   <div class="wrap">
     <p class="num">Custom Thermoformed Packaging・塑膠客製</p>
     <h1>從精密成型，<br>到規模化製造。</h1>
@@ -633,6 +628,13 @@
     <div class="pc-btns">
       <a class="btn" href="#rfq">洽詢客製量產專案</a>
       <a class="btn btn--ghost" href="#design">探索製造能力</a>
+    </div>
+    <div class="hero-certs-row" aria-label="認證與稽核">
+      <span>國際認證與稽核</span>
+      <img src="/assets/img/about/cert-01-white.png" alt="ISO 22000">
+      <img src="/assets/img/about/cert-02-white.png" alt="HACCP">
+      <img src="/assets/img/about/cert-03-white.png" alt="Sedex">
+      <img src="/assets/img/about/cert-04-white.png" alt="SMETA">
     </div>
   </div>
 </section>
@@ -896,7 +898,57 @@
 </section>
 
 </div>
-
+<style>
+/* ===== 試做：藍色主調清爽版（紫色只留給 CTA／重點 icon） ===== */
+.pc{--sky-50:#F3F8FD;--sky-100:#E4F0FB;--sky-200:#C8DEF5;--sky-500:#3B82CF;--card-shadow:0 10px 28px rgba(30,77,129,.08)}
+/* hero：較矮、內縮圓角、左側藍色漸層讓白字清楚 */
+.pc .pc-hero3{min-height:max(380px,min(calc(100vh - 330px),540px));margin:16px 16px 0;border-radius:28px}
+.pc .pc-hero3::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,52,96,.72) 0%,rgba(30,77,129,.45) 42%,rgba(30,77,129,0) 75%)}
+.pc .pc-hero3 .wrap{padding-top:40px;padding-bottom:40px}
+.pc .pc-hero3 h1{font-size:clamp(32px,3.8vw,52px)}
+.pc .pc-hero3 .num{color:#BFDcff}
+.pc .pc-hero3 .btn:not(.btn--ghost){background:var(--brand-purple);border-color:var(--brand-purple);color:#fff}
+.pc .hero-certs-row{display:flex;align-items:center;gap:22px;margin-top:30px;flex-wrap:wrap}
+.pc .hero-certs-row span{font-size:13px;color:rgba(255,255,255,.85);letter-spacing:.06em;padding-right:20px;border-right:1px solid rgba(255,255,255,.45)}
+.pc .hero-certs-row img{height:40px;width:auto;opacity:.95}
+/* 數據帶 */
+.pc .pc-stats3{background:#fff;border-bottom:0}
+.pc .pc-stats3 li{border-left-color:var(--sky-200)}
+.pc .pc-stats3 b{color:var(--deep-blue)}
+.pc .pc-stats3 b small{color:var(--sky-500)}
+/* 區塊底色：白／淺藍交錯 */
+.pc .pc-soft,.pc #closure,.pc #process{background:var(--sky-50)}
+.pc .pc-over{display:inline-block;color:var(--sky-500);background:#fff;border:1px solid var(--sky-200);border-radius:9999px;padding:5px 14px;font-size:12px}
+.pc .pc-soft .pc-over{background:#fff}
+.pc .pc-h2{color:var(--deep-blue)}
+.pc .pc-blue .pc-h2{color:#fff}
+/* 卡片 */
+.pc .pc-opt div,.pc .pc-matlist div,.pc .pc-fs div,.pc .pc-path,.pc .pc-panel,.pc .pc-closure-list li,.pc .pc-rfq-box{border:1px solid var(--sky-100);box-shadow:var(--card-shadow);border-radius:20px}
+.pc .pc-closure-list li{border-left:4px solid var(--sky-500);border-radius:0 16px 16px 0}
+.pc .pc-opt b,.pc .pc-matlist b{color:var(--deep-blue)}
+.pc .pc-opt .ic{background:var(--sky-100);color:var(--sky-500)}
+.pc .pc-opt div:hover{border-color:var(--sky-200);box-shadow:0 16px 36px rgba(59,130,207,.18)}
+.pc .pc-opt div:hover .ic{background:var(--brand-purple);color:#fff}
+/* 量產三階段 */
+.pc .pc-tier{border:0;box-shadow:var(--card-shadow);border-radius:22px}
+.pc .pc-tier div{border-right-color:var(--sky-100)}
+.pc .pc-tier div:nth-child(2){background:var(--sky-50)}
+.pc .pc-tier div:last-child{background:linear-gradient(135deg,var(--deep-blue),var(--sky-500))}
+.pc .pc-tier .lv{color:var(--sky-500)}
+.pc .pc-tier div:last-child .lv{color:#CFE4FF}
+.pc .pc-proof{background:var(--sky-100)}
+.pc .pc-proof b{color:var(--deep-blue)}
+/* 時間軸：藍，重點點紫 */
+.pc .pc-tl::before{background:var(--sky-200)}
+.pc .pc-tl .dot{border-color:var(--sky-500);color:var(--sky-500)}
+.pc .pc-tl li.key .dot{background:var(--brand-purple);border-color:var(--brand-purple);color:#fff}
+/* 詢價、結尾：深藍，主按鈕紫 */
+.pc .pc-blue{background:linear-gradient(135deg,var(--deep-blue) 0%,#2B67A8 100%)}
+.pc .pc-blue .pc-over{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.pc .pc-rfq-box .btn:not(.btn--ghost),.pc .pc-end .btn--on-dark{background:var(--brand-purple);border-color:var(--brand-purple);color:#fff}
+.pc .pc-rfq ol li::before{color:#CFE4FF}
+@media (max-width:960px){.pc .pc-hero3{margin:8px 8px 0;border-radius:20px}.pc .hero-certs-row{gap:14px}.pc .hero-certs-row img{height:28px}.pc .hero-certs-row span{display:none}}
+</style>
 </main>
 <footer class="footer">
   <div class="wrap">
