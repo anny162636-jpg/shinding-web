@@ -738,7 +738,7 @@
       </div>
       <p class="pc-certlink"><a href="/about/">認證效期與稽核說明 →</a></p>
     </div>
-    <figure class="real" style="aspect-ratio:933/631"><img src="/assets/img/plastic/pc-building.webp" alt="薪鼎廠房外觀" loading="lazy"><figcaption>薪鼎實拍・廠房</figcaption></figure>
+    <figure class="real pc-building"><img src="/assets/img/plastic/pc-building.webp" alt="薪鼎廠房外觀" loading="lazy"><figcaption>薪鼎實拍・廠房</figcaption></figure>
   </div>
 </section>
 
@@ -961,6 +961,10 @@
 @media(max-width:800px){.pc .pc-flow8{grid-template-columns:1fr 1fr}}
 .pc #process .pc-btns .btn{background:var(--brand-purple);border-color:var(--brand-purple);color:#fff;transition:background .25s,transform .25s,box-shadow .25s}
 .pc #process .pc-btns .btn:hover{background:var(--purple-90);transform:translateY(-2px);box-shadow:0 0 0 4px rgba(198,166,205,.35),0 10px 28px rgba(146,72,152,.45)}
+.pc #certs .pc-split{grid-template-columns:1fr 1.15fr;align-items:stretch}
+.pc #certs .pc-building{aspect-ratio:auto;height:100%;min-height:560px;margin:0;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(30,77,129,.18)}
+.pc #certs .pc-building img{width:100%;height:100%;object-fit:cover;object-position:38% 55%}
+@media(max-width:960px){.pc #certs .pc-building{min-height:0;aspect-ratio:4/3}}
 </style>
 </main>
 <footer class="footer">
