@@ -390,6 +390,15 @@
 .pc-rfq-box .btn{width:100%;margin-bottom:12px;box-sizing:border-box}
 .pc-rfq-box .mail{font-family:var(--font-en);font-size:15px;color:var(--deep-blue);user-select:all}
 @media (max-width:960px){.pc-rfq{grid-template-columns:1fr;gap:32px}}
+.pc-bq{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.pc-bq article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 26px}
+.pc-bq .n{font-family:var(--font-en);font-weight:600;color:var(--brand-purple);font-size:15px}
+.pc-bq h3{font-size:18.5px;line-height:1.5;margin:8px 0 12px;color:var(--deep-blue)}
+.pc-bq p{margin:0 0 10px;font-size:15px;line-height:1.85;color:var(--ink-soft)}
+.pc-bq article.ask{background:var(--soft);border-color:var(--purple-30);display:flex;flex-direction:column;justify-content:center}
+.pc-bq article.ask h3{color:var(--ink)}
+.pc-bq article.ask .btn{margin-top:10px}
+@media (max-width:960px){.pc-bq{grid-template-columns:1fr}}
 /* stats */
 .pc-stats{padding:0!important;background:#fff;border-bottom:1px solid var(--line)}
 .pc-stats ul{list-style:none;margin:0 auto;padding:40px 24px;max-width:var(--container);display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
@@ -561,6 +570,36 @@
     <li><b>20+<small>國家</small></b><span>產品透過貿易商供應的市場</span></li>
     <li><b>ISO<small>22000</small></b><span>食品安全管理系統</span></li>
   </ul>
+</section>
+
+<!-- 2b BUYER QUESTIONS（採購最常問的五件事） -->
+<section id="buyer-faq">
+  <div class="wrap">
+    <div class="pc-center">
+      <p class="pc-over">For Buyers</p>
+      <h2 class="pc-h2">採購最常問的五件事</h2>
+      <p class="pc-lead">每個專案的條件都不一樣。這是我們最常被問到的問題，以及薪鼎的做法。</p>
+    </div>
+    <div class="pc-bq">
+      <article><span class="n">01</span><h3>怎麼合作？方便嗎？外銷符合規定嗎？</h3>
+        <p>只要告訴我們產品、用量與需求，從結構設計、打樣、開模到量產出貨，都由薪鼎一個窗口負責。已經有設計的，我們在原設計上優化；還沒有的，我們從頭規劃。</p>
+        <p>薪鼎通過 ISO 22000、HACCP，也是 Sedex 會員並完成 SMETA 社會責任稽核，這是許多國際買家要求供應商提供的稽核。產品已透過貿易商供應 20 多個國家，目標市場需要的文件可依專案提供。</p></article>
+      <article><span class="n">02</span><h3>模具費多少？一年能做多少量？</h3>
+        <p>我們依你的用量配置不同機台：從 8 萬個起的中量專案，到百萬級的全自動量產都能安排。量少的專案，模具投資也相對精簡。</p>
+        <p>確認需求後，我們會依你的年用量，算出模具攤提後的總成本。</p></article>
+      <article><span class="n">03</span><h3>環保材質能做嗎？再生 PET、CPET 呢？</h3>
+        <p>PET、PP、OPS 是我們長年量產的熟練材質；環保材質與食品級再生料可以配合。</p>
+        <p>CPET 等特殊材料，歡迎提出需求，我們依食品接觸規定與製程條件評估。</p></article>
+      <article><span class="n">04</span><h3>食品法規與衛生怎麼把關？</h3>
+        <p>我們做的是盒子，但用食品業的標準在做。ISO 22000、HACCP 食品安全管理，從原料、生產環境到成品檢驗都有規範，並有批次追溯。</p></article>
+      <article><span class="n">05</span><h3>要可堆疊、防漏、防霧、好扣，能優化設計嗎？費用怎麼算？</h3>
+        <p>可以。已有盒型的，我們針對這些需求優化結構；沒有的，就重新設計。</p>
+        <p>設計與打樣的費用，會一併計入模具費報價。</p></article>
+      <article class="ask"><h3>你的條件不一樣？</h3><p>告訴我們產品與年用量，我們直接幫你評估。</p>
+        <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E6%B3%A1%E6%AE%BC" target="_blank" rel="noopener">LINE 洽詢客製量產</a>
+        <a class="btn btn--ghost" href="#rfq">看詢價需要的資料</a></article>
+    </div>
+  </div>
 </section>
 
 <!-- 3 VERIFY FIRST -->
