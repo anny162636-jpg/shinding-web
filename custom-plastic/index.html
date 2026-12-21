@@ -409,6 +409,9 @@
 .pc-hero3 .en{font-family:var(--font-en);color:#fff;opacity:.9;font-size:clamp(15px,1.4vw,19px);font-weight:500;letter-spacing:.04em;margin:0 0 20px}
 .pc-hero3 .sub{font-size:17px;line-height:1.9;color:rgba(255,255,255,.86);max-width:32em;margin:0}
 .pc-hero3 .btn--ghost{color:#fff;border-color:#fff}.pc-hero3 .btn--ghost:hover{background:#fff;color:var(--deep-blue)}
+.pc-hero3 .hero-certs-v{position:absolute;z-index:3;right:max(24px,calc((100vw - var(--container))/2 + 24px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;background:rgba(255,255,255,.95);border-radius:20px;padding:18px 16px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.pc-hero3 .hero-certs-v img{display:block;width:auto;max-width:120px;height:auto;max-height:64px;object-fit:contain}
+@media (max-width:960px){.pc-hero3 .hero-certs-v{top:16px;right:16px;transform:none;flex-direction:row;padding:8px 10px;gap:8px}.pc-hero3 .hero-certs-v img{max-height:30px;max-width:64px}}
 .pc-stats3{padding:0!important;background:#fff;border-bottom:1px solid var(--line)}
 .pc-stats3 ul{list-style:none;margin:0 auto;padding:44px 24px;max-width:var(--container);display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .pc-stats3 li{border-left:3px solid var(--brand-purple);padding-left:18px}
@@ -606,6 +609,12 @@
 <!-- 1 HERO（照搬示意版 v3 實際呈現：滿版設備照、無漸層遮罩、無認證標章） -->
 <section class="pc-hero3" aria-label="塑膠客製">
   <img class="bg" src="/assets/img/about/line.webp" alt="薪鼎熱成型設備局部" fetchpriority="high">
+  <div class="hero-certs-v" aria-label="認證與稽核">
+    <img src="/assets/img/about/cert-01_ISO-22000-trim.webp" alt="ISO 22000">
+    <img src="/assets/img/about/cert-02_HACCP-trim.webp" alt="HACCP">
+    <img src="/assets/img/about/cert-03_SEDEX-trim.webp" alt="Sedex">
+    <img src="/assets/img/about/cert-04_SMETA-trim.webp" alt="SMETA">
+  </div>
   <div class="wrap">
     <p class="num">Custom Thermoformed Packaging・塑膠客製</p>
     <h1>從精密成型，<br>到規模化製造。</h1>
