@@ -721,10 +721,18 @@
 <!-- B 量產與模具策略（GPT 02） -->
 <section id="capacity">
   <div class="wrap">
-    <p class="pc-over">Production Planning</p>
+    <div class="pc-design-top">
+      <div>
+        <p class="pc-over">Production Planning</p>
     <h2 class="pc-h2">從數萬級訂單到百萬級採購需求，為您配置合適的量產方案。</h2>
     <p class="pc-lead">不同的採購規模，應有不同的生產策略。</p>
     <p class="pc-lead" style="margin-top:10px">薪鼎具備多元成型設備與模具開發能力，依產品尺寸、結構、預計採購量及自動化需求，評估合適的機台與模具配置。讓每一筆模具投資，不只是符合當前的訂單需求，更能兼顧未來的量產效率與長期採購成本。</p>
+      </div>
+      <figure class="pc-video">
+        <video src="/assets/video/about-export-v2.mp4" poster="/assets/video/about-export-v2-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="薪鼎廠區整櫃裝載出貨"></video>
+        <figcaption>薪鼎實拍・整櫃裝載出貨</figcaption>
+      </figure>
+    </div>
     <div class="pc-tier">
       <div><span class="lv">STAGE 01</span><h3>初期量產</h3><p>約 8–10 萬個起，依規格評估</p><p>合理規劃模具投入</p></div>
       <div><span class="lv">STAGE 02</span><h3>規模量產</h3><p>依訂量配置生產設備</p><p>優化量產效率</p></div>
@@ -907,7 +915,10 @@
 .pc .pc-hero3 .wrap{padding-top:40px;padding-bottom:40px}
 .pc .pc-hero3 h1{font-size:clamp(32px,3.8vw,52px)}
 .pc .pc-hero3 .num{color:#BFDcff}
-.pc .pc-hero3 .btn:not(.btn--ghost){background:var(--brand-purple);border-color:var(--brand-purple);color:#fff}
+.pc .pc-hero3 .btn:not(.btn--ghost){background:var(--brand-purple);border-color:var(--brand-purple);color:#fff;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.pc .pc-hero3 .btn:not(.btn--ghost):hover{background:var(--deep-purple);border-color:var(--deep-purple);transform:translateY(-2px);box-shadow:0 10px 24px rgba(56,38,83,.35)}
+.pc .pc-hero3 .btn--ghost{transition:background .25s,color .25s,transform .25s}
+.pc .pc-hero3 .btn--ghost:hover{transform:translateY(-2px)}
 .pc .hero-certs-row{display:flex;align-items:center;gap:22px;margin-top:30px;flex-wrap:wrap}
 .pc .hero-certs-row span{font-size:13px;color:rgba(255,255,255,.85);letter-spacing:.06em;padding-right:20px;border-right:1px solid rgba(255,255,255,.45)}
 .pc .hero-certs-row img{height:40px;width:auto;opacity:.95}
@@ -918,7 +929,7 @@
 .pc .pc-stats3 b small{color:var(--sky-500)}
 /* 區塊底色：白／淺藍交錯 */
 .pc .pc-soft,.pc #closure,.pc #process{background:var(--sky-50)}
-.pc .pc-over{display:inline-block;color:var(--sky-500);background:#fff;border:1px solid var(--sky-200);border-radius:9999px;padding:5px 14px;font-size:12px}
+.pc .pc-over{display:inline-block;color:var(--brand-purple);background:#fff;border:1px solid var(--purple-30);border-radius:9999px;padding:5px 14px;font-size:12px}
 .pc .pc-soft .pc-over{background:#fff}
 .pc .pc-h2{color:var(--deep-blue)}
 .pc .pc-blue .pc-h2{color:#fff}
@@ -926,9 +937,9 @@
 .pc .pc-opt div,.pc .pc-matlist div,.pc .pc-fs div,.pc .pc-path,.pc .pc-panel,.pc .pc-closure-list li,.pc .pc-rfq-box{border:1px solid var(--sky-100);box-shadow:var(--card-shadow);border-radius:20px}
 .pc .pc-closure-list li{border-left:4px solid var(--sky-500);border-radius:0 16px 16px 0}
 .pc .pc-opt b,.pc .pc-matlist b{color:var(--deep-blue)}
-.pc .pc-opt .ic{background:var(--sky-100);color:var(--sky-500)}
+.pc .pc-opt .ic{background:var(--purple-10);color:var(--brand-purple)}
 .pc .pc-opt div:hover{border-color:var(--sky-200);box-shadow:0 16px 36px rgba(59,130,207,.18)}
-.pc .pc-opt div:hover .ic{background:var(--brand-purple);color:#fff}
+.pc .pc-opt div:hover .ic{background:var(--purple-10);color:var(--brand-purple)}
 /* 量產三階段 */
 .pc .pc-tier{border:0;box-shadow:var(--card-shadow);border-radius:22px}
 .pc .pc-tier div{border-right-color:var(--sky-100)}
