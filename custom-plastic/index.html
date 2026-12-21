@@ -380,6 +380,16 @@
 .pc-tl4{grid-template-columns:repeat(4,1fr)!important}
 .pc-center-btns{justify-content:center}
 @media (max-width:960px){.pc-tl4{grid-template-columns:1fr!important}.pc-panel{padding:24px 18px}}
+.pc-rfq{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.pc-rfq ol{margin:24px 0 0;padding:0;list-style:none;counter-reset:r;display:grid;gap:10px}
+.pc-rfq ol li{counter-increment:r;display:flex;gap:14px;align-items:baseline;font-size:16px;color:#fff;line-height:1.7}
+.pc-rfq ol li::before{content:counter(r,decimal-leading-zero);font-family:var(--font-en);color:var(--accent-yellow);font-weight:600;font-size:14px}
+.pc-rfq-box{background:#fff;color:var(--ink);border-radius:20px;padding:32px}
+.pc-rfq-box h3{margin:0 0 6px;font-size:20px;color:var(--ink)}
+.pc-rfq-box p{margin:0 0 18px;font-size:14.5px;color:var(--ink-soft);line-height:1.7}
+.pc-rfq-box .btn{width:100%;margin-bottom:12px;box-sizing:border-box}
+.pc-rfq-box .mail{font-family:var(--font-en);font-size:15px;color:var(--deep-blue);user-select:all}
+@media (max-width:960px){.pc-rfq{grid-template-columns:1fr;gap:32px}}
 /* stats */
 .pc-stats{padding:0!important;background:#fff;border-bottom:1px solid var(--line)}
 .pc-stats ul{list-style:none;margin:0 auto;padding:40px 24px;max-width:var(--container);display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
@@ -897,6 +907,32 @@
       <div><b>紙＋塑膠</b><span>少數兩種都能生產的廠家</span></div>
       <div><b>每月一櫃</b><span>美國客戶連續 12 個月出貨經驗</span></div>
       <div><b>台灣製造</b><span>產品透過貿易商走進 20 多國</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 RFQ（取自示意版 v3，放在常見問題上方） -->
+<section id="rfq" class="pc-blue">
+  <div class="wrap pc-rfq">
+    <div>
+      <p class="pc-over">Request a Quote</p>
+      <h2 class="pc-h2">開始你的量產專案。</h2>
+      <p class="pc-lead">提供以下資料，我們能更快評估結構、材料與量產方案：</p>
+      <ol>
+        <li>產品與用途（冷藏、冷凍、加熱、陳列）</li>
+        <li>尺寸或圖面（有樣品更好）</li>
+        <li>預計年用量與叫貨頻率</li>
+        <li>目標市場與上市時間</li>
+        <li>包裝設備或運輸條件</li>
+      </ol>
+    </div>
+    <div class="pc-rfq-box">
+      <h3>選擇你方便的方式</h3>
+      <p>國內客戶建議用 LINE；國外採購或需要附圖面，請用 Email。也可以先從一份樣品開始。</p>
+      <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E6%B3%A1%E6%AE%BC" target="_blank" rel="noopener">LINE 洽詢客製量產</a>
+      <a class="btn btn--ghost" href="mailto:info@shinding.com?subject=%E5%AE%A2%E8%A3%BD%E9%87%8F%E7%94%A2%E8%A9%A2%E5%83%B9%20RFQ">Email 詢價（可附圖面）</a>
+      <a class="btn btn--ghost" href="https://line.me/R/oaMessage/@476tyayj/?%E6%A8%A3%E5%93%81%E7%94%B3%E8%AB%8B" target="_blank" rel="noopener">申請產品樣品</a>
+      <p style="margin:8px 0 0">Email：<span class="mail">info@shinding.com</span></p>
     </div>
   </div>
 </section>
