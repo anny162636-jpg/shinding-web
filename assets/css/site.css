@@ -1615,17 +1615,24 @@ html.lb-lock { overflow: hidden; }
 html { scroll-behavior: smooth; }
 
 /* 2026-12-22 全站收尾＝塑膠客製頁做法：詢價區深藍漸層色塊收尾、頁尾白底（紙類客製頁 .cp 不套用）；紫色只留 CTA 按鈕 */
-.page:not(:has(.cp)) .cta { background: linear-gradient(135deg, #123460 0%, var(--deep-blue) 45%, #2a68a8 100%); color: var(--white); border-top: 0; }
-.page:not(:has(.cp)) .cta .h2, .page:not(:has(.cp)) .cta p { color: var(--white); }
-.page:not(:has(.cp)) .cta .btn { background: var(--brand-purple); border-color: var(--brand-purple); color: var(--white); }
-.page:not(:has(.cp)) .cta .btn:hover { background: var(--purple-90); border-color: var(--purple-70); color: var(--white); transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(198,166,205,.35), 0 10px 28px rgba(146,72,152,.45); }
-.page:not(:has(.cp)) .cta .btn--ghost { background: transparent; border-color: var(--white); color: var(--white); }
-.page:not(:has(.cp)) .cta .btn--ghost:hover { background: var(--white); border-color: var(--white); color: var(--deep-blue); box-shadow: none; }
-.page:not(:has(.cp)) .footer { background: var(--white); color: var(--ink-soft); border-top: 1px solid var(--line); }
-.page:not(:has(.cp)) .footer h4 { color: var(--ink-strong); }
-.page:not(:has(.cp)) .footer a { color: var(--ink); }
-.page:not(:has(.cp)) .footer a:hover { color: var(--deep-blue); }
-.page:not(:has(.cp)) .footer .social a { color: var(--ink); border-color: var(--line); }
-.page:not(:has(.cp)) .footer .social a:hover { background: var(--deep-blue); border-color: var(--deep-blue); color: var(--white); }
-.page:not(:has(.cp)) .footer-bottom { background: none; border-top: 1px solid var(--line); }
-.page:not(:has(.cp)) .footer-bottom .wrap { color: var(--ink-soft); }
+body:not(:has(.cp)) .cta { background: linear-gradient(135deg, #123460 0%, var(--deep-blue) 45%, #2a68a8 100%); color: var(--white); border-top: 0; }
+body:not(:has(.cp)) .cta .h2, body:not(:has(.cp)) .cta p { color: var(--white); }
+body:not(:has(.cp)) .cta .btn { background: var(--brand-purple); border-color: var(--brand-purple); color: var(--white); }
+body:not(:has(.cp)) .cta .btn:hover { background: var(--purple-90); border-color: var(--purple-70); color: var(--white); transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(198,166,205,.35), 0 10px 28px rgba(146,72,152,.45); }
+body:not(:has(.cp)) .cta .btn--ghost { background: transparent; border-color: var(--white); color: var(--white); }
+body:not(:has(.cp)) .cta .btn--ghost:hover { background: var(--white); border-color: var(--white); color: var(--deep-blue); box-shadow: none; }
+body:not(:has(.cp)) .footer { background: var(--white); color: var(--ink-soft); border-top: 1px solid var(--line); }
+body:not(:has(.cp)) .footer h4 { color: var(--ink-strong); }
+body:not(:has(.cp)) .footer a { color: var(--ink); }
+body:not(:has(.cp)) .footer a:hover { color: var(--deep-blue); }
+body:not(:has(.cp)) .footer .social a { color: var(--ink); border-color: var(--line); }
+body:not(:has(.cp)) .footer .social a:hover { background: var(--deep-blue); border-color: var(--deep-blue); color: var(--white); }
+body:not(:has(.cp)) .footer-bottom { background: none; border-top: 1px solid var(--line); }
+body:not(:has(.cp)) .footer-bottom .wrap { color: var(--ink-soft); }
+
+/* 2026-12-22 全站底色一律白（紙類客製頁的米色、塑膠客製頁的淡藍不動）：首頁淡灰藍區塊、頁首淡紫、系列頁淡紫帶 → 白 */
+body .va { --va-tint: var(--white); }
+body .sd-vice { background: var(--white); }
+body:not(:has(.cp)) .pagehead { background: var(--white); border-bottom: 1px solid var(--line); }
+body .pc-band { background: var(--white); border: 1px solid var(--sky-100); box-shadow: var(--card-shadow-blue); }
+body:has(.va) .cta { margin-top: clamp(56px, 7vw, 96px); }
