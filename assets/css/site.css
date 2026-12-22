@@ -18,6 +18,10 @@
   --deep-purple: #382653;
   --deep-blue: #1e4d81;
   --plastic-blue: #083b74;
+  /* 工業藍系統（2026-12-22 由塑膠客製頁收進 VI） */
+  --sky-50: #f3f8fd; --sky-100: #e4f0fb; --sky-200: #c8def5; --sky-500: #3b82cf;
+  --sky-on-dark: #cfe4ff; --navy-shade: #0c2446;
+  --card-shadow-blue: 0 10px 28px rgba(30,77,129,.08);
   --accent-yellow: #ffe566;
   --ink: #3e3a39;
   --ink-soft: #6b6665;
