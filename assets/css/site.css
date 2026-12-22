@@ -1613,10 +1613,3 @@ html.lb-lock { overflow: hidden; }
 /* 2026-12-19 一頁式行銷頁：選單錨點跳段時避開固定頁首 */
 .section[id], .cta[id] { scroll-margin-top: 96px; }
 html { scroll-behavior: smooth; }
-
-/* 2026-12-22 選單淡色框改工業藍（紫色只留重點：左側色條、文字、箭頭、CTA） */
-.mega-tab:hover { background: var(--sky-50); }
-.mega-tab[aria-selected="true"] { background: var(--sky-100); }
-.mega-empty { background: var(--sky-50); }
-.subnav a:hover { background: var(--sky-50); }
-.contact-panel a:hover { background: var(--sky-50); }
