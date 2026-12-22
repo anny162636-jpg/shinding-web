@@ -866,9 +866,16 @@
     </div>
   </div>
 </section>
-<style>.pc .pc-end .pc-end-sub{max-width:none}
+<style>.pc .pc-moldbank img{filter:brightness(1.07) saturate(.92) contrast(1.02)}
+.pc .pc-moldbank figcaption{min-width:0!important;z-index:2;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%);padding:26px 46px 24px!important;align-items:center!important;justify-content:center!important;text-align:center;background:#fff!important;border-radius:22px;box-shadow:0 22px 54px rgba(12,36,70,.22);color:var(--ink)!important}
+.pc .pc-moldbank figcaption::before{content:"MOLD LIBRARY";display:block;font:600 12px var(--font-en);letter-spacing:.32em;color:var(--sky-500);margin-bottom:10px}
+.pc .pc-moldbank figcaption b{color:var(--deep-blue)!important;text-shadow:none!important;font-size:clamp(56px,6.4vw,84px)!important;line-height:1;letter-spacing:-.02em}
+.pc .pc-moldbank figcaption b small{color:var(--sky-500)!important;font-size:.3em!important;margin-left:4px}
+.pc .pc-moldbank figcaption span{color:var(--ink)!important;text-shadow:none!important;opacity:1;font-size:15px!important;letter-spacing:.08em;padding-top:12px;margin-top:14px;border-top:1px solid var(--sky-200);display:block}
+@media (max-width:640px){.pc .pc-moldbank figcaption{padding:14px 22px!important}.pc .pc-moldbank figcaption::before{font-size:9px;letter-spacing:.18em;white-space:nowrap;margin-bottom:4px}.pc .pc-moldbank figcaption span{white-space:nowrap}.pc .pc-moldbank figcaption b{font-size:40px!important}.pc .pc-moldbank figcaption span{font-size:12.5px!important;padding-top:8px;margin-top:8px}}
+.pc .pc-end .pc-end-sub{max-width:none}
 .pc .pc-end .pc-end-sub span{display:block}
-.pc .pc-end .btn.btn--on-dark{background:#fff;border-color:#fff;color:var(--brand-purple);font-weight:700}
+.pc .pc-end .btn.btn--on-dark{background:var(--purple-90);border:1.5px solid rgba(255,255,255,.6);color:#fff;font-weight:700}
 .pc .pc-end .btn.btn--on-dark:hover{background:var(--brand-purple);border-color:var(--brand-purple);color:#fff;transform:translateY(-2px);box-shadow:0 0 0 4px rgba(198,166,205,.35),0 10px 28px rgba(146,72,152,.45)}
 </style>
 <dialog class="pc-mail" id="pcMail" aria-labelledby="pcMailH">
