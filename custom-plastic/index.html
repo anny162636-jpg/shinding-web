@@ -618,7 +618,7 @@
 
 <!-- 1 HERO（照搬示意版 v3 實際呈現：滿版設備照、無漸層遮罩、無認證標章） -->
 <section class="pc-hero3" aria-label="塑膠客製">
-  <img class="bg" src="/assets/img/plastic/pc-hero-still.webp" alt="熱成型機上的透明食品盒" fetchpriority="high" style="object-position:70% 60%"><div class="pc-hero-tone" aria-hidden="true"></div>
+  <video class="bg" src="/assets/video/pc-forming.mp4" poster="/assets/video/pc-forming-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" style="transform:scaleX(-1)"></video><div class="pc-hero-tone" aria-hidden="true"></div>
   
   <div class="wrap">
     <p class="num">Custom Thermoformed Packaging・塑膠客製</p>
@@ -690,10 +690,7 @@
     <p class="pc-lead">不同的採購規模，應有不同的生產策略。</p>
     <p class="pc-lead" style="margin-top:10px">薪鼎具備多元成型設備與模具開發能力，依產品尺寸、結構、預計採購量及自動化需求，評估合適的機台與模具配置。讓每一筆模具投資，不只是符合當前的訂單需求，更能兼顧未來的量產效率與長期採購成本。</p>
       </div>
-      <figure class="pc-video">
-        <video src="/assets/video/pc-forming.mp4" poster="/assets/video/pc-forming-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="熱成型機連續成型透明盒"></video>
-        <figcaption>熱成型量產</figcaption>
-      </figure>
+      <div class="pc-shipmedia"><figure class="ship"><img src="/assets/img/plastic/pc-ship.webp" alt="貨櫃輪出海運送" loading="lazy"><figcaption>出口交付・海運</figcaption></figure></div>
     </div>
     <div class="pc-tier">
       <div><span class="lv">STAGE 01</span><h3>初期量產</h3><p>約 8–10 萬個起，依規格評估</p><p>合理規劃模具投入</p></div>
@@ -993,6 +990,15 @@
 .pc-hero3 > video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pc .pc-hero-tone{position:absolute;inset:0;z-index:1;background:#1e4d81;mix-blend-mode:color;pointer-events:none}
 .pc .pc-hero3::before{background:linear-gradient(90deg,rgba(12,36,70,.88) 0%,rgba(18,52,96,.78) 30%,rgba(30,77,129,.45) 55%,rgba(30,77,129,0) 82%)!important}
+.pc .pc-shipmedia{position:relative}
+.pc .pc-shipmedia figure{margin:0;position:relative;overflow:hidden;border-radius:24px}
+.pc .pc-shipmedia .ship{aspect-ratio:3/2;box-shadow:0 24px 60px rgba(30,77,129,.18)}
+.pc .pc-shipmedia .ship img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .pc-shipmedia .inset{position:absolute;left:0;bottom:0;width:46%;aspect-ratio:16/10;border:5px solid #fff;border-radius:18px;box-shadow:0 16px 36px rgba(18,52,96,.28)}
+.pc .pc-shipmedia .inset video{width:100%;height:100%;object-fit:cover;display:block}
+.pc .pc-shipmedia figcaption{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.92);color:var(--deep-blue);font-size:12px;padding:4px 10px;border-radius:9999px}
+.pc .pc-shipmedia .inset figcaption{right:auto;left:8px;bottom:8px;font-size:11px}
+@media(max-width:600px){.pc .pc-shipmedia{padding:0 0 30px 20px}.pc .pc-shipmedia .inset{width:52%}}
 </style>
 </main>
 <footer class="footer">
