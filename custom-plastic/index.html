@@ -618,13 +618,12 @@
 
 <!-- 1 HERO（照搬示意版 v3 實際呈現：滿版設備照、無漸層遮罩、無認證標章） -->
 <section class="pc-hero3" aria-label="塑膠客製">
-  <video class="bg" src="/assets/video/pc-forming.mp4" poster="/assets/video/pc-forming-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" style="transform:scaleX(-1)"></video><div class="pc-hero-tone" aria-hidden="true"></div>
+  <video class="bg" id="pcHeroVid" src="/assets/video/pc-hero.mp4" poster="/assets/video/pc-hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" style="transform:scaleX(-1)"></video><img class="bg" id="pcHeroImg" src="/assets/img/plastic/pc-hero-still.webp" alt="" hidden style="object-position:70% 60%"><script>if(/[?&]hero=img/.test(location.search)){var v=document.getElementById("pcHeroVid");v.remove();document.getElementById("pcHeroImg").hidden=false;}</script><div class="pc-hero-tone" aria-hidden="true"></div>
   
   <div class="wrap">
     <p class="num">Custom Thermoformed Packaging・塑膠客製</p>
     <h1>從精密成型，<br>到規模化製造。</h1>
-    <p class="en">Precision Engineering. Manufacturing at Scale.</p>
-    <p class="sub">深耕食品包裝製造 31 年，薪鼎整合自主工程設計、精密模具開發、熱成型技術、紙塑包裝與出口交付，為食品企業打造具長期成本效益的包裝方案。</p>
+        <p class="sub">深耕食品包裝製造 31 年，薪鼎整合自主工程設計、精密模具開發、熱成型技術、紙塑包裝與出口交付，為食品企業打造具長期成本效益的包裝方案。</p>
     <div class="pc-btns">
       <a class="btn" href="#rfq">洽詢客製量產專案</a>
       <a class="btn btn--ghost" href="#design">探索製造能力</a>
@@ -749,7 +748,7 @@
       <p class="pc-lead" style="margin-top:10px">針對國內與海外市場的不同需求，我們將食品安全、包裝規格及交貨條件納入開發規劃，協助您減少跨廠協調的時間與成本。</p>
     </div>
     <ol class="pc-story pc-flow8">
-      <li><figure class="real compimg" style="aspect-ratio:4/3"><img src="/assets/img/_ref/ep-measure.jpg" alt="競品參考圖" loading="lazy"><figcaption class="comptag">競品圖：EasyPak 卡尺＋工程圖（待換：與客戶確認需求：樣品、尺寸、圖面）</figcaption></figure><p><span class="n">01</span><b>需求確認</b></p></li>
+      <li><figure><img src="/assets/img/plastic/pc-discovery-temp.webp" alt="與客戶確認包裝需求" loading="lazy"></figure><p><span class="n">01</span><b>需求確認</b></p></li>
       <li><figure><video src="/assets/video/pc-cad.mp4" poster="/assets/video/pc-cad-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="設計師以 CAD 繪製盒型圖面"></video><span class="real-tag">薪鼎實拍</span></figure><p><span class="n">02</span><b>結構設計</b></p></li>
       <li><figure><video src="/assets/video/pc-3d.mp4" poster="/assets/video/pc-3d-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="3D 模擬盒型結構"></video><span class="real-tag">薪鼎實拍</span></figure><p><span class="n">03</span><b>3D 模擬</b></p></li>
       <li><figure><img src="/assets/img/plastic/pc-test-temp.webp" alt="樣品測試：找出問題、修到合格" loading="lazy"></figure><p><span class="n">04</span><b>樣品驗證</b></p></li>
@@ -1008,6 +1007,9 @@
 .pc .pc-fs ul.wide li{flex:1 1 0;min-width:0}
 .pc .pc-fs ul.wide img{height:auto;max-height:34px;width:100%;object-fit:contain;object-position:left center}
 .pc .pc-fs .fs-cap{margin:14px 0 0;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.pc .pc-hero3 .sub{max-width:40em;font-size:16.5px}
+@media(max-width:960px){.pc .pc-hero3 .sub{max-width:none}}
+.pc .pc-hero3 h1{margin-bottom:18px}
 </style>
 </main>
 <footer class="footer">
