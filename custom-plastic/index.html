@@ -783,9 +783,9 @@
         <ol class="pc-tl pc-tl4 pc-tl5">
           <li><span class="dot">01</span><b>選定盒型</b><span>從 115 款公版塑膠產品中挑選接近的盒型，可先申請樣品確認。</span></li>
           <li><span class="dot">02</span><b>確認修改</b><span>調整尺寸，或在盒上加入你的 Logo。</span></li>
-          <li class="key"><span class="dot">03</span><b>打樣確認 <span class="tbc">待確認</span></b><span>確認尺寸、嵌合與外觀都符合需求。</span></li>
+          <li class="key"><span class="dot">03</span><b>打樣確認</b><span>確認尺寸、嵌合與外觀都符合需求，才進入開模。</span></li>
           <li><span class="dot">04</span><b>製作模具</b><span>依確認後的樣品，製作或調整模具。</span></li>
-          <li><span class="dot">05</span><b>量產 <span class="tbc">待確認</span></b><span>試產確認後量產，量產前提供書面交貨排程。</span></li>
+          <li><span class="dot">05</span><b>首批確認與量產</b><span>試產首批由你確認後才放量；量產前提供書面交貨排程。</span></li>
         </ol>
         <div class="pc-btns pc-center-btns">
           <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%81%9A%E5%A1%91%E8%86%A0%E5%AE%A2%E8%A3%BD%E5%8C%96%EF%BC%8C%E6%83%B3%E8%AB%AE%E8%A9%A2%E7%94%A8%E7%8F%BE%E6%9C%89%E6%A8%A1%E5%85%B7%E8%AA%BF%E6%95%B4%E3%80%82" target="_blank" rel="noopener">LINE 諮詢模具調整</a>
@@ -799,7 +799,7 @@
       <li><span class="dot">02</span><b>結構與材質</b><span>3D 設計盒型，建議 PET、PP 或 BOPS。</span></li>
       <li class="key"><span class="dot">03</span><b>打樣確認</b><span>確認尺寸、嵌合與外觀都符合需求，才進入開模。</span></li>
       <li><span class="dot">04</span><b>開模</b><span>自主模具設計、專業 CNC 精密加工，模具歸你。</span></li>
-      <li><span class="dot">05</span><b>首批確認與量產 <span class="tbc">待確認</span></b><span>試產首批由你確認後才放量；量產前提供書面交貨排程。</span></li>
+      <li><span class="dot">05</span><b>首批確認與量產</b><span>試產首批由你確認後才放量；量產前提供書面交貨排程。</span></li>
     </ol>
         
         <div class="pc-btns pc-center-btns">
@@ -830,7 +830,7 @@
       <h3>選擇你方便的方式</h3>
       <p>國內客戶建議用 LINE；國外採購或需要附圖面，請用 Email。也可以先從一份樣品開始。</p>
       <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E6%B3%A1%E6%AE%BC" target="_blank" rel="noopener">LINE 洽詢客製量產</a>
-      <a class="btn btn--ghost" href="mailto:info@shinding.com?subject=%E5%AE%A2%E8%A3%BD%E9%87%8F%E7%94%A2%E8%A9%A2%E5%83%B9%20RFQ">Email 詢價（可附圖面）</a>
+      <button type="button" class="btn btn--ghost" id="pcMailBtn">Email 詢價（可附圖面）</button>
       <a class="btn btn--ghost" href="https://line.me/R/oaMessage/@476tyayj/?%E6%A8%A3%E5%93%81%E7%94%B3%E8%AB%8B" target="_blank" rel="noopener">申請產品樣品</a>
       <p style="margin:8px 0 0">Email：<span class="mail">info@shinding.com</span></p>
     </div>
@@ -866,6 +866,40 @@
     </div>
   </div>
 </section>
+<dialog class="pc-mail" id="pcMail" aria-labelledby="pcMailH">
+  <h3 id="pcMailH">用 Email 詢價</h3>
+  <p>把產品、尺寸、年用量與圖面寄到下面的信箱，業務會回覆你。</p>
+  <div class="pc-mail-addr"><span>info@shinding.com</span><button type="button" id="pcMailCopy">複製信箱</button></div>
+  <div class="pc-mail-go">
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@shinding.com&su=%E5%AE%A2%E8%A3%BD%E9%87%8F%E7%94%A2%E8%A9%A2%E5%83%B9%20RFQ" target="_blank" rel="noopener">用 Gmail 寫信</a>
+    <a href="https://outlook.office.com/mail/deeplink/compose?to=info@shinding.com&subject=%E5%AE%A2%E8%A3%BD%E9%87%8F%E7%94%A2%E8%A9%A2%E5%83%B9%20RFQ" target="_blank" rel="noopener">用 Outlook 寫信</a>
+    <a href="mailto:info@shinding.com?subject=%E5%AE%A2%E8%A3%BD%E9%87%8F%E7%94%A2%E8%A9%A2%E5%83%B9%20RFQ">用電腦的郵件程式</a>
+  </div>
+  <button type="button" class="pc-mail-close" id="pcMailClose">關閉</button>
+</dialog>
+<style>
+.pc-mail{border:0;border-radius:24px;padding:32px 28px 24px;width:min(420px,calc(100vw - 32px));text-align:center;box-shadow:0 24px 60px rgba(12,36,70,.3)}
+.pc-mail::backdrop{background:rgba(12,36,70,.45)}
+.pc-mail h3{margin:0 0 8px;font-size:20px;color:var(--deep-blue)}
+.pc-mail p{margin:0 0 18px;font-size:14.5px;line-height:1.7;color:var(--ink-soft)}
+.pc-mail-addr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 16px;border:1px solid var(--sky-100);border-radius:14px;background:var(--sky-50);font-family:var(--font-en);font-size:16px;color:var(--deep-blue)}
+.pc-mail-addr span{user-select:all}
+.pc-mail-addr button{border:0;border-radius:999px;padding:8px 16px;background:var(--brand-purple);color:#fff;font:600 14px var(--font-zh);cursor:pointer}
+.pc-mail-go{display:grid;gap:8px;margin-top:14px}
+.pc-mail-go a{display:block;padding:11px;border:1.5px solid var(--deep-blue);border-radius:999px;color:var(--deep-blue);font-weight:600;text-decoration:none}
+.pc-mail-go a:hover{background:var(--deep-blue);color:#fff}
+.pc-mail-close{margin-top:14px;border:0;background:none;color:var(--ink-soft);font:500 14px var(--font-zh);cursor:pointer}
+</style>
+<script>
+(function(){var d=document.getElementById('pcMail'),b=document.getElementById('pcMailBtn');if(!d||!b)return;
+b.addEventListener('click',function(){d.showModal?d.showModal():d.setAttribute('open','')});
+document.getElementById('pcMailClose').addEventListener('click',function(){d.close?d.close():d.removeAttribute('open')});
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+var cp=document.getElementById('pcMailCopy');cp.addEventListener('click',function(){var t='info@shinding.com',done=function(){cp.textContent='已複製';setTimeout(function(){cp.textContent='複製信箱'},1800)};
+if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){});else{var r=document.createRange();r.selectNodeContents(d.querySelector('.pc-mail-addr span'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy');done()}});
+})();
+</script>
+
 
 </div>
 <style>
