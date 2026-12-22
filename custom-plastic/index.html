@@ -618,7 +618,7 @@
 
 <!-- 1 HERO（照搬示意版 v3 實際呈現：滿版設備照、無漸層遮罩、無認證標章） -->
 <section class="pc-hero3" aria-label="塑膠客製">
-  <img class="bg" src="/assets/img/about/line.webp" alt="薪鼎熱成型設備局部" fetchpriority="high">
+  <video class="bg" src="/assets/video/pc-hero.mp4" poster="/assets/video/pc-hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="pc-hero-tone" aria-hidden="true"></div>
   
   <div class="wrap">
     <p class="num">Custom Thermoformed Packaging・塑膠客製</p>
@@ -990,6 +990,8 @@
 .pc #certs .pc-certrow .pc-certlink{margin-top:14px}
 .pc #certs .pc-building{min-height:0}
 @media(max-width:960px){.pc .pc-certdocs{grid-template-columns:1fr}}
+.pc-hero3 > video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc .pc-hero-tone{position:absolute;inset:0;z-index:1;background:#1e4d81;mix-blend-mode:color;pointer-events:none}
 </style>
 </main>
 <footer class="footer">
