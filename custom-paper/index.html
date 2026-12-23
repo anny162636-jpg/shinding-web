@@ -403,6 +403,32 @@
  .cp-swap{grid-template-columns:1fr;gap:12px}.cp-swap .arw{transform:rotate(90deg);justify-self:center}
  .cp-cmp-wrap{overflow-x:auto}.cp-cmp{min-width:560px}
 }
+.cp-steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:none}
+.cp-steps li{position:relative;padding:28px 26px 26px;border-radius:18px;background:var(--white);border:1px solid var(--line)}
+.cp-steps .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand-purple);color:#fff;font:600 15px var(--font-en)}
+.cp-steps h3{font-size:19px;margin:14px 0 8px}
+.cp-steps p{margin:0;font-size:15px;line-height:1.8;color:var(--ink-soft)}
+.cp-steps .tip{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--cp-soft);font-size:14px;color:var(--ink)}
+.cp-steps-sub{margin:28px 0 0;font-size:16px;color:var(--ink-soft)}
+.cp-prep{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;margin-top:56px;align-items:start}
+.cp-prep-box{padding:32px;border-radius:20px;background:var(--white);border:1px solid var(--line)}
+.cp-prep h3{font-size:22px;margin:0 0 10px}
+.cp-prep-box>p{margin:0 0 18px;font-size:15px;line-height:1.8;color:var(--ink-soft)}
+.cp-check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.cp-check li{position:relative;padding-left:26px;font-size:15px;line-height:1.6}
+.cp-check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;height:16px;border-radius:50%;background:var(--brand-purple) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.5L12 5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.cp-note{margin-top:22px;padding:18px 20px;border-radius:14px;background:var(--cp-soft)}
+.cp-note b{display:block;margin-bottom:6px;color:var(--deep-blue)}
+.cp-note p{margin:0 0 8px;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.cp-note p:last-child{margin:0}
+.cp-prep-box .btn{margin-top:20px}
+.cp-fit-head p{margin:0 0 18px;font-size:15px;color:var(--ink-soft)}
+.cp-fit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cp-fit li{padding:20px;border-radius:16px;background:var(--white);border:1px solid var(--line)}
+.cp-fit b{display:block;font-size:16px;margin-bottom:4px;color:var(--ink)}
+.cp-fit span{font-size:14px;line-height:1.7;color:var(--ink-soft)}
+@media (max-width:900px){.cp-steps,.cp-prep{grid-template-columns:1fr}}
+@media (max-width:560px){.cp-check,.cp-fit{grid-template-columns:1fr}}
 </style>
 <div class="cp">
 
@@ -532,6 +558,49 @@
       <a class="cp-work" href="/cases/bibi.html"><div class="im"><img src="/cases/covers/bibi.webp" alt="炸雞外帶盒，從盒型開始設計" loading="lazy"></div><p class="t">全客製</p><h3>炸雞外帶盒，從盒型開始設計</h3><p>平放盒與手提盒大小兩款，重新設計盒型結構。</p></a>
     </div>
     <p style="margin-top:36px"><a class="btn btn--ghost" href="/cases/">看全部客製作品案例</a></p>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <p class="cp-over">HOW IT WORKS</p>
+    <h2 class="cp-h2">想開發客製化包裝，但不知道要先準備什麼？</h2>
+    <p class="cp-lead">薪鼎協助食品、烘焙、伴手禮與品牌客戶，從產品照片、尺寸確認、材質建議、打樣試產到量產出貨，一步一步完成包裝開發。即使資料還不完整，也可以先提供產品照片讓我們初步評估。</p>
+    <p class="cp-steps-sub"><b>6 步驟完成包裝開發</b>　你只需要告訴我們需求，其他的我們協助你一步一步確認</p>
+    <ol class="cp-steps">
+      <li><span class="n">01</span><h3>提供需求</h3><p>傳送產品照片與大概的用途說明，告訴我們你的產品是什麼、怎麼使用，讓我們了解你的包裝目標。</p><p class="tip">就算資料不完整也沒關係，先傳照片就可以開始！</p></li>
+      <li><span class="n">02</span><h3>確認尺寸與用途</h3><p>業務與你確認產品實際尺寸（長寬高）、包裝用途、是否接觸食品、是否需要透明展示等關鍵細節。</p></li>
+      <li><span class="n">03</span><h3>材質與結構建議</h3><p>依照產品特性與需求，提供適合的材質（BOPS/PET/PP/紙盒等）與包裝結構建議，說明各方案的優缺點。</p></li>
+      <li><span class="n">04</span><h3>打樣 / 試產</h3><p>製作實體樣品供你確認尺寸、材質手感、結構與整體效果。確認無誤後才進入量產，避免大量生產後發現問題。</p></li>
+      <li><span class="n">05</span><h3>報價與交期確認</h3><p>確認量產數量、單價、付款方式與預計交期。報價確認後即可安排生產排程。</p></li>
+      <li><span class="n">06</span><h3>量產與出貨</h3><p>安排批量生產，完成後出貨。長期合作客戶可建立規格記錄，方便後續回購與新品開發。</p></li>
+    </ol>
+    <div class="cp-prep">
+      <div class="cp-prep-box">
+        <h3>詢價前可以準備的資料</h3>
+        <p>以下資料能幫助我們更快速給你精準的包裝建議。但如果沒有也沒關係，先開口問就對了。</p>
+        <ul class="cp-check">
+          <li>產品照片（實物照或參考圖）</li><li>產品長寬高尺寸（大約即可）</li>
+          <li>預計包裝數量</li><li>使用用途（食品/禮品/外帶等）</li>
+          <li>是否接觸食品</li><li>是否需要透明展示效果</li>
+          <li>是否已有設計稿</li><li>預計需要的時間</li>
+          <li>參考包裝圖片（如有）</li>
+        </ul>
+        <div class="cp-note"><b>沒有完整資料也可以詢問</b><p>如果你還不確定尺寸、材質或盒型，也可以先提供產品照片與大概需求，我們會協助初步評估。</p><p>很多客人卡在「不知道該怎麼問」，但其實只要告訴我們你的產品是什麼、想要什麼效果，我們就可以開始幫你規劃。</p></div>
+        <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener">傳照片給我們</a>
+      </div>
+      <div>
+        <div class="cp-fit-head"><h3>哪些情況適合客製化包裝？</h3><p>有以下需求的客戶，我們都可以配合</p></div>
+        <ul class="cp-fit">
+          <li><b>現有公版尺寸不合</b><span>產品特殊尺寸，一般公版無法使用</span></li>
+          <li><b>想提升品牌形象</b><span>希望包裝有品牌識別，提升產品質感</span></li>
+          <li><b>需要大量穩定供貨</b><span>長期固定規格、穩定供應的 B2B 客戶</span></li>
+          <li><b>需要特殊固定方式</b><span>產品需要特定內部結構固定位置</span></li>
+          <li><b>想降低破損問題</b><span>現有包裝在運送過程容易破損</span></li>
+          <li><b>想整合塑膠與紙盒</b><span>需要一站式整合多種包裝類型</span></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
