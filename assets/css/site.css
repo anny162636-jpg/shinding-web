@@ -1647,3 +1647,10 @@ body:has(.va) .cta { margin-top: clamp(56px, 7vw, 96px); }
    白底照片用 multiply 吃進底色；黑底塑膠照片暫不處理，等原圖。 */
 .mega-thumb--sq { background: color-mix(in srgb, var(--ink) 5%, var(--white)); border-color: transparent; }
 .mega-thumb--sq img { mix-blend-mode: multiply; }
+
+/* 2026-12-23 產品內頁：主圖、縮圖列、內襯連結也改成同一個淡灰底（白底照片 multiply 吃進底色） */
+.op-main { background: color-mix(in srgb, var(--ink) 5%, var(--white)); border-radius: 8px; overflow: hidden; }
+.op-main img { mix-blend-mode: multiply; }
+.op-thumb, .op-ins a { background: color-mix(in srgb, var(--ink) 5%, var(--white)); }
+.op-ins a { border-color: transparent; }
+.op-thumb img, .op-ins img { mix-blend-mode: multiply; }
