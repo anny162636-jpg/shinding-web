@@ -1642,3 +1642,8 @@ body:has(.va) .cta { margin-top: clamp(56px, 7vw, 96px); }
 .subnav .sub-feature > a { padding-block: 14px; font-weight: 700; color: var(--deep-blue); }
 .subnav .sub-feature + li { border-top: 1px solid var(--line); }
 .subnav li:not(.sub-feature) > a:has(.sub-desc) { font-weight: 600; }
+
+/* 2026-12-23 選單系列封面（方形縮圖）改成和商品列表卡同一個淡灰底：
+   白底照片用 multiply 吃進底色；黑底塑膠照片暫不處理，等原圖。 */
+.mega-thumb--sq { background: color-mix(in srgb, var(--ink) 5%, var(--white)); border-color: transparent; }
+.mega-thumb--sq img { mix-blend-mode: multiply; }
