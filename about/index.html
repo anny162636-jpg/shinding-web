@@ -940,6 +940,15 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
 .tb-docs { max-width: 760px; gap: 36px; margin-top: 88px; }
 .tb-doc, .tb-docs li:nth-child(even) .tb-doc { transform: none; }
 .tb-docs li:hover .tb-doc { transform: translateY(-6px); }
+/* 2026-12-23 產業區改 B：橫向小卡 3×2（小方圖＋文字），避免大圖露出 AI 假感 */
+.tb-ind-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.tb-ind2 { display: flex; gap: 16px; align-items: center; padding: 14px; border: 1px solid var(--sky-100); border-radius: 16px; background: var(--white); box-shadow: var(--card-shadow-blue); transition: transform .25s, box-shadow .25s; }
+.tb-ind2:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(59,130,207,.16); }
+.tb-ind2 img { width: 96px; height: 96px; border-radius: 12px; object-fit: cover; flex: none; }
+.tb-ind2 b { display: block; font-size: 17px; margin-bottom: 4px; color: var(--ink-strong); }
+.tb-ind2 span { font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 960px) { .tb-ind-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .tb-ind-list { grid-template-columns: 1fr; } .tb-ind2 img { width: 80px; height: 80px; } }
 </style>
 <div class="tb">
 
@@ -997,7 +1006,7 @@ a.tb-card--blue, a.tb-card--photo { color: var(--white); }
     <div class="tb-wrap">
       <span class="tb-pill">WHO WE SERVE</span>
       <h2 class="tb-h2 tb-scrolltext">理解不同的食品產業，提供更適合的包裝。</h2>
-      <div class="tb-ind-grid"><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-bakery.webp?v=3" alt="烘焙坊" loading="lazy"><figcaption><b>烘焙坊</b><span>日常包裝與門市效率</span></figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-cake.webp?v=3" alt="蛋糕甜點" loading="lazy"><figcaption><b>蛋糕甜點</b><span>食品保護與精緻賣相</span></figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-gift.webp?v=3" alt="伴手禮品牌" loading="lazy"><figcaption><b>伴手禮品牌</b><span>品牌質感與送禮價值</span></figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-cafe.webp?v=3" alt="咖啡與輕食" loading="lazy"><figcaption><b>咖啡與輕食</b><span>快速服務與外帶便利</span></figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-festive.webp?v=3" alt="節慶食品" loading="lazy"><figcaption><b>節慶食品</b><span>節慶主題與商品差異化</span></figcaption></figure><figure class="tb-ind tb-rv"><img src="/assets/img/about/scene-catering.webp?v=3" alt="餐飲與外燴" loading="lazy"><figcaption><b>餐飲與外燴</b><span>餐點展示與分裝效率</span></figcaption></figure></div>
+      <div class="tb-ind-list"><div class="tb-ind2 tb-rv"><img src="/assets/img/about/scene-bakery.webp?v=3" alt="烘焙坊" loading="lazy"><div><b>烘焙坊</b><span>日常包裝與門市效率</span></div></div><div class="tb-ind2 tb-rv"><img src="/assets/img/about/scene-cake.webp?v=3" alt="蛋糕甜點" loading="lazy"><div><b>蛋糕甜點</b><span>食品保護與精緻賣相</span></div></div><div class="tb-ind2 tb-rv"><img src="/assets/img/about/scene-gift.webp?v=3" alt="伴手禮品牌" loading="lazy"><div><b>伴手禮品牌</b><span>品牌質感與送禮價值</span></div></div><div class="tb-ind2 tb-rv"><img src="/assets/img/about/scene-cafe.webp?v=3" alt="咖啡與輕食" loading="lazy"><div><b>咖啡與輕食</b><span>快速服務與外帶便利</span></div></div><div class="tb-ind2 tb-rv"><img src="/assets/img/about/scene-festive.webp?v=3" alt="節慶食品" loading="lazy"><div><b>節慶食品</b><span>節慶主題與商品差異化</span></div></div><div class="tb-ind2 tb-rv"><img src="/assets/img/about/scene-catering.webp?v=3" alt="餐飲與外燴" loading="lazy"><div><b>餐飲與外燴</b><span>餐點展示與分裝效率</span></div></div></div>
     </div>
   </section>
 
