@@ -1636,3 +1636,9 @@ body .sd-vice { background: var(--white); }
 body:not(:has(.cp)) .pagehead { background: var(--white); border-bottom: 1px solid var(--line); }
 body .pc-band { background: var(--white); border: 1px solid var(--sky-100); box-shadow: var(--card-shadow-blue); }
 body:has(.va) .cta { margin-top: clamp(56px, 7vw, 96px); }
+
+/* 2026-12-23 選單「客製服務」：塑膠客製做成主選項（說明＋分隔），其他一般連結 */
+.subnav .sub-desc { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--ink-soft); }
+.subnav .sub-feature > a { padding-block: 14px; font-weight: 700; color: var(--deep-blue); }
+.subnav .sub-feature + li { border-top: 1px solid var(--line); }
+.subnav li:not(.sub-feature) > a:has(.sub-desc) { font-weight: 600; }
