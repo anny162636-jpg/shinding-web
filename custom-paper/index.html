@@ -500,6 +500,52 @@
  .cp-vs .r{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1/-1}
  .cp-vs .r .k{grid-column:1/-1;margin-top:10px}.cp-vs .r .a{grid-column:1}.cp-vs .r .b{grid-column:2}
 }
+.cp-skip{margin:16px 0 0;font-size:14.5px;color:var(--ink-soft)}.cp-skip a{color:var(--brand-purple);font-weight:600;text-decoration:none}
+.cp-proc{list-style:none;margin:32px 0 36px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cp-proc.si{grid-template-columns:repeat(5,1fr)}
+.cp-proc li{padding:20px;border-radius:16px;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--deep-blue)}
+.cp-proc.si li{border-top-color:var(--brand-purple)}
+.cp-proc b{display:block;font-size:16px;margin-bottom:6px}
+.cp-proc span{font-size:14px;line-height:1.7;color:var(--ink-soft)}
+.cp-si{background:linear-gradient(180deg,var(--purple-10),#fff 70%)}
+.cp-si .cp-h2{color:var(--brand-purple)}
+.cp-si-works{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cp-si-works a{text-decoration:none;color:inherit}
+.cp-si-works img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;transition:transform .4s}
+.cp-si-works a:hover img{transform:scale(1.03)}
+.cp-si-works b{display:block;font-size:15.5px;margin:12px 0 2px}
+.cp-si-works span{font-size:13.5px;color:var(--ink-soft)}
+.cp-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.cp-rel div{padding:24px 26px;border-left:1px solid var(--line)}
+.cp-rel div:first-child{border-left:0;background:var(--purple-10)}
+.cp-rel small{font:600 11.5px var(--font-en);letter-spacing:.14em;color:var(--ink-soft)}
+.cp-rel b{display:block;font:700 22px var(--font-en);color:var(--brand-purple);margin:6px 0 4px}
+.cp-rel span{font-size:14px;line-height:1.7;color:var(--ink)}
+.cp-evo{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;margin-top:40px;align-items:stretch}
+.cp-evo>div{border-radius:20px;padding:28px;background:#fff;border:1px solid var(--line)}
+.cp-evo small{font:700 13px var(--font-en);letter-spacing:.14em;color:var(--ink-soft)}
+.cp-evo-2 small{color:var(--brand-purple)}
+.cp-evo-1 ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.cp-evo-1 li{padding:12px 16px;border-radius:10px;background:#f2f2f2;color:var(--ink-soft);font-size:15px;position:relative}
+.cp-evo-1 li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-14px;font-size:12px;color:#aaa}
+.cp-evo-1 li.end{background:transparent;border:1px dashed #ccc;text-align:center}
+.cp-evo-2{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
+.cp-evo-2 small{grid-column:1/-1}
+.cp-ring{position:relative;width:200px;height:200px;border-radius:50%;border:2px dashed var(--brand-purple)}
+.cp-ring .n{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--brand-purple);color:#fff;display:grid;place-items:center;font:700 18px var(--font-en)}
+.cp-ring .s{top:-22px;left:78px}.cp-ring .i{right:-22px;top:78px}.cp-ring .p{bottom:-22px;left:78px}.cp-ring .m{left:-22px;top:78px}
+.cp-ring .c{position:absolute;inset:50px;border-radius:50%;background:var(--purple-10);display:grid;place-content:center;text-align:center;font-size:13px;color:var(--ink-soft)}
+.cp-ring .c b{display:block;font-size:16px;color:var(--ink)}
+.cp-evo-2 p{margin:0;font-size:15.5px;line-height:1.9}
+.cp-duo{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.cp-duo .btn{display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;padding:14px 28px}
+.cp-duo small{font:600 11px var(--font-en);letter-spacing:.16em;opacity:.7}
+.cp-duo-n{margin:18px auto 0!important;font-size:13.5px}
+@media (max-width:900px){
+ .cp-proc,.cp-proc.si,.cp-si-works{grid-template-columns:1fr 1fr}
+ .cp-rel{grid-template-columns:1fr}.cp-rel div{border-left:0;border-top:1px solid var(--line)}
+ .cp-evo,.cp-evo-2{grid-template-columns:1fr}.cp-ring{margin:20px auto}
+}
 </style>
 <div class="cp">
 
@@ -513,6 +559,7 @@
         <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">預約品牌包裝諮詢</a>
         <a class="btn btn--ghost" href="#sipm">看 SIPM 怎麼做</a>
       </div>
+      <p class="cp-skip">已有設計稿？<a href="#help">直接看生產方案 →</a></p>
       <ul class="cp-badges">
         <li><b>半客製</b> 免開模・低設計費</li>
         <li>設計團隊 <b>8 年以上</b>經驗</li>
@@ -521,33 +568,6 @@
       </ul>
     </div>
     <div class="cp-hero-img"><img src="/cases/falemi/s/sc_meiwei.webp" alt="用公版盒型做成的品牌蛋塔盒，放在烘焙坊櫃台上" fetchpriority="high"></div>
-  </div>
-</section>
-
-<section id="system">
-  <div class="wrap">
-    <p class="cp-over">OUR EXPERTISE</p>
-    <h2 class="cp-h2">兩大專業體系，完整實現你的品牌價值。</h2>
-    <p class="cp-lead">從精密包裝製造，到品牌策略與智慧應用。由薪鼎作為單一窗口，製造與設計各自專精，一起為你的品牌把關。</p>
-    <div class="cp-sys">
-      <div class="cp-sys-top"><b>SHINDING 薪鼎包裝</b><span>食品包裝整合服務・產業經驗 × 製造實力 × 整合服務</span></div>
-      <div class="cp-sys-link" aria-hidden="true"></div>
-      <div class="cp-sys-cols">
-        <div class="cp-sys-col">
-          <small>MANUFACTURING</small><h3>SHINDING</h3><h4>包裝製造體系</h4>
-          <ul><li>盒型結構開發</li><li>材質選擇與研究</li><li>印刷與加工工藝</li><li>紙塑整合</li><li>品質與量產管理</li></ul>
-          <a href="/about/">探索製造能力 →</a>
-        </div>
-        <div class="cp-sys-col si">
-          <small>DESIGN &amp; INTELLIGENCE</small><h3>SHINE.IN</h3><h4>品牌設計與智慧體系</h4>
-          <ul><li>品牌策略顧問</li><li>品牌識別設計</li><li>包裝策略與設計</li><li>AI 品牌系統</li><li>數位品牌應用</li></ul>
-          <a href="https://www.shineintw.com/" target="_blank" rel="noopener">認識 SHINE.IN ↗</a>
-        </div>
-      </div>
-      <div class="cp-sys-link up" aria-hidden="true"></div>
-      <div class="cp-sys-bot"><b>SIPM 2.0</b><span>智慧品牌包裝整合系統・從品牌策略到實體製造與數位應用</span></div>
-      <p class="cp-sys-note">SHINE.IN 薪穎為薪鼎的品牌設計合作夥伴；設計與生產分別報價，由薪鼎單一窗口為你整合。</p>
-    </div>
   </div>
 </section>
 
@@ -609,11 +629,90 @@
   </div>
 </section>
 
+<section id="planning" class="cp-soft">
+  <div class="wrap">
+    <p class="cp-over">A SMARTER WAY</p>
+    <h2 class="cp-h2">同樣是 6 入蛋黃酥禮盒，可以有更聰明的做法。</h2>
+    <div class="cp-cmp-wrap">
+    <table class="cp-cmp">
+      <thead><tr><th></th><th>一般從零開發</th><th class="us">在薪鼎</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">盒型</th><td>重新開發紙盒結構</td><td class="us">先從 275 款公版盒型裡找適合的</td></tr>
+        <tr><th scope="row">內襯</th><td>重新開模做塑膠內襯</td><td class="us">先看現有配好的內襯能不能用</td></tr>
+        <tr><th scope="row">廠商</th><td>紙盒、內襯各找一家，自己對尺寸</td><td class="us">一個窗口，外盒與內襯一起規劃</td></tr>
+        <tr><th scope="row">打樣</th><td>兩邊各自打樣、來回修</td><td class="us">整組一起打樣確認</td></tr>
+        <tr><th scope="row">預算</th><td>多數花在開發與模具</td><td class="us">省下來的放在品牌視覺與燙金、壓紋等加工</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cp-motto">該客製的地方，為你客製；能省的地方，替你省下。</p>
+  </div>
+</section>
+
+<section id="make">
+  <div class="wrap">
+    <p class="cp-over">SHINDING・MANUFACTURING &amp; ENGINEERING</p>
+    <h2 class="cp-h2">薪鼎｜專業包裝製造</h2>
+    <p class="cp-lead">31 年食品包裝製造經驗，把設計穩穩做成好用、好包、好運送的實體包裝。</p>
+    <ul class="cp-proc">
+      <li><b>包裝結構開發</b><span>275 款公版盒型可延伸，外盒與內襯一起規劃</span></li>
+      <li><b>紙塑整合</b><span>紙盒搭配自家食品級塑膠內襯，一個窗口配齊</span></li>
+      <li><b>材質與加工工藝</b><span>紙材選擇、印刷、燙金、壓紋等加工建議</span></li>
+      <li><b>生產與品質管理</b><span>量產前打樣確認；刀模、印版保留，再版更快</span></li>
+    </ul>
+    <div class="cp-tri">
+      <div><small>比一般印刷廠</small>更懂食品</div>
+      <div><small>比設計公司</small>更懂生產</div>
+      <div><small>比包材供應商</small>更懂品牌</div>
+    </div>
+    <div class="cp-cards">
+      <div class="cp-card"><span class="n">01</span><h3>懂食品的紙塑整合</h3><p>外盒與內襯一起規劃：點心放不放得穩、送貨會不會壓壞、門市包得快不快，一開始就想好。塑膠內襯由薪鼎自己的食品級塑膠工廠生產（ISO 22000、HACCP，2013 年起）。</p></div>
+      <div class="cp-card"><span class="n">02</span><h3>不知道選哪個盒子？拍照問 AI</h3><p>31 年「什麼點心配什麼盒」的經驗，做成了 AI 找包裝。上傳照片或打幾個字，馬上看到適合的盒型。<br><a href="/ai-find/">試試 AI 找包裝 →</a></p></div>
+      <div class="cp-card"><span class="n">03</span><h3>加訂只要一句話</h3><p>規格、刀模、印版都幫你保留，下次在 LINE 說「同上次」就能加訂，再版約 15 個工作天；索樣、燙金、下單也都在 LINE 完成。</p></div>
+    </div>
+    <p class="cp-trust">1995 年成立・累積服務 10,000+ 客戶・Google 評價 5.0</p>
+  </div>
+</section>
+
+<section id="shinein" class="cp-si">
+  <div class="wrap">
+    <p class="cp-over">SHINE.IN・BRAND STRATEGY &amp; AI DESIGN</p>
+    <h2 class="cp-h2">薪穎｜品牌整合顧問與 AI 創新設計</h2>
+    <p class="cp-lead">整合品牌策略、視覺設計、生產資源與 AI 品牌應用，協助企業建立從實體到數位、可持續發展的品牌系統。</p>
+    <ul class="cp-proc si">
+      <li><b>品牌顧問與設計總監主導</b><span>每個案子由品牌顧問親自把關方向</span></li>
+      <li><b>跨領域專業設計資源</b><span>識別、包裝、插畫、網站與影像，依案子組隊</span></li>
+      <li><b>多年食品產業品牌實戰</b><span>烘焙、伴手禮、農產、食品品牌 200 餘家</span></li>
+      <li><b>從策略到生產落地</b><span>設計一開始就考慮盒型、材質與量產</span></li>
+      <li><b>AI 品牌系統與數位應用</b><span>把品牌整理成 AI 讀得懂、能持續產出的規則</span></li>
+    </ul>
+    <div class="cp-si-works">
+      <a href="/cases/hs.html"><img src="/cases/covers/hs.webp" alt="紅山農產 品牌策略與禮盒" loading="lazy"><b>紅山農產</b><span>品牌策略・識別・禮盒</span></a>
+      <a href="/cases/bd.html"><img src="/cases/covers/bd.webp" alt="寶達香 品牌識別" loading="lazy"><b>寶達香</b><span>懷舊線與現代線品牌識別</span></a>
+      <a href="/cases/mofa.html"><img src="/cases/covers/mofa.webp?v=5" alt="魔法香腸 品牌識別與包裝" loading="lazy"><b>魔法香腸</b><span>CIS・禮盒・提袋・招牌</span></a>
+      <a href="/cases/guoyu.html"><img src="/cases/covers/guoyu.webp?v=3" alt="果予日抱 品牌策略與社群" loading="lazy"><b>果予日抱</b><span>品牌策略・吉祥物・社群</span></a>
+    </div>
+    <div class="cp-rel">
+      <div><small>COMPANY</small><b>SHINE.IN</b><span>品牌整合顧問與 AI 創新設計</span></div>
+      <div><small>FOR FOOD PACKAGING</small><b>SIPM 2.0</b><span>智慧品牌包裝系統<br>與薪鼎整合的食品包裝解決方案</span></div>
+      <div><small>FOR EVERY BRAND</small><b>AI SMART</b><span>AI 品牌智慧系統<br>跨產業的品牌資產建設與 AI 賦能</span></div>
+    </div>
+    <p style="margin-top:28px"><a class="btn btn--ghost" href="https://www.shineintw.com/" target="_blank" rel="noopener">認識 SHINE.IN ↗</a></p>
+  </div>
+</section>
+
 <section id="sipm" class="cp-soft">
   <div class="wrap">
     <p class="cp-over">SIPM 2.0・INTELLIGENT BRAND PACKAGING</p>
     <h2 class="cp-h2">SIPM 品牌包裝系統：四個階段，從零規劃到量產落地。</h2>
     <p class="cp-lead">不是接到需求就開始畫圖。我們先看懂你的品牌與市場，再把每一分包裝預算，花在真正能帶動銷售的地方。</p>
+    <div class="cp-evo">
+      <div class="cp-evo-1"><small>SIPM 1.0</small><ol><li>品牌策略</li><li>品牌設計</li><li>包裝生產</li><li class="end">專案結束</li></ol></div>
+      <div class="cp-evo-2"><small>SIPM 2.0</small>
+        <div class="cp-ring" aria-label="S I P M 循環，品牌資產持續累積"><span class="n s">S</span><span class="n i">I</span><span class="n p">P</span><span class="n m">M</span><div class="c"><b>品牌資產</b>持續累積</div></div>
+        <p>每一次設計，都在累積下一次能用的品牌資產：新品、節慶包裝、行銷素材，都從同一套品牌規則延伸，越做越快、越做越一致。</p>
+      </div>
+    </div>
     <div class="cp-core"><b>Brand Intelligence</b><span>品牌智慧核心・品牌資料・設計規則</span></div>
     <div class="cp-sipm">
       <article class="cp-st"><span class="L">S</span><span class="en">STRATEGY</span><h3>品牌策略與商業診斷</h3><p>一對一深入了解你的現況與需求，透過競業調查與市場分析，確定品牌定位與核心價值，評估現階段最值得投資的包裝方向，避免盲目製作。</p><span class="by">SHINE.IN</span></article>
@@ -642,6 +741,19 @@
   </div>
 </section>
 
+<section id="works" class="cp-soft">
+  <div class="wrap">
+    <p class="cp-over">SELECTED WORKS</p>
+    <h2 class="cp-h2">品質，藏在每一個看得見的細節裡。</h2>
+    <div class="cp-works">
+      <a class="cp-work" href="/cases/falemi.html"><div class="im"><img src="/cases/covers/falemi.webp" alt="一個蛋塔盒，三種花色" loading="lazy"></div><p class="t">半客製</p><h3>一個蛋塔盒，三種花色</h3><p>想要自己的外帶盒但不開模，用公版蛋塔盒印上三種專屬花色。</p></a>
+      <a class="cp-work" href="/cases/mijiou.html"><div class="im"><img src="/cases/covers/mijiou.webp" alt="從禮盒到提袋的整套品牌包裝" loading="lazy"></div><p class="t">品牌整套</p><h3>從禮盒到提袋的整套品牌包裝</h3><p>禮盒封套、提袋腰封、酥餅盒到宅配箱，一次整理成同一套樣子。</p></a>
+      <a class="cp-work" href="/cases/bibi.html"><div class="im"><img src="/cases/covers/bibi.webp" alt="炸雞外帶盒，從盒型開始設計" loading="lazy"></div><p class="t">全客製</p><h3>炸雞外帶盒，從盒型開始設計</h3><p>平放盒與手提盒大小兩款，重新設計盒型結構。</p></a>
+    </div>
+    <p style="margin-top:36px"><a class="btn btn--ghost" href="/cases/">看全部客製作品案例</a></p>
+  </div>
+</section>
+
 <section id="beyond" class="cp-beyond">
   <div class="wrap">
     <p class="cp-over">BEYOND PACKAGING — POWERED BY SHINE.IN</p>
@@ -657,57 +769,6 @@
       <li>做一款中秋禮盒</li><li class="ar">→</li><li>建立品牌設計與規範</li><li class="ar">→</li><li>整理成 AI 讀得懂的品牌資產</li><li class="ar">→</li><li>商品情境照、社群、節慶宣傳</li>
     </ul>
     <a class="btn" href="https://www.shineintw.com/" target="_blank" rel="noopener">看 SHINE.IN 的 AI 品牌服務 ↗</a>
-  </div>
-</section>
-
-<section id="planning" class="cp-soft">
-  <div class="wrap">
-    <p class="cp-over">A SMARTER WAY</p>
-    <h2 class="cp-h2">同樣是 6 入蛋黃酥禮盒，可以有更聰明的做法。</h2>
-    <div class="cp-cmp-wrap">
-    <table class="cp-cmp">
-      <thead><tr><th></th><th>一般從零開發</th><th class="us">在薪鼎</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">盒型</th><td>重新開發紙盒結構</td><td class="us">先從 275 款公版盒型裡找適合的</td></tr>
-        <tr><th scope="row">內襯</th><td>重新開模做塑膠內襯</td><td class="us">先看現有配好的內襯能不能用</td></tr>
-        <tr><th scope="row">廠商</th><td>紙盒、內襯各找一家，自己對尺寸</td><td class="us">一個窗口，外盒與內襯一起規劃</td></tr>
-        <tr><th scope="row">打樣</th><td>兩邊各自打樣、來回修</td><td class="us">整組一起打樣確認</td></tr>
-        <tr><th scope="row">預算</th><td>多數花在開發與模具</td><td class="us">省下來的放在品牌視覺與燙金、壓紋等加工</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="cp-motto">該客製的地方，為你客製；能省的地方，替你省下。</p>
-  </div>
-</section>
-
-<section id="why">
-  <div class="wrap">
-    <p class="cp-over">WHY SHIN DING</p>
-    <h2 class="cp-h2">製造端，替你把關每個細節。</h2>
-    <div class="cp-tri">
-      <div><small>比一般印刷廠</small>更懂食品</div>
-      <div><small>比設計公司</small>更懂生產</div>
-      <div><small>比包材供應商</small>更懂品牌</div>
-    </div>
-    <div class="cp-cards">
-      <div class="cp-card"><span class="n">01</span><h3>懂食品的紙塑整合</h3><p>外盒與內襯一起規劃：點心放不放得穩、送貨會不會壓壞、門市包得快不快，一開始就想好。塑膠內襯由薪鼎自己的食品級塑膠工廠生產（ISO 22000、HACCP，2013 年起）。</p></div>
-      <div class="cp-card"><span class="n">02</span><h3>不知道選哪個盒子？拍照問 AI</h3><p>31 年「什麼點心配什麼盒」的經驗，做成了 AI 找包裝。上傳照片或打幾個字，馬上看到適合的盒型。<br><a href="/ai-find/">試試 AI 找包裝 →</a></p></div>
-      <div class="cp-card"><span class="n">03</span><h3>加訂只要一句話</h3><p>規格、刀模、印版都幫你保留，下次在 LINE 說「同上次」就能加訂，再版約 15 個工作天；索樣、燙金、下單也都在 LINE 完成。</p></div>
-    </div>
-    <p class="cp-trust">1995 年成立・累積服務 10,000+ 客戶・Google 評價 5.0</p>
-  </div>
-</section>
-
-<section id="works" class="cp-soft">
-  <div class="wrap">
-    <p class="cp-over">SELECTED WORKS</p>
-    <h2 class="cp-h2">品質，藏在每一個看得見的細節裡。</h2>
-    <div class="cp-works">
-      <a class="cp-work" href="/cases/falemi.html"><div class="im"><img src="/cases/covers/falemi.webp" alt="一個蛋塔盒，三種花色" loading="lazy"></div><p class="t">半客製</p><h3>一個蛋塔盒，三種花色</h3><p>想要自己的外帶盒但不開模，用公版蛋塔盒印上三種專屬花色。</p></a>
-      <a class="cp-work" href="/cases/mijiou.html"><div class="im"><img src="/cases/covers/mijiou.webp" alt="從禮盒到提袋的整套品牌包裝" loading="lazy"></div><p class="t">品牌整套</p><h3>從禮盒到提袋的整套品牌包裝</h3><p>禮盒封套、提袋腰封、酥餅盒到宅配箱，一次整理成同一套樣子。</p></a>
-      <a class="cp-work" href="/cases/bibi.html"><div class="im"><img src="/cases/covers/bibi.webp" alt="炸雞外帶盒，從盒型開始設計" loading="lazy"></div><p class="t">全客製</p><h3>炸雞外帶盒，從盒型開始設計</h3><p>平放盒與手提盒大小兩款，重新設計盒型結構。</p></a>
-    </div>
-    <p style="margin-top:36px"><a class="btn btn--ghost" href="/cases/">看全部客製作品案例</a></p>
   </div>
 </section>
 
@@ -773,8 +834,12 @@
 <section class="cp-end" id="contact">
   <div class="wrap">
     <h2 class="cp-h2">這是老闆的一小步，卻是品牌的一大步。</h2>
-    <p>先預約一次品牌包裝諮詢。我們會了解你的需求與目標，判斷現在是否真的適合投資包裝；雙方有了共識，再一起開始。手上只有一個 Logo、甚至只有一個想法，也可以先傳產品照給我們。</p>
-    <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener">預約品牌包裝諮詢</a>
+    <p>先預約一次諮詢。我們會了解你的需求與目標，判斷現在是否真的適合投資包裝；雙方有了共識，再一起開始。手上只有一個 Logo、甚至只有一個想法，也可以先傳產品照給我們。</p>
+    <div class="cp-duo">
+      <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener"><small>SHINDING</small>包裝生產詢價</a>
+      <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener"><small>SHINE.IN</small>品牌設計與 AI 諮詢</a>
+    </div>
+    <p class="cp-duo-n">兩個按鈕都會開啟薪鼎官方 LINE，依你的需求由對應的團隊回覆。</p>
   </div>
 </section>
 
