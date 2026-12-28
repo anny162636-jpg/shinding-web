@@ -429,27 +429,125 @@
 .cp-fit span{font-size:14px;line-height:1.7;color:var(--ink-soft)}
 @media (max-width:900px){.cp-steps,.cp-prep{grid-template-columns:1fr}}
 @media (max-width:560px){.cp-check,.cp-fit{grid-template-columns:1fr}}
+/* 2026-12-28 SIPM 2.0 × 雙體系 */
+.cp-sys{margin-top:44px;border:1px solid var(--line);border-radius:24px;padding:36px clamp(20px,4vw,48px);background:var(--white)}
+.cp-sys-top{text-align:center}
+.cp-sys-top b{display:block;font-size:clamp(22px,2.4vw,28px);color:var(--ink);letter-spacing:.02em}
+.cp-sys-top span{display:block;font-size:14px;color:var(--ink-soft);margin-top:6px}
+.cp-sys-link{height:34px;width:50%;margin:14px auto 0;border:1.5px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;position:relative}
+.cp-sys-link::before{content:"";position:absolute;left:50%;top:-16px;height:16px;border-left:1.5px solid var(--line)}
+.cp-sys-link.up{border-top:0;border-bottom:1.5px solid var(--line);border-radius:0 0 10px 10px;margin:0 auto 14px}
+.cp-sys-link.up::before{top:auto;bottom:-16px}
+.cp-sys-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cp-sys-col{border-radius:18px;padding:26px 26px 22px;background:var(--cp-soft)}
+.cp-sys-col.si{background:var(--purple-10)}
+.cp-sys-col small{font:600 12px var(--font-en);letter-spacing:.14em;color:var(--ink-soft)}
+.cp-sys-col h3{font:700 26px var(--font-en);margin:6px 0 2px;letter-spacing:.02em;color:var(--deep-blue)}
+.cp-sys-col.si h3{color:var(--brand-purple)}
+.cp-sys-col h4{font-size:16px;margin:0 0 14px}
+.cp-sys-col ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid rgba(0,0,0,.08);display:grid;gap:9px;font-size:15px}
+.cp-sys-col li::before{content:"・";color:var(--brand-purple)}
+.cp-sys-col a{display:inline-block;margin-top:16px;font-size:14px;color:var(--brand-purple);text-decoration:none;font-weight:600}
+.cp-sys-col a:hover{text-decoration:underline}
+.cp-sys-bot{text-align:center;border:1px solid var(--line);border-radius:16px;padding:18px}
+.cp-sys-bot b{display:block;font:700 22px var(--font-en);color:var(--ink)}
+.cp-sys-bot span{font-size:14.5px;color:var(--ink-soft)}
+.cp-sys-note{margin:18px 0 0;font-size:13.5px;color:var(--ink-soft);text-align:center}
+.cp-core{text-align:center;margin:40px 0 28px}
+.cp-core b{display:block;font:700 clamp(22px,2.6vw,30px) var(--font-en);color:var(--brand-purple)}
+.cp-core span{font-size:14.5px;color:var(--ink-soft)}
+.cp-sipm{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cp-st{border:1px solid var(--line);border-radius:20px;padding:28px 24px;background:var(--white);text-align:center;display:flex;flex-direction:column}
+.cp-st .L{font:700 46px/1 var(--font-en);color:var(--brand-purple)}
+.cp-st .en{font:500 13px var(--font-en);letter-spacing:.1em;color:var(--ink-soft);margin:8px 0 10px}
+.cp-st h3{font-size:19px;margin:0 0 12px;color:var(--ink)}
+.cp-st h3::after{content:"";display:block;width:32px;height:2px;background:var(--brand-purple);margin:12px auto 0}
+.cp-st p{font-size:14.5px;line-height:1.85;color:var(--ink-soft);margin:0 0 16px;text-align:left}
+.cp-st .by{margin-top:auto;font:600 11.5px var(--font-en);letter-spacing:.12em;color:var(--deep-blue);padding-top:12px;border-top:1px solid var(--line)}
+.cp-loop{margin-top:20px;text-align:center;padding:18px;border-radius:16px;background:var(--purple-10)}
+.cp-loop b{display:block;font-size:17px}
+.cp-loop span{font-size:14px;color:var(--ink-soft)}
+.cp-cred{margin:26px auto 0;max-width:46em;text-align:center;font-size:15.5px;line-height:1.9;color:var(--ink)}
+.cp-vs{margin-top:40px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px 16px;align-items:stretch;grid-auto-flow:row dense}
+.cp-vs .r{display:contents}.cp-vs .r .a{grid-column:1}.cp-vs .r .k{grid-column:2}.cp-vs .r .b{grid-column:3}
+.cp-vs .hd{font-size:clamp(20px,2.4vw,28px);font-weight:700;text-align:center;align-self:end;padding-bottom:8px}
+.cp-vs .hd.a{color:#c48a1a}.cp-vs .hd.b{color:var(--brand-purple)}
+.cp-vs .hd.v{font:800 clamp(26px,3vw,40px) var(--font-en);color:var(--ink-soft)}
+.cp-vs .a,.cp-vs .b{padding:16px 18px;border-radius:12px;font-size:15px;line-height:1.7;display:flex;align-items:center;justify-content:center;text-align:center}
+.cp-vs div.a{background:#fdf6e9;color:var(--ink-soft)}
+.cp-vs div.b{background:var(--purple-10);color:var(--ink);font-weight:500}
+.cp-vs .k{align-self:center;justify-self:center;padding:8px 16px;border:1.5px solid var(--brand-purple);border-radius:8px;color:var(--brand-purple);font-weight:700;font-size:15px;white-space:nowrap}
+.cp-beyond{background:linear-gradient(135deg,#1b1530,#2b2350 55%,#3a2c63);color:#fff}
+.cp-beyond .cp-over{color:#d9b8ff}
+.cp-beyond .cp-h2{color:#fff}
+.cp-beyond .cp-lead{color:rgba(255,255,255,.8)}
+.cp-bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0 32px}
+.cp-bgrid div{padding:24px 22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.cp-bgrid b{display:block;font-size:17px;margin:12px 0 6px}
+.cp-bgrid span{font-size:14px;line-height:1.75;color:rgba(255,255,255,.72)}
+.cp-bgrid i{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:9999px;background:rgba(217,184,255,.18);color:#e6d2ff;margin-left:6px;vertical-align:2px}
+.cp-bgrid svg{width:26px;height:26px;stroke:#d9b8ff}
+.cp-journey{list-style:none;margin:0 0 32px;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:rgba(255,255,255,.78)}
+.cp-journey li{padding:7px 14px;border-radius:9999px;border:1px solid rgba(255,255,255,.2)}
+.cp-journey li.ar{border:0;padding:0;color:#d9b8ff}
+.cp-beyond .btn{background:#fff;border-color:#fff;color:#2b2350}
+.cp-beyond .btn:hover{background:transparent;color:#fff}
+@media (max-width:900px){
+ .cp-sys-cols,.cp-sipm,.cp-bgrid{grid-template-columns:1fr}
+ .cp-sys-link{width:70%}
+ .cp-vs{grid-template-columns:1fr 1fr;gap:8px}
+ .cp-vs .hd.v{display:none}
+ .cp-vs .r{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1/-1}
+ .cp-vs .r .k{grid-column:1/-1;margin-top:10px}.cp-vs .r .a{grid-column:1}.cp-vs .r .b{grid-column:2}
+}
 </style>
 <div class="cp">
 
 <section class="cp-hero" aria-label="紙類客製服務">
   <div class="cp-hero-in">
     <div class="cp-hero-txt">
-      <p class="cp-over">CUSTOM PAPER PACKAGING・紙類客製服務</p>
-      <h1>我們懂包裝，更懂你做生意的不容易。</h1>
-      <p class="sub">不用開模、不用高額設計費，用現成盒型就能做出你自己的品牌包裝。需要設計，薪鼎的設計師都有 8 年以上經驗；之後品牌長大要升級，也不用換廠。</p>
+      <p class="cp-over">SIPM 2.0・品牌包裝整合系統</p>
+      <h1>先診斷品牌，再設計包裝。</h1>
+      <p class="sub">31 年包裝製造 × 品牌設計團隊，先釐清你的定位、預算與市場，再決定最值得投資的包裝。</p>
       <div class="cp-btns">
-        <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener">用 LINE 聊聊你的包裝</a>
-        <a class="btn btn--ghost" href="/cases/">看客製作品案例</a>
+        <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">預約品牌包裝諮詢</a>
+        <a class="btn btn--ghost" href="#sipm">看 SIPM 怎麼做</a>
       </div>
       <ul class="cp-badges">
         <li><b>半客製</b> 免開模・低設計費</li>
-        <li>設計師 <b>8 年以上</b>經驗</li>
+        <li>設計團隊 <b>8 年以上</b>經驗</li>
         <li><b>275 款</b>公版盒型可套用</li>
         <li><b>78 款</b>已配好內襯</li>
       </ul>
     </div>
     <div class="cp-hero-img"><img src="/cases/falemi/s/sc_meiwei.webp" alt="用公版盒型做成的品牌蛋塔盒，放在烘焙坊櫃台上" fetchpriority="high"></div>
+  </div>
+</section>
+
+<section id="system">
+  <div class="wrap">
+    <p class="cp-over">OUR EXPERTISE</p>
+    <h2 class="cp-h2">兩大專業體系，完整實現你的品牌價值。</h2>
+    <p class="cp-lead">從精密包裝製造，到品牌策略與智慧應用。由薪鼎作為單一窗口，製造與設計各自專精，一起為你的品牌把關。</p>
+    <div class="cp-sys">
+      <div class="cp-sys-top"><b>SHINDING 薪鼎包裝</b><span>食品包裝整合服務・產業經驗 × 製造實力 × 整合服務</span></div>
+      <div class="cp-sys-link" aria-hidden="true"></div>
+      <div class="cp-sys-cols">
+        <div class="cp-sys-col">
+          <small>MANUFACTURING</small><h3>SHINDING</h3><h4>包裝製造體系</h4>
+          <ul><li>盒型結構開發</li><li>材質選擇與研究</li><li>印刷與加工工藝</li><li>紙塑整合</li><li>品質與量產管理</li></ul>
+          <a href="/about/">探索製造能力 →</a>
+        </div>
+        <div class="cp-sys-col si">
+          <small>DESIGN &amp; INTELLIGENCE</small><h3>SHINE.IN</h3><h4>品牌設計與智慧體系</h4>
+          <ul><li>品牌策略顧問</li><li>品牌識別設計</li><li>包裝策略與設計</li><li>AI 品牌系統</li><li>數位品牌應用</li></ul>
+          <a href="https://www.shineintw.com/" target="_blank" rel="noopener">認識 SHINE.IN ↗</a>
+        </div>
+      </div>
+      <div class="cp-sys-link up" aria-hidden="true"></div>
+      <div class="cp-sys-bot"><b>SIPM 2.0</b><span>智慧品牌包裝整合系統・從品牌策略到實體製造與數位應用</span></div>
+      <p class="cp-sys-note">SHINE.IN 薪穎為薪鼎的品牌設計合作夥伴；設計與生產分別報價，由薪鼎單一窗口為你整合。</p>
+    </div>
   </div>
 </section>
 
@@ -494,6 +592,7 @@
         <dl>
           <div><dt>適合</dt><dd>產品特殊、要做出差異</dd></div>
           <div><dt>你省下的</dt><dd>跨廠對尺寸、反覆打樣</dd></div>
+          <div><dt>由誰負責</dt><dd>品牌設計夥伴 SHINE.IN 從策略到設計，薪鼎負責量產</dd></div>
           <div><dt>製作時間</dt><dd>設計約 2 週至 1 個月，加上生產首次約 25 個工作天；再版約 15 個工作天</dd></div>
         </dl>
         <div class="acts">
@@ -507,6 +606,57 @@
       <span class="arw" aria-hidden="true">→</span>
       <figure><img src="/cases/falemi/s/sc_meiwei.webp" alt="同一個盒型換上品牌設計" loading="lazy"><figcaption>同一個盒型，換上你的品牌</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section id="sipm" class="cp-soft">
+  <div class="wrap">
+    <p class="cp-over">SIPM 2.0・INTELLIGENT BRAND PACKAGING</p>
+    <h2 class="cp-h2">SIPM 品牌包裝系統：四個階段，從零規劃到量產落地。</h2>
+    <p class="cp-lead">不是接到需求就開始畫圖。我們先看懂你的品牌與市場，再把每一分包裝預算，花在真正能帶動銷售的地方。</p>
+    <div class="cp-core"><b>Brand Intelligence</b><span>品牌智慧核心・品牌資料・設計規則</span></div>
+    <div class="cp-sipm">
+      <article class="cp-st"><span class="L">S</span><span class="en">STRATEGY</span><h3>品牌策略與商業診斷</h3><p>一對一深入了解你的現況與需求，透過競業調查與市場分析，確定品牌定位與核心價值，評估現階段最值得投資的包裝方向，避免盲目製作。</p><span class="by">SHINE.IN</span></article>
+      <article class="cp-st"><span class="L">I</span><span class="en">INTELLIGENCE</span><h3>品牌智慧資產建設</h3><p>檢視品牌的健全程度，整理品牌 DNA、色彩、字體與視覺規範，建立一套設計師與 AI 都能理解、持續沿用的品牌規則。</p><span class="by">SHINE.IN</span></article>
+      <article class="cp-st"><span class="L">P</span><span class="en">PACKAGING</span><h3>包裝設計與實體製造</h3><p>在預算內規劃盒型結構、版面設計與印刷加工，從打樣、對色到量產落地，讓包裝真正成為銷售的引擎，也化身行走的廣告。</p><span class="by">SHINE.IN × SHINDING</span></article>
+      <article class="cp-st"><span class="L">M</span><span class="en">MARKETING</span><h3>智慧行銷與品牌延伸</h3><p>包裝完成後，把品牌延伸到商品情境圖、社群素材與品牌網站，讓你的品牌在對的地方被看見、被選擇。</p><span class="by">SHINE.IN</span></article>
+    </div>
+    <div class="cp-loop"><b>持續累積・持續應用・持續成長</b><span>品牌資產不會因為包裝專案結束而停止。</span></div>
+    <p class="cp-cred">品牌顧問 Andrea 擁有創業經驗，深刻理解創業路上的各種挑戰，已陪伴 200 餘家企業完成品牌包裝。</p>
+    <p style="text-align:center;margin-top:24px"><a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">預約品牌包裝諮詢</a></p>
+  </div>
+</section>
+
+<section id="vs">
+  <div class="wrap">
+    <p class="cp-over">WHY SIPM</p>
+    <h2 class="cp-h2">同樣是做包裝，差別在開始之前。</h2>
+    <div class="cp-vs">
+      <div class="hd a">一般的包裝設計服務</div><div class="hd v">VS</div><div class="hd b">SIPM 2.0 品牌包裝系統</div>
+      <div class="r"><span class="k">業主提出需求</span><div class="a">僅滿足客戶提出的設計需求</div><div class="b">設計前全盤檢視品牌健全程度，提供市場策略建議，評估現況適不適合投資包裝</div></div>
+      <div class="r"><span class="k">結構設計</span><div class="a">不一定擅長</div><div class="b">31 年包裝製造經驗，外盒、內襯與材質一起規劃</div></div>
+      <div class="r"><span class="k">版面設計</span><div class="a">依業主的主觀喜好</div><div class="b">依目標市場與品牌規範</div></div>
+      <div class="r"><span class="k">生產服務</span><div class="a">需自行再找包裝生產工廠</div><div class="b">設計與生產一站式整合，印刷、對色等專業問題一起把關</div></div>
+      <div class="r"><span class="k">包裝完成之後</span><div class="a">交件就結束</div><div class="b">品牌資產延伸到商品情境圖、社群素材與網站</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="beyond" class="cp-beyond">
+  <div class="wrap">
+    <p class="cp-over">BEYOND PACKAGING — POWERED BY SHINE.IN</p>
+    <h2 class="cp-h2">包裝完成了，品牌的成長才剛開始。</h2>
+    <p class="cp-lead">做好的品牌包裝，是一套可以一直用下去的品牌資產。SHINE.IN 把它延伸到商品攝影、社群行銷、數位網站與日常品牌營運，讓你的品牌在 AI 時代也有自己的生產力。</p>
+    <div class="cp-bgrid">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><b>商品情境圖</b><span>不用每次重拍，用你的品牌風格生成節慶與商品情境照。</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><b>品牌一致的社群素材</b><span>依品牌規範產出貼文與廣告圖，每一張都像同一個品牌。</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><b>品牌網站</b><span>把包裝的視覺延伸到官網與線上通路。</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 013 3V14"/></svg><b>AI 品牌工作流程<i>規劃中</i></b><span>讓團隊用 AI 做出不走樣的品牌內容。</span></div>
+    </div>
+    <ul class="cp-journey" aria-label="一家烘焙店的品牌成長路徑">
+      <li>做一款中秋禮盒</li><li class="ar">→</li><li>建立品牌設計與規範</li><li class="ar">→</li><li>整理成 AI 讀得懂的品牌資產</li><li class="ar">→</li><li>商品情境照、社群、節慶宣傳</li>
+    </ul>
+    <a class="btn" href="https://www.shineintw.com/" target="_blank" rel="noopener">看 SHINE.IN 的 AI 品牌服務 ↗</a>
   </div>
 </section>
 
@@ -533,7 +683,7 @@
 <section id="why">
   <div class="wrap">
     <p class="cp-over">WHY SHIN DING</p>
-    <h2 class="cp-h2">一家廠，三種專業。</h2>
+    <h2 class="cp-h2">製造端，替你把關每個細節。</h2>
     <div class="cp-tri">
       <div><small>比一般印刷廠</small>更懂食品</div>
       <div><small>比設計公司</small>更懂生產</div>
@@ -612,7 +762,7 @@
       <details><summary>要多久？</summary><p>燙金約 1–2 個工作天；套版首次約 25 個工作天（要製版、做刀模），再版約 15 個工作天；全客製再加上設計約 2 週至 1 個月。節慶禮盒建議提早規劃。</p></details>
       <details><summary>可以先打樣嗎？</summary><p>可以，量產前一定先打樣確認尺寸、顏色與質感，約一週拿到。打樣費用在 LINE 說明。</p></details>
       <details><summary>最少要做多少？</summary><p>依盒型與加工不同，傳你的數量給我們，我們幫你找最划算的做法。</p></details>
-      <details><summary>只有 Logo，沒有設計稿可以嗎？</summary><p>可以，從輕客製開始，或由薪鼎的設計團隊從頭規劃。</p></details>
+      <details><summary>只有 Logo，沒有設計稿可以嗎？</summary><p>可以，從輕客製開始，或由品牌設計夥伴 SHINE.IN 從頭規劃。</p></details>
       <details><summary>已經有設計稿了呢？</summary><p>先看稿，確認盒型、紙材、加工做不做得出來，有更省的做法也會告訴你。</p></details>
       <details><summary>預算有限，怎麼做出質感？</summary><p>質感不一定靠貴的紙，一個燙金 Logo、搭對內襯，公版盒就能很不一樣。</p></details>
       <details><summary>要多少錢？</summary><p>依盒型、數量與加工而定，傳給我們後在 LINE 報價。</p></details>
@@ -622,9 +772,9 @@
 
 <section class="cp-end" id="contact">
   <div class="wrap">
-    <h2 class="cp-h2">你不需要懂包裝，也能開始做包裝。</h2>
-    <p>不管你手上是完整的設計稿、只有一個 Logo，還是只有一個想法，都可以先傳產品照、想做的數量給我們。從第一個想法，到第一批成品，我們陪你一起完成。</p>
-    <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener">用 LINE 開始聊</a>
+    <h2 class="cp-h2">這是老闆的一小步，卻是品牌的一大步。</h2>
+    <p>先預約一次品牌包裝諮詢。我們會了解你的需求與目標，判斷現在是否真的適合投資包裝；雙方有了共識，再一起開始。手上只有一個 Logo、甚至只有一個想法，也可以先傳產品照給我們。</p>
+    <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener">預約品牌包裝諮詢</a>
   </div>
 </section>
 
