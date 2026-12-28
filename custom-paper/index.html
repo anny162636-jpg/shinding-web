@@ -687,19 +687,146 @@
  .cp-duo2{grid-template-columns:1fr}.cp-duo2 .x{justify-self:center;margin:-14px 0}
  .cp-flow2{grid-template-columns:1fr 1fr}.cp-flow2 li{border-left:0;border-top:1px solid var(--line)}
 }
+/* v6 敘事：解決方案首屏、合作同一幕 */
+.cp-hero3{padding:0!important;background:linear-gradient(180deg,#f7f3ee,#fff)}
+.cp-hero3-in{display:grid;grid-template-columns:1.05fr 1fr;min-height:min(80vh,720px);align-items:stretch}
+.cp-hero3 .tx{display:flex;flex-direction:column;justify-content:center;padding:56px 48px 56px max(24px,calc((100vw - var(--container))/2 + 24px))}
+.cp-hero3 h1{font-size:clamp(32px,4vw,54px);line-height:1.25;margin:0 0 18px;color:var(--ink)}
+.cp-hero3 .sub{font-size:17px;line-height:1.9;color:var(--ink-soft);margin:0 0 26px;max-width:30em}
+.cp-hero3 .im{position:relative;overflow:hidden}
+.cp-hero3 .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cp-hero3 .im span{position:absolute;left:16px;bottom:16px;font-size:12.5px;padding:5px 12px;border-radius:9999px;background:rgba(0,0,0,.5);color:#fff}
+.cp-paths{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px}
+.cp-paths p{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--ink-soft);letter-spacing:.06em}
+.cp-paths a{display:block;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.cp-paths a:hover{border-color:var(--brand-purple);transform:translateY(-2px)}
+.cp-paths a.hot{border:2px solid var(--brand-purple)}
+.cp-paths b{display:block;font-size:16px;color:var(--brand-purple)}
+.cp-paths span{font-size:12.5px;color:var(--ink-soft)}
+.cp-st .get{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--purple-10);font-size:13.5px;line-height:1.7;text-align:left;color:var(--ink)}
+.cp-st .get b{display:block;font-size:12px;color:var(--brand-purple);letter-spacing:.06em}
+.cp-only{margin:26px auto 0;max-width:46em;text-align:center;font-size:16.5px;line-height:1.9;padding:18px 24px;border-radius:16px;background:#fff;border:1.5px solid var(--brand-purple)}
+.cp-only b{color:var(--brand-purple)}
+#team .cp-duo2{margin-top:36px}
+.cp-team2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.cp-team2 .col{border-radius:22px;padding:28px}
+.cp-team2 .sd{background:#fff;border:1px solid var(--line)}
+.cp-team2 .si{background:linear-gradient(160deg,#104A6E,#0c3d64);color:#FCF9F6;font-family:"Noto Serif TC","Songti TC",serif}
+.cp-team2 h3{font-size:20px;margin:0 0 16px}
+.cp-team2 h3 span{display:block;font:800 13px var(--font-en);letter-spacing:.16em;color:var(--deep-blue);margin-bottom:4px}
+.cp-team2 .si h3 span{color:#E6B182}
+.cp-team2 .pts{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.cp-team2 .pts li{font-size:14px;line-height:1.7;color:var(--ink-soft);padding-left:14px;border-left:3px solid var(--deep-blue)}
+.cp-team2 .pts b{display:block;font-size:15.5px;color:var(--ink)}
+.cp-team2 .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cp-team2 .strip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.cp-team2 .note{margin:8px 0 0;padding:0;background:none;font-size:12px;color:var(--ink-soft);text-align:right}
+.cp-team2 .cp-si-caps{grid-template-columns:1fr;margin:0 0 18px;border-top:0;gap:8px}
+.cp-team2 .cp-si-caps li{padding:0 0 0 0;display:grid;grid-template-columns:40px 1fr;font-size:13.5px}
+.cp-team2 .cp-si-caps li::before{font-size:20px;margin:0;grid-row:span 2}
+.cp-team2 .cp-si-caps b{font-size:15px;margin:0}
+.cp-team2 .cp-si-works{grid-template-columns:repeat(4,1fr);grid-template-rows:auto}
+.cp-team2 .cp-si-works a,.cp-team2 .cp-si-works a.w1,.cp-team2 .cp-si-works a:nth-child(4){grid-row:auto;grid-column:auto}
+.cp-team2 .cp-si-works img{aspect-ratio:1;height:auto}
+.cp-team2 .cp-si-works span{padding:24px 8px 6px;font-size:11px}
+.cp-team2 .cp-si-works span b{font-size:13px}
+.cp-rel-b{margin-top:22px;background:rgba(255,255,255,.04)!important;border-color:rgba(230,177,130,.35)!important}
+.cp-rel-b a{border-left-color:rgba(230,177,130,.35)!important;color:#FCF9F6}
+.cp-rel-b small{color:rgba(252,249,246,.6)}.cp-rel-b b{color:#E6B182;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px}.cp-rel-b span{color:rgba(252,249,246,.85)}
+@media (max-width:900px){
+ .cp-hero3-in{grid-template-columns:1fr}.cp-hero3 .im{aspect-ratio:4/3;order:-1}.cp-hero3 .tx{padding:36px 24px 44px}
+ .cp-paths{grid-template-columns:1fr}
+ .cp-team2{grid-template-columns:1fr}.cp-team2 .cp-si-works{grid-template-columns:1fr 1fr}
+}
 </style>
 <div class="cp">
 
-<section class="cp-hero2" aria-label="紙類客製服務">
-  <div class="wrap">
-    <p class="cp-h2-eb"><b>SHINE.IN</b> 品牌設計 <i>×</i> <b>SHINDING</b> 包裝製造</p>
-    <h1>先診斷品牌，再設計包裝。</h1>
-    <p class="sub">31 年包裝製造 × 品牌設計團隊，先釐清你的定位、預算與市場，再決定最值得投資的包裝。</p>
-    <div class="cp-btns">
-      <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">預約免費品牌包裝諮詢</a>
-      <a class="btn btn--ghost" href="#sipm">看 SIPM 怎麼做</a>
+<section class="cp-hero3" aria-label="紙類客製服務">
+  <div class="cp-hero3-in">
+    <div class="tx">
+      <p class="cp-h2-eb"><b>SHINE.IN</b> 品牌設計 <i>×</i> <b>SHINDING</b> 包裝製造</p>
+      <h1>讓你的包裝，<br>成為品牌的銷售引擎。</h1>
+      <p class="sub">從品牌策略、包裝設計到量產落地，品牌設計與包裝製造一起為你規劃。預算不同，也有適合你的做法。</p>
+      <div class="cp-btns">
+        <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">預約免費品牌包裝諮詢</a>
+        <a class="btn btn--ghost" href="#promise">看包裝怎麼幫你賣</a>
+      </div>
+      <div class="cp-paths">
+        <p>依預算選擇你的起點</p>
+        <a href="#help"><b>輕客製</b><span>公版盒＋燙金 Logo</span></a>
+        <a href="#help"><b>半客製</b><span>既有盒型＋專屬設計</span></a>
+        <a href="#sipm" class="hot"><b>全客製</b><span>SIPM 品牌包裝系統</span></a>
+      </div>
     </div>
-    <p class="cp-skip">已有設計稿？<a href="#help">直接看生產方案 →</a></p>
+    <div class="im"><img src="/cases/covers/mijiou.webp" alt="品牌整套包裝：禮盒、提袋與酥餅盒" fetchpriority="high"><span>品牌整套包裝｜MIJIOU 咪玖</span></div>
+  </div>
+</section>
+
+<section id="promise" class="cp-promise">
+  <div class="wrap">
+    <p class="cp-over">WHAT PACKAGING CAN DO FOR YOU</p>
+    <h2 class="cp-h2">好的包裝，會自己幫你賣。</h2>
+    <p class="cp-lead">包裝不只是保護產品的盒子。做對了，它會讓客人一眼記住你、願意多付一點、主動幫你拍照分享。</p>
+    <div class="cp-pro">
+      <article><span>01</span><h3>成為行走的廣告</h3><p class="k">讓產品被看見、被選擇</p><p>貨架上被一眼認出、送禮時被拍照分享。包裝替你提升利潤、擴展業績、拉開與同業的距離。</p></article>
+      <article><span>02</span><h3>品牌資產持續累積</h3><p class="k">不是一次性的設計</p><p>品牌規則一次建立，新品、節慶包裝與行銷素材都能延續使用，越做越快、越做越一致。</p></article>
+      <article><span>03</span><h3>創業小白也能做到</h3><p class="k">在預算內做對包裝</p><p>即使剛創業，也能依現況評估最適合的品牌方向，在預算內制定包裝策略，避免不必要的風險。</p></article>
+    </div>
+    <div class="cp-served">
+      <p>我們已協助這些產業打造全新品牌形象</p>
+      <ul><li>法式甜點</li><li>糕點烘焙</li><li>堅果瓜子</li><li>咖啡巧克力</li><li>花草果茶</li><li>乾拌麵</li><li>手工麻糬</li><li>蘿蔔糕</li><li>油飯</li><li>冷凍食品</li><li>烹飪調理包</li><li>醃製肉類</li><li>海鮮水產</li><li>日料餐廳</li><li>花草園藝</li><li>中醫診所</li><li>餐廳</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="sipm" class="cp-soft">
+  <div class="wrap">
+    <p class="cp-over">SIPM 2.0・INTELLIGENT BRAND PACKAGING</p>
+    <h2 class="cp-h2">我們用一套系統幫你做到：SIPM 品牌包裝系統。</h2>
+    <p class="cp-lead">不是接到需求就開始畫圖。我們先看懂你的品牌與市場，再把每一分包裝預算，花在真正能帶動銷售的地方。</p>
+    <div class="cp-hub">
+      <div class="cp-hub-v1"><small>SIPM 1.0・一次性專案</small><ol><li>品牌策略</li><li>品牌設計</li><li>包裝生產</li><li class="end">專案結束，下次重新開始</li></ol></div>
+      <div class="cp-hub-v2">
+        <small>SIPM 2.0・以 Brand DNA 為核心</small>
+        <div class="cp-dna">
+          <span class="st s"><b>S</b>策略</span><span class="st i"><b>I</b>智慧資產</span><span class="st p"><b>P</b>包裝製造</span><span class="st m"><b>M</b>行銷延伸</span>
+          <div class="core"><b>Brand DNA</b><span>品牌智慧核心</span><em>定位・客群・色彩・字體<br>語氣・產品資訊・設計規則</em></div>
+        </div>
+        <div class="cp-reuse"><b>每一次都從同一顆核心再應用 →</b><span>新品包裝</span><span>節慶禮盒</span><span>商品情境圖</span><span>社群素材</span><span>品牌網站</span></div>
+      </div>
+    </div>
+    <div class="cp-sipm">
+      <article class="cp-st"><span class="L">S</span><span class="en">STRATEGY</span><h3>品牌策略與商業診斷</h3><p>一對一深入了解你的現況與需求，透過競業調查與市場分析，確定品牌定位與核心價值，評估現階段最值得投資的包裝方向，避免盲目製作。</p><p class="get"><b>你會得到</b>品牌診斷・市場分析・包裝投資建議</p><span class="by">SHINE.IN</span></article>
+      <article class="cp-st"><span class="L">I</span><span class="en">INTELLIGENCE</span><h3>品牌智慧資產建設</h3><p>檢視品牌的健全程度，整理品牌 DNA、色彩、字體與視覺規範，建立一套設計師與 AI 都能理解、持續沿用的品牌規則。</p><p class="get"><b>你會得到</b>Brand DNA 品牌規範・AI 品牌規則</p><span class="by">SHINE.IN</span></article>
+      <article class="cp-st"><span class="L">P</span><span class="en">PACKAGING</span><h3>包裝設計與實體製造</h3><p>在預算內規劃盒型結構、版面設計與印刷加工，從打樣、對色到量產落地，讓包裝真正成為銷售的引擎，也化身行走的廣告。</p><p class="get"><b>你會得到</b>包裝完稿・打樣・量產成品</p><span class="by">SHINE.IN × SHINDING</span></article>
+      <article class="cp-st"><span class="L">M</span><span class="en">MARKETING</span><h3>智慧行銷與品牌延伸</h3><p>包裝完成後，把品牌延伸到商品情境圖、社群素材與品牌網站，讓你的品牌在對的地方被看見、被選擇。</p><p class="get"><b>你會得到</b>商品情境圖・社群素材・網站延伸</p><span class="by">SHINE.IN</span></article>
+    </div>
+    <p class="cp-only"><b>別人給不了的：</b>從策略、設計到量產，同一個團隊負責到底；品牌規則留在你手上，下一款新品直接沿用。</p>
+    <p class="cp-cred">品牌顧問 Andrea 擁有創業經驗，深刻理解創業路上的各種挑戰，已陪伴 200 餘家企業完成品牌包裝。</p>
+    <p style="text-align:center;margin-top:24px"><a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">預約品牌包裝諮詢</a></p>
+  </div>
+</section>
+
+<section id="vs">
+  <div class="wrap">
+    <p class="cp-over">WHY SIPM</p>
+    <h2 class="cp-h2">同樣是做包裝，差別在開始之前。</h2>
+    <div class="cp-vs">
+      <div class="hd a">一般的包裝設計服務</div><div class="hd v">VS</div><div class="hd b">SIPM 2.0 品牌包裝系統</div>
+      <div class="r"><span class="k">業主提出需求</span><div class="a">僅滿足客戶提出的設計需求</div><div class="b">設計前全盤檢視品牌健全程度，提供市場策略建議，評估現況適不適合投資包裝</div></div>
+      <div class="r"><span class="k">結構設計</span><div class="a">不一定擅長</div><div class="b">31 年包裝製造經驗，外盒、內襯與材質一起規劃</div></div>
+      <div class="r"><span class="k">版面設計</span><div class="a">依業主的主觀喜好</div><div class="b">依目標市場與品牌規範</div></div>
+      <div class="r"><span class="k">生產服務</span><div class="a">需自行再找包裝生產工廠</div><div class="b">設計與生產一站式整合，印刷、對色等專業問題一起把關</div></div>
+      <div class="r"><span class="k">包裝完成之後</span><div class="a">交件就結束</div><div class="b">品牌資產延伸到商品情境圖、社群素材與網站</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <p class="cp-over">ONE TEAM・TWO EXPERTISE</p>
+    <h2 class="cp-h2">專業製造 × 品牌設計，一起為你服務。</h2>
+    <p class="cp-lead">設計的人懂量產，製造的人懂品牌。你只要找一個窗口，兩邊的專業同時為你把關。</p>
     <div class="cp-duo2">
       <a class="pn si" href="#shinein">
         <div class="im"><img src="/cases/covers/hs.webp" alt="SHINE.IN 設計作品：紅山農產品牌禮盒" fetchpriority="high"></div>
@@ -727,119 +854,29 @@
       <li><b>03　SHINDING 製造</b>打樣・量產・交貨（生產報價）</li>
       <li><b>04　持續累積</b>品牌資產延伸到新品與行銷</li>
     </ol>
-  </div>
-</section>
-
-<section id="promise" class="cp-promise">
-  <div class="wrap">
-    <p class="cp-over">WHY SIPM 2.0</p>
-    <h2 class="cp-h2">不管你在哪個階段，都能做對品牌包裝。</h2>
-    <div class="cp-pro">
-      <article><span>01</span><h3>創業小白也能做到</h3><p class="k">在預算內規劃你的品牌</p><p>即使剛創業，也能依現況評估最適合的品牌方向，在預算內制定包裝策略，迅速打好品牌基礎，避免不必要的風險。</p></article>
-      <article><span>02</span><h3>持續累積的品牌資產</h3><p class="k">不是一次性的設計</p><p>品牌規則一次建立，新品、節慶包裝與行銷素材都能延續使用，越做越快、越做越一致。</p></article>
-      <article><span>03</span><h3>包裝成就你的銷售引擎</h3><p class="k">讓包裝幫你賣</p><p>包裝不只保護產品，更能提升利潤、擴展業績、提高競爭力，成為行走的廣告。</p></article>
-    </div>
-    <div class="cp-served">
-      <p>我們已協助這些產業打造全新品牌形象</p>
-      <ul><li>法式甜點</li><li>糕點烘焙</li><li>堅果瓜子</li><li>咖啡巧克力</li><li>花草果茶</li><li>乾拌麵</li><li>手工麻糬</li><li>蘿蔔糕</li><li>油飯</li><li>冷凍食品</li><li>烹飪調理包</li><li>醃製肉類</li><li>海鮮水產</li><li>日料餐廳</li><li>花草園藝</li><li>中醫診所</li><li>餐廳</li></ul>
-    </div>
-  </div>
-</section>
-
-<section id="sipm" class="cp-soft">
-  <div class="wrap">
-    <p class="cp-over">SIPM 2.0・INTELLIGENT BRAND PACKAGING</p>
-    <h2 class="cp-h2">SIPM 品牌包裝系統：四個階段，從零規劃到量產落地。</h2>
-    <p class="cp-lead">不是接到需求就開始畫圖。我們先看懂你的品牌與市場，再把每一分包裝預算，花在真正能帶動銷售的地方。</p>
-    <div class="cp-hub">
-      <div class="cp-hub-v1"><small>SIPM 1.0・一次性專案</small><ol><li>品牌策略</li><li>品牌設計</li><li>包裝生產</li><li class="end">專案結束，下次重新開始</li></ol></div>
-      <div class="cp-hub-v2">
-        <small>SIPM 2.0・以 Brand DNA 為核心</small>
-        <div class="cp-dna">
-          <span class="st s"><b>S</b>策略</span><span class="st i"><b>I</b>智慧資產</span><span class="st p"><b>P</b>包裝製造</span><span class="st m"><b>M</b>行銷延伸</span>
-          <div class="core"><b>Brand DNA</b><span>品牌智慧核心</span><em>定位・客群・色彩・字體<br>語氣・產品資訊・設計規則</em></div>
-        </div>
-        <div class="cp-reuse"><b>每一次都從同一顆核心再應用 →</b><span>新品包裝</span><span>節慶禮盒</span><span>商品情境圖</span><span>社群素材</span><span>品牌網站</span></div>
+    <div class="cp-team2">
+      <div class="col sd">
+        <h3><span>SHINDING</span>薪鼎做得到的</h3>
+        <ul class="pts"><li><b>盒型結構</b>275 款公版可延伸，外盒內襯一起規劃</li><li><b>紙塑整合</b>自家食品級塑膠內襯，一個窗口配齊</li><li><b>印刷加工</b>印刷、燙金、壓紋，質感細節到位</li><li><b>量產與交期</b>先打樣再量產；刀模印版保留，再版約 15 個工作天</li></ul>
+        <div class="strip"><img src="/assets/img/cp/craft-structure.webp" alt="紙盒結構：展開的刀模平面與摺好的成品盒" loading="lazy"><img src="/assets/img/cp/craft-insert.webp" alt="紙盒搭配透明塑膠內襯" loading="lazy"><img src="/assets/img/cp/craft-print.webp" alt="印刷加工細節" loading="lazy"><img src="/assets/img/cp/craft-foil.webp" alt="燙金細節" loading="lazy"><img src="/assets/img/cp/craft-emboss.webp" alt="壓紋細節" loading="lazy"></div>
+        <p class="note">工藝示意圖</p>
       </div>
-    </div>
-    <div class="cp-sipm">
-      <article class="cp-st"><span class="L">S</span><span class="en">STRATEGY</span><h3>品牌策略與商業診斷</h3><p>一對一深入了解你的現況與需求，透過競業調查與市場分析，確定品牌定位與核心價值，評估現階段最值得投資的包裝方向，避免盲目製作。</p><span class="by">SHINE.IN</span></article>
-      <article class="cp-st"><span class="L">I</span><span class="en">INTELLIGENCE</span><h3>品牌智慧資產建設</h3><p>檢視品牌的健全程度，整理品牌 DNA、色彩、字體與視覺規範，建立一套設計師與 AI 都能理解、持續沿用的品牌規則。</p><span class="by">SHINE.IN</span></article>
-      <article class="cp-st"><span class="L">P</span><span class="en">PACKAGING</span><h3>包裝設計與實體製造</h3><p>在預算內規劃盒型結構、版面設計與印刷加工，從打樣、對色到量產落地，讓包裝真正成為銷售的引擎，也化身行走的廣告。</p><span class="by">SHINE.IN × SHINDING</span></article>
-      <article class="cp-st"><span class="L">M</span><span class="en">MARKETING</span><h3>智慧行銷與品牌延伸</h3><p>包裝完成後，把品牌延伸到商品情境圖、社群素材與品牌網站，讓你的品牌在對的地方被看見、被選擇。</p><span class="by">SHINE.IN</span></article>
-    </div>
-    <p class="cp-cred">品牌顧問 Andrea 擁有創業經驗，深刻理解創業路上的各種挑戰，已陪伴 200 餘家企業完成品牌包裝。</p>
-    <p style="text-align:center;margin-top:24px"><a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">預約品牌包裝諮詢</a></p>
-  </div>
-</section>
-
-<section id="vs">
-  <div class="wrap">
-    <p class="cp-over">WHY SIPM</p>
-    <h2 class="cp-h2">同樣是做包裝，差別在開始之前。</h2>
-    <div class="cp-vs">
-      <div class="hd a">一般的包裝設計服務</div><div class="hd v">VS</div><div class="hd b">SIPM 2.0 品牌包裝系統</div>
-      <div class="r"><span class="k">業主提出需求</span><div class="a">僅滿足客戶提出的設計需求</div><div class="b">設計前全盤檢視品牌健全程度，提供市場策略建議，評估現況適不適合投資包裝</div></div>
-      <div class="r"><span class="k">結構設計</span><div class="a">不一定擅長</div><div class="b">31 年包裝製造經驗，外盒、內襯與材質一起規劃</div></div>
-      <div class="r"><span class="k">版面設計</span><div class="a">依業主的主觀喜好</div><div class="b">依目標市場與品牌規範</div></div>
-      <div class="r"><span class="k">生產服務</span><div class="a">需自行再找包裝生產工廠</div><div class="b">設計與生產一站式整合，印刷、對色等專業問題一起把關</div></div>
-      <div class="r"><span class="k">包裝完成之後</span><div class="a">交件就結束</div><div class="b">品牌資產延伸到商品情境圖、社群素材與網站</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="make">
-  <div class="wrap">
-    <p class="cp-over">SHINDING・MANUFACTURING &amp; ENGINEERING</p>
-    <h2 class="cp-h2">薪鼎｜專業包裝製造</h2>
-    <p class="cp-lead">31 年食品包裝製造經驗，把設計穩穩做成好用、好包、好運送的實體包裝。</p>
-    <div class="cp-craft">
-      <figure class="big"><img src="/assets/img/cp/craft-structure.webp" alt="紙盒結構：展開的刀模平面與摺好的成品盒" loading="lazy"><figcaption><b>盒型結構開發</b>275 款公版盒型可延伸，外盒與內襯一起規劃</figcaption></figure>
-      <figure><img src="/assets/img/cp/craft-insert.webp" alt="紙盒搭配透明塑膠內襯" loading="lazy"><figcaption><b>紙塑整合</b>自家食品級塑膠內襯，一個窗口配齊</figcaption></figure>
-      <figure><img src="/assets/img/cp/craft-print.webp" alt="印刷加工細節" loading="lazy"><figcaption><b>印刷加工</b>紙材選擇、印刷與表面處理建議</figcaption></figure>
-      <figure><img src="/assets/img/cp/craft-foil.webp" alt="燙金細節" loading="lazy"><figcaption><b>燙金</b>小量公版也能燙上品牌 Logo</figcaption></figure>
-      <figure><img src="/assets/img/cp/craft-emboss.webp" alt="壓紋細節" loading="lazy"><figcaption><b>壓紋</b>用觸感拉開質感差距</figcaption></figure>
-      <span class="cp-tag">工藝示意圖</span>
-    </div>
-    <div class="cp-tri">
-      <div><small>比一般印刷廠</small>更懂食品</div>
-      <div><small>比設計公司</small>更懂生產</div>
-      <div><small>比包材供應商</small>更懂品牌</div>
-    </div>
-    <div class="cp-cards">
-      <div class="cp-card"><span class="n">01</span><h3>不知道選哪個盒子？拍照問 AI</h3><p>31 年「什麼點心配什麼盒」的經驗，做成了 AI 找包裝。上傳照片或打幾個字，馬上看到適合的盒型。<br><a href="/ai-find/">試試 AI 找包裝 →</a></p></div>
-      <div class="cp-card"><span class="n">02</span><h3>量產前先打樣</h3><p>尺寸、顏色與質感先確認再量產，約一週拿到樣品，避免大量生產後才發現問題。</p></div>
-      <div class="cp-card"><span class="n">03</span><h3>加訂只要一句話</h3><p>規格、刀模、印版都幫你保留，下次在 LINE 說「同上次」就能加訂，再版約 15 個工作天。</p></div>
-    </div>
-    <p class="cp-trust">1995 年成立・累積服務 10,000+ 客戶・Google 評價 5.0</p>
-  </div>
-</section>
-
-<section id="shinein" class="cp-si">
-  <div class="wrap">
-    <div class="cp-si-head">
-      <img class="cp-si-logo" src="https://www.shineintw.com/assets/logo-ivory.png" alt="SHINE.IN 薪穎設計" width="180" loading="lazy">
-      <p class="cp-si-eb">BRAND STRATEGY × DESIGN × AI × PRODUCTION</p>
-    </div>
-    <h2 class="cp-si-h">薪穎｜品牌整合顧問與 AI 創新設計</h2>
-    <p class="cp-si-lead">整合品牌策略、視覺設計、生產資源與 AI 品牌應用，協助企業建立從實體到數位、可持續發展的品牌系統。</p>
-    <ol class="cp-si-caps">
+      <div class="col si">
+        <h3><span>SHINE.IN</span>薪穎做得到的</h3>
+        <ol class="cp-si-caps">
       <li><b>品牌顧問與設計總監主導</b>每個案子由品牌顧問親自把關方向</li>
       <li><b>跨領域專業設計資源</b>識別、包裝、插畫、網站與影像，依案子組隊</li>
       <li><b>多年食品產業品牌實戰</b>烘焙、伴手禮、農產與食品品牌 200 餘家</li>
       <li><b>從策略到生產落地</b>設計一開始就考慮盒型、材質與量產</li>
       <li><b>AI 品牌系統與數位應用</b>把品牌整理成 AI 讀得懂、能持續產出的規則</li>
     </ol>
-    <div class="cp-si-works">
+        <div class="cp-si-works">
       <a class="w1" href="/cases/hs.html"><img src="/cases/covers/hs.webp" alt="紅山農產 品牌策略與禮盒" loading="lazy"><span><b>紅山農產</b>品牌策略・識別・禮盒</span></a>
       <a href="/cases/bd.html"><img src="/cases/covers/bd.webp" alt="寶達香 品牌識別" loading="lazy"><span><b>寶達香</b>懷舊線與現代線品牌識別</span></a>
       <a href="/cases/mofa.html"><img src="/cases/covers/mofa.webp?v=5" alt="魔法香腸 品牌識別與包裝" loading="lazy"><span><b>魔法香腸</b>CIS・禮盒・提袋</span></a>
       <a href="/cases/guoyu.html"><img src="/cases/covers/guoyu.webp?v=3" alt="果予日抱 品牌策略與社群" loading="lazy"><span><b>果予日抱</b>品牌策略・吉祥物・社群</span></a>
     </div>
-    <div class="cp-rel">
-      <a href="https://www.shineintw.com/" target="_blank" rel="noopener"><small>COMPANY</small><b>SHINE.IN</b><span>品牌整合顧問與 AI 創新設計</span><i>認識 SHINE.IN ↗</i></a>
-      <a href="#sipm"><small>FOR FOOD PACKAGING</small><b>SIPM 2.0</b><span>智慧品牌包裝系統・與薪鼎整合的食品包裝解決方案</span><i>看 SIPM 怎麼做 ↓</i></a>
-      <a href="https://www.shineintw.com/ai-brand-system.html" target="_blank" rel="noopener"><small>FOR EVERY BRAND</small><b>AI SMART</b><span>AI 品牌智慧系統・跨產業的品牌資產建設與 AI 賦能</span><i>了解 AI SMART ↗</i></a>
+      </div>
     </div>
   </div>
 </section>
@@ -848,7 +885,7 @@
   <div class="wrap">
     <p class="cp-worry">也許你擔心……有了品牌、有了包裝，下一步該怎麼走？</p>
     <p class="cp-over">BEYOND PACKAGING × SHINE.IN AI SMART</p>
-    <h2 class="cp-h2">一次設計，延伸無限品牌價值。</h2>
+    <h2 class="cp-h2">用了這套系統，你會得到：一次設計，延伸無限品牌價值。</h2>
     <p class="cp-lead">同一個品牌，從一盒包裝開始，延伸到商品情境、社群、網站與新品。每一張都像同一個品牌，因為它們都來自同一份 Brand DNA。</p>
     <p class="cp-demo">概念示意：以下以虛構品牌「綠栖 LUXI」呈現，並非真實客戶案例。</p>
     <figure class="cp-b-hero"><img src="/assets/img/cp/luxi-pack.webp" alt="概念示意：綠栖 LUXI 抹茶曲奇禮盒" loading="lazy"><figcaption><b>01　從專屬品牌包裝開始</b>品牌策略 × 包裝設計 × 實體製造</figcaption></figure>
@@ -861,6 +898,11 @@
       <figure><img src="/assets/img/cp/luxi-social.webp" alt="概念示意：社群貼文" loading="lazy"><figcaption><b>04　品牌社群行銷素材</b>每一則都像同一個品牌</figcaption></figure>
       <figure><img src="/assets/img/cp/luxi-web.webp" alt="概念示意：品牌網站" loading="lazy"><figcaption><b>05　品牌網站與數位應用</b>包裝的視覺延伸到線上</figcaption></figure>
       <figure><img src="/assets/img/cp/luxi-family.webp" alt="概念示意：新品與節慶延伸" loading="lazy"><figcaption><b>06　新品與節慶設計延伸</b>新品不用從頭開始</figcaption></figure>
+    </div>
+<div class="cp-rel cp-rel-b">
+      <a href="https://www.shineintw.com/" target="_blank" rel="noopener"><small>COMPANY</small><b>SHINE.IN</b><span>品牌整合顧問與 AI 創新設計</span><i>認識 SHINE.IN ↗</i></a>
+      <a href="#sipm"><small>FOR FOOD PACKAGING</small><b>SIPM 2.0</b><span>智慧品牌包裝系統・與薪鼎整合的食品包裝解決方案</span><i>看 SIPM 怎麼做 ↓</i></a>
+      <a href="https://www.shineintw.com/ai-brand-system.html" target="_blank" rel="noopener"><small>FOR EVERY BRAND</small><b>AI SMART</b><span>AI 品牌智慧系統・跨產業的品牌資產建設與 AI 賦能</span><i>了解 AI SMART ↗</i></a>
     </div>
     <div class="cp-b-cta">
       <a class="btn" href="https://www.shineintw.com/ai-brand-system.html" target="_blank" rel="noopener">了解 AI SMART 品牌系統 ↗</a>
