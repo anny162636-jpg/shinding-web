@@ -943,6 +943,37 @@
 .cp-fold button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 26px;border-radius:18px;border:1.5px dashed var(--brand-purple);background:var(--purple-10);cursor:pointer;font:inherit;text-align:left}
 .cp-fold span{color:var(--ink-soft);font-size:15px}.cp-fold b{color:var(--brand-purple);font-size:16px}
 .cp-plan article[data-plan] .im img{object-position:center 100%}
+.cp-sipm4{margin-top:32px}
+.cp-sipm4 .core{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:0 auto;max-width:760px;padding:14px 26px;border-radius:9999px;background:linear-gradient(135deg,#b46abb,var(--brand-purple) 55%,#6e3274);color:#fff;text-align:center;box-shadow:0 18px 40px -22px rgba(146,72,152,.6);position:relative;z-index:1}
+.cp-sipm4 .core b{font:700 22px var(--font-en)}
+.cp-sipm4 .core span{font-size:14px;font-weight:600;opacity:.9}
+.cp-sipm4 .core em{font-style:normal;font-size:13px;opacity:.8}
+.cp-sipm4 .core{margin-bottom:18px}
+.cp-sipm4 .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;padding-top:30px}
+.cp-sipm4 .cols::before{content:"";position:absolute;top:0;left:calc((100% - 54px)/8);right:calc((100% - 54px)/8);height:2px;background:rgba(146,72,152,.3)}
+.cp-sipm4 .core::after{content:"";position:absolute;left:50%;bottom:-18px;width:2px;height:18px;background:rgba(146,72,152,.3)}
+.cp-sipm4 article{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 22px 22px;text-align:center;display:flex;flex-direction:column}
+.cp-sipm4 article::before{content:"";position:absolute;top:-30px;left:50%;width:2px;height:30px;background:rgba(146,72,152,.3)}
+.cp-sipm4 .ico{width:56px;height:56px;color:var(--brand-purple);margin:0 auto 12px}
+.cp-sipm4 .lt{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
+.cp-sipm4 .lt b{font:800 30px var(--font-en);color:var(--brand-purple);margin-right:6px;vertical-align:-3px}
+.cp-sipm4 .en{margin:2px 0 10px;font:500 13px var(--font-en);letter-spacing:.06em;color:var(--ink-soft)}
+.cp-sipm4 h3{margin:0;font-size:19px;color:var(--brand-purple);text-wrap:balance}
+.cp-sipm4 h3::after{content:"";display:block;width:40px;height:3px;border-radius:2px;background:var(--brand-purple);margin:14px auto}
+.cp-sipm4 .gain{margin:0 0 16px;font-size:15px;line-height:1.7;font-weight:600;color:var(--ink);text-wrap:balance}
+.cp-sipm4 .res{margin-top:auto;padding:12px 14px;border-radius:12px;background:var(--purple-10)}
+.cp-sipm4 .res span{display:block;font-size:12px;color:var(--brand-purple);font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+.cp-sipm4 .res p{margin:0;font-size:14px;font-weight:600;line-height:1.6}
+.cp-sipm4 details{margin-top:12px;text-align:left}
+.cp-sipm4 summary{cursor:pointer;font-size:13px;color:var(--ink-soft);text-align:center;list-style:none}
+.cp-sipm4 summary::-webkit-details-marker{display:none}
+.cp-sipm4 summary::after{content:" ＋";color:var(--brand-purple)}
+.cp-sipm4 details[open] summary::after{content:" －"}
+.cp-sipm4 dl{margin:10px 0 0;display:grid;grid-template-columns:70px 1fr;gap:6px 8px;font-size:13.5px;line-height:1.6}
+.cp-sipm4 dt{color:var(--ink-soft);font-size:12px;padding-top:2px}.cp-sipm4 dd{margin:0}
+.cp-sipm4 .av{color:#b4492f}
+@media (max-width:1000px){.cp-sipm4 .cols{grid-template-columns:1fr 1fr;padding-top:0}.cp-sipm4 .cols::before,.cp-sipm4 article::before,.cp-sipm4 .core::after{display:none}}
+@media (max-width:560px){.cp-sipm4 .cols{grid-template-columns:1fr}.cp-sipm4 .core{border-radius:20px}}
 </style>
 <div class="cp">
 
@@ -995,7 +1026,7 @@
         <div class="im"><img src="/cases/covers/xiangyuan.webp?v=2" alt="香園紀念教養院 烘焙禮盒：公版盒型＋品牌視覺" loading="lazy"><span class="tg">輕客製</span></div>
         <div class="dimr">
           <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">生產客製</span><span class="mt"><b class="on"></b><b></b><b></b></span><span class="v">公版盒</span></div>
-          <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b class="opt"></b><b class="opt"></b></span><span class="v">1–3 級自由搭配</span></div>
+          <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b></b><b></b></span><span class="v">基礎視覺應用</span></div>
         </div>
         <div class="bd">
           <p class="fit">適合<b>試水溫、預算有限</b></p><p class="gain">降低初期成本</p>
@@ -1013,7 +1044,7 @@
         <div class="im"><img src="/cases/covers/falemi.webp?v=4" alt="拼鮮 安東尼蛋撻：沿用公版蛋塔盒的專屬包裝設計" loading="lazy"><span class="tg">半客製・最多人選</span></div>
         <div class="dimr">
           <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">生產客製</span><span class="mt"><b class="on"></b><b class="on"></b><b></b></span><span class="v">沿用成熟盒型</span></div>
-          <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b class="opt"></b><b class="opt"></b></span><span class="v">1–3 級自由搭配</span></div>
+          <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b class="on"></b><b></b></span><span class="v">專屬包裝設計</span></div>
         </div>
         <div class="bd">
           <p class="fit">適合<b>已有穩定銷售的品牌</b></p><p class="gain">兼顧成本與差異化</p>
@@ -1031,7 +1062,7 @@
         <div class="im"><img src="/cases/covers/mijiou.webp" alt="MIJIOU 咪玖 從禮盒到提袋的整套品牌包裝" loading="lazy"><span class="tg">全客製</span></div>
         <div class="dimr">
           <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">生產客製</span><span class="mt"><b class="on"></b><b class="on"></b><b class="on"></b></span><span class="v">全新盒型</span></div>
-          <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b class="opt"></b><b class="opt"></b></span><span class="v">1–3 級自由搭配</span></div>
+          <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b class="on"></b><b class="on"></b></span><span class="v">品牌策略與智慧資產</span></div>
         </div>
         <div class="bd">
           <p class="fit">適合<b>特殊規格、完整品牌升級</b></p><p class="gain">高度客製化</p>
@@ -1072,16 +1103,45 @@
     <p class="cp-sipm-name"><b>SIPM 2.0</b>智慧品牌包裝整合系統</p>
     <h2 class="cp-h2">從一次包裝投資，建立持續成長的品牌資產。</h2>
     <p class="cp-lead">SIPM 2.0 結合品牌策略、智慧資產、包裝設計製造與 AI 行銷延伸。以 Brand DNA 為核心，每一次設計都會留下下一次能用的品牌資產。</p>
-    <div class="cp-sipm3">
-      <div class="cp-dna">
-        <span class="st s"><b>S</b>策略</span><span class="st i"><b>I</b>智慧資產</span><span class="st p"><b>P</b>包裝製造</span><span class="st m"><b>M</b>行銷延伸</span>
-        <div class="core"><b>Brand DNA</b><span>品牌智慧核心</span><em>定位・客群・色彩・字體<br>語氣・產品資訊・設計規則</em></div>
-      </div>
-      <div class="cp-stages">
-        <article><h3><i>S</i>品牌策略與商業診斷</h3><dl><dt>你可能遇到</dt><dd>不確定該投資什麼，怕做錯方向</dd><dt>我們提供</dt><dd>一對一品牌診斷、競業與市場分析</dd><dt class="av">幫你避免</dt><dd class="av">方向錯誤，把預算花在不需要的包裝上</dd><dt>你會得到</dt><dd class="g">減少錯誤投資，找到適合的發展方向</dd><dt class="r">可取得的成果</dt><dd class="r">品牌診斷、定位與包裝方向建議</dd></dl></article>
-        <article><h3><i>I</i>品牌智慧資產建設</h3><dl><dt>你可能遇到</dt><dd>每次設計都像重新開始，風格不一致</dd><dt>我們提供</dt><dd>整理 Brand DNA、視覺規範與 AI 品牌規則</dd><dt class="av">幫你避免</dt><dd class="av">每次重做都風格不一，換設計師或用 AI 就走樣</dd><dt>你會得到</dt><dd class="g">設計師與 AI 都能理解並延續的品牌規則</dd><dt class="r">可取得的成果</dt><dd class="r">品牌規範、Brand DNA、AI 品牌規則</dd></dl></article>
-        <article><h3><i>P</i>包裝設計與實體製造</h3><dl><dt>你可能遇到</dt><dd>設計好看卻做不出來，或成本失控</dd><dt>我們提供</dt><dd>包裝設計、盒型結構、打樣與量產</dd><dt class="av">幫你避免</dt><dd class="av">設計做不出來、反覆打樣、成本超支或交期延誤</dd><dt>你會得到</dt><dd class="g">美感、結構、成本、工藝與量產一次整合</dd><dt class="r">可取得的成果</dt><dd class="r">包裝設計、結構規劃與實體成品</dd></dl></article>
-        <article><h3><i>M</i>智慧行銷與品牌延伸</h3><dl><dt>你可能遇到</dt><dd>包裝做好了，行銷素材還要另外找人</dd><dt>我們提供</dt><dd>商品情境圖、社群素材、網站延伸</dd><dt class="av">幫你避免</dt><dd class="av">包裝做完就停，行銷素材與包裝風格對不起來</dd><dt>你會得到</dt><dd class="g">品牌資產持續用在新品、節慶與數位營運</dd><dt class="r">可取得的成果</dt><dd class="r">AI 行銷素材、品牌應用方案</dd></dl></article>
+    <div class="cp-sipm4">
+      <div class="core"><b>Brand DNA</b><span>品牌智慧核心</span><em>定位・客群・色彩・字體・語氣・產品資訊・設計規則</em></div>
+      <div class="cols">
+        <article class="st-s">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM16 26c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M24 26v5M10 31h28M10 31v4M24 31v4M38 31v4"/><circle cx="10" cy="39" r="3"/><circle cx="24" cy="39" r="3"/><circle cx="38" cy="39" r="3"/></svg>
+          <p class="lt"><b>S</b>階段</p>
+          <p class="en">Strategy</p>
+          <h3>品牌策略與商業診斷</h3>
+          <p class="gain">減少錯誤投資，找到適合的發展方向</p>
+          <div class="res"><span>可取得的成果</span><p>品牌診斷、定位與包裝方向建議</p></div>
+          <details><summary>這階段幫你解決什麼</summary><dl><dt>你可能遇到</dt><dd>不確定該投資什麼，怕做錯方向</dd><dt>我們提供</dt><dd>一對一品牌診斷、競業與市場分析</dd><dt class="av">幫你避免</dt><dd class="av">方向錯誤，把預算花在不需要的包裝上</dd></dl></details>
+        </article>
+        <article class="st-i">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6 39 14v20L24 42 9 34V14z"/><path d="M24 16l6 3.5v7L24 30l-6-3.5v-7z"/><path d="M24 6v10M39 14l-9 5.5M39 34l-9-7.5M24 42V30M9 34l9-7.5M9 14l9 5.5"/></svg>
+          <p class="lt"><b>I</b>階段</p>
+          <p class="en">Intelligent Assets</p>
+          <h3>品牌智慧資產建設</h3>
+          <p class="gain">設計師與 AI 都能理解並延續的品牌規則</p>
+          <div class="res"><span>可取得的成果</span><p>品牌規範、Brand DNA、AI 品牌規則</p></div>
+          <details><summary>這階段幫你解決什麼</summary><dl><dt>你可能遇到</dt><dd>每次設計都像重新開始，風格不一致</dd><dt>我們提供</dt><dd>整理 Brand DNA、視覺規範與 AI 品牌規則</dd><dt class="av">幫你避免</dt><dd class="av">每次重做都風格不一，換設計師或用 AI 就走樣</dd></dl></details>
+        </article>
+        <article class="st-p">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 24 9l16 7v17l-16 7-16-7z"/><path d="M8 16l16 7 16-7M24 23v17"/><path d="M15 12.5l16 7v6"/></svg>
+          <p class="lt"><b>P</b>階段</p>
+          <p class="en">Packaging</p>
+          <h3>包裝設計與實體製造</h3>
+          <p class="gain">美感、結構、成本、工藝與量產一次整合</p>
+          <div class="res"><span>可取得的成果</span><p>包裝設計、結構規劃與實體成品</p></div>
+          <details><summary>這階段幫你解決什麼</summary><dl><dt>你可能遇到</dt><dd>設計好看卻做不出來，或成本失控</dd><dt>我們提供</dt><dd>包裝設計、盒型結構、打樣與量產</dd><dt class="av">幫你避免</dt><dd class="av">設計做不出來、反覆打樣、成本超支或交期延誤</dd></dl></details>
+        </article>
+        <article class="st-m">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="36" height="24" rx="2"/><path d="M18 41h12M24 33v8"/><path d="M14 27l6-6 5 4 9-9"/><path d="M29 16h5v5"/></svg>
+          <p class="lt"><b>M</b>階段</p>
+          <p class="en">Marketing</p>
+          <h3>智慧行銷與品牌延伸</h3>
+          <p class="gain">品牌資產持續用在新品、節慶與數位營運</p>
+          <div class="res"><span>可取得的成果</span><p>AI 行銷素材、品牌應用方案</p></div>
+          <details><summary>這階段幫你解決什麼</summary><dl><dt>你可能遇到</dt><dd>包裝做好了，行銷素材還要另外找人</dd><dt>我們提供</dt><dd>商品情境圖、社群素材、網站延伸</dd><dt class="av">幫你避免</dt><dd class="av">包裝做完就停，行銷素材與包裝風格對不起來</dd></dl></details>
+        </article>
       </div>
     </div>
     <p class="cp-cred">品牌顧問 Andrea 擁有創業經驗，已陪伴 200 餘家企業完成品牌包裝。</p>
