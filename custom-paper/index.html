@@ -927,6 +927,22 @@
 .cp-plan .mt.free b.on{background:var(--brand-purple)}
 .cp-plan .mt.free b.opt{background:none;border:1.5px dashed var(--brand-purple);height:5px}
 @media (max-width:900px){.cp-dims{grid-template-columns:1fr}.cp-dims .lg{grid-row:auto}}
+.cp-pick{margin:22px 0 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14.5px;color:var(--ink-soft)}
+.cp-pick .hd::before{content:"👆 ";}
+.cp-pick b{color:var(--brand-purple)}
+.cp-pick .all{border:1px solid var(--brand-purple);background:#fff;color:var(--brand-purple);border-radius:9999px;padding:4px 14px;font:600 13px inherit;cursor:pointer}
+.cp-plan{margin-top:16px}
+.cp-plan article{cursor:pointer;transition:opacity .25s,transform .25s,box-shadow .25s}
+.cp-plan article:hover{transform:translateY(-3px)}
+.cp-plan article:focus-visible{outline:3px solid var(--brand-purple);outline-offset:3px}
+.cp-plan.picked article{opacity:.5}
+.cp-plan.picked article.sel{opacity:1;border:2px solid var(--brand-purple);box-shadow:0 18px 40px -20px rgba(146,72,152,.55)}
+.cp-plan.picked article.sel .tg{background:var(--brand-purple);color:#fff}
+.cp-off{display:none!important}
+.cp-fold{padding:28px 0}
+.cp-fold button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 26px;border-radius:18px;border:1.5px dashed var(--brand-purple);background:var(--purple-10);cursor:pointer;font:inherit;text-align:left}
+.cp-fold span{color:var(--ink-soft);font-size:15px}.cp-fold b{color:var(--brand-purple);font-size:16px}
+.cp-plan article[data-plan] .im img{object-position:center 100%}
 </style>
 <div class="cp">
 
@@ -973,9 +989,10 @@
       <p>兩個維度可以<strong>自由搭配</strong>，不是綁在一起的套餐。公版盒型也能搭配完整的品牌策略；SIPM 不等於必須重新開發盒型。</p>
       <ul class="dl"><li><i>1</i>基礎視覺應用</li><li><i>2</i>專屬包裝設計</li><li><i>3</i>品牌策略與智慧資產建設</li></ul>
     </div>
+    <p class="cp-pick" id="cp-pick"><span class="hd">點選最接近你的方案，下方只顯示相關內容</span><span class="on" hidden>目前顯示：<b></b>相關內容</span><button type="button" class="all" hidden>顯示全部 ✕</button></p>
     <div class="cp-plan">
-      <article>
-        <div class="im"><img src="/cases/falemi/s/gongban.webp" alt="公版盒型" loading="lazy"><span class="tg">輕客製</span></div>
+      <article data-plan="l" tabindex="0">
+        <div class="im"><img src="/cases/covers/xiangyuan.webp?v=2" alt="香園紀念教養院 烘焙禮盒：公版盒型＋品牌視覺" loading="lazy"><span class="tg">輕客製</span></div>
         <div class="dimr">
           <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">生產客製</span><span class="mt"><b class="on"></b><b></b><b></b></span><span class="v">公版盒</span></div>
           <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b class="opt"></b><b class="opt"></b></span><span class="v">1–3 級自由搭配</span></div>
@@ -989,11 +1006,11 @@
             <dt>預估交期</dt><dd>燙金約 1–2 個工作天</dd>
           </dl>
           <div class="more"><p>看更多案例</p><div class="th"><a href="/cases/mantou.html" title="饅頭君"><img src="/cases/covers/mantou.webp?v=3" alt="饅頭君" loading="lazy"></a><a href="/cases/danta.html" title="蛋塔男"><img src="/cases/covers/danta.webp?v=3" alt="蛋塔男" loading="lazy"></a><a href="/cases/fangzhou.html" title="方舟啟智教養院"><img src="/cases/covers/fangzhou.webp?v=3" alt="方舟啟智教養院" loading="lazy"></a><a class="all" href="/cases/#f=%E5%85%AC%E7%89%88%E7%9B%92%E5%9E%8B">更多<br>→</a></div></div>
-          <div class="acts"><a class="btn btn--ghost" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E6%83%B3%E5%81%9A%E5%85%AC%E7%89%88%E5%8C%85%E8%A3%9D%E5%A5%97%E7%89%88" target="_blank" rel="noopener">LINE 問輕客製</a><a class="lnk" href="/cases/#f=%E5%85%AC%E7%89%88%E7%9B%92%E5%9E%8B">看代表案例 →</a></div>
+          <div class="acts"><a class="btn btn--ghost" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E6%83%B3%E5%81%9A%E5%85%AC%E7%89%88%E5%8C%85%E8%A3%9D%E5%A5%97%E7%89%88" target="_blank" rel="noopener">LINE 問輕客製</a><a class="lnk" href="/cases/xiangyuan.html">代表案例：香園烘焙禮盒 →</a></div>
         </div>
       </article>
-      <article class="hot">
-        <div class="im"><img src="/cases/falemi/s/sc_meiwei.webp" alt="沿用公版盒型的品牌蛋塔盒" loading="lazy"><span class="tg">半客製・最多人選</span></div>
+      <article class="hot" data-plan="h" tabindex="0">
+        <div class="im"><img src="/cases/covers/falemi.webp?v=4" alt="拼鮮 安東尼蛋撻：沿用公版蛋塔盒的專屬包裝設計" loading="lazy"><span class="tg">半客製・最多人選</span></div>
         <div class="dimr">
           <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">生產客製</span><span class="mt"><b class="on"></b><b class="on"></b><b></b></span><span class="v">沿用成熟盒型</span></div>
           <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b class="opt"></b><b class="opt"></b></span><span class="v">1–3 級自由搭配</span></div>
@@ -1007,11 +1024,11 @@
             <dt>預估交期</dt><dd>首次約 25 個工作天；再版約 15 個工作天</dd>
           </dl>
           <div class="more"><p>看更多案例</p><div class="th"><a href="/cases/congge.html" title="聰哥團長"><img src="/cases/covers/congge.webp" alt="聰哥團長" loading="lazy"></a><a href="/cases/wumi.html" title="五麋人"><img src="/cases/covers/wumi.webp" alt="五麋人" loading="lazy"></a><a href="/cases/xiong.html" title="雄二家"><img src="/cases/covers/xiong.webp" alt="雄二家" loading="lazy"></a><a class="all" href="/cases/#f=%E5%85%AC%E7%89%88%E5%88%80%E6%A8%A1%E5%A5%97%E7%89%88">更多<br>→</a></div></div>
-          <div class="acts"><a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E6%83%B3%E5%81%9A%E5%85%AC%E7%89%88%E5%8C%85%E8%A3%9D%E5%A5%97%E7%89%88" target="_blank" rel="noopener">LINE 問半客製</a><a class="lnk" href="/cases/falemi.html">代表案例：一個蛋塔盒，三種花色 →</a></div>
+          <div class="acts"><a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E6%83%B3%E5%81%9A%E5%85%AC%E7%89%88%E5%8C%85%E8%A3%9D%E5%A5%97%E7%89%88" target="_blank" rel="noopener">LINE 問半客製</a><a class="lnk" href="/cases/falemi.html">代表案例：拼鮮蛋撻盒，一盒三花色 →</a></div>
         </div>
       </article>
-      <article>
-        <div class="im"><img src="/cases/covers/bibi.webp" alt="重新設計盒型的炸雞外帶盒" loading="lazy"><span class="tg">全客製</span></div>
+      <article data-plan="f" tabindex="0">
+        <div class="im"><img src="/cases/covers/mijiou.webp" alt="MIJIOU 咪玖 從禮盒到提袋的整套品牌包裝" loading="lazy"><span class="tg">全客製</span></div>
         <div class="dimr">
           <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">生產客製</span><span class="mt"><b class="on"></b><b class="on"></b><b class="on"></b></span><span class="v">全新盒型</span></div>
           <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b class="opt"></b><b class="opt"></b></span><span class="v">1–3 級自由搭配</span></div>
@@ -1025,7 +1042,7 @@
             <dt>預估交期</dt><dd>設計約 2 週至 1 個月，加上生產首次約 25 個工作天</dd>
           </dl>
           <div class="more"><p>看更多案例</p><div class="th"><a href="/cases/fulcon.html" title="富爾康"><img src="/cases/covers/fulcon.webp" alt="富爾康" loading="lazy"></a><a href="/cases/lj.html" title="老井極上燒肉"><img src="/cases/covers/lj.webp" alt="老井極上燒肉" loading="lazy"></a><a href="/cases/scone.html" title="尷尬司康"><img src="/cases/covers/scone.webp" alt="尷尬司康" loading="lazy"></a><a class="all" href="/cases/#f=%E7%9B%92%E5%9E%8B%E7%B5%90%E6%A7%8B%E8%A8%AD%E8%A8%88">更多<br>→</a></div></div>
-          <div class="acts"><a class="btn btn--ghost" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">LINE 問全客製</a><a class="lnk" href="/cases/bibi.html">代表案例：炸雞外帶盒 →</a></div>
+          <div class="acts"><a class="btn btn--ghost" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">LINE 問全客製</a><a class="lnk" href="/cases/mijiou.html">代表案例：MIJIOU 整套品牌包裝 →</a></div>
         </div>
       </article>
     </div>
@@ -1047,23 +1064,9 @@
   </div>
 </section>
 
-<!-- 04 代表案例 -->
-<section id="works">
-  <div class="wrap">
-    <p class="cp-bridge">真的做得到嗎？直接看案例。</p>
-    <h2 class="cp-h2">代表案例</h2>
-    <div class="cp-cases">
-      <a href="/cases/falemi.html"><img src="/cases/covers/falemi.webp" alt="一個蛋塔盒，三種花色" loading="lazy"><span class="t">半客製</span><h3>一個蛋塔盒，三種花色</h3><dl><dt>需求</dt><dd>想要自己的外帶盒，但不開模</dd><dt>做法</dt><dd>沿用公版蛋塔盒，設計三種專屬花色</dd><dt>交付</dt><dd>三款品牌外帶盒</dd></dl></a>
-      <a href="/cases/bibi.html"><img src="/cases/covers/bibi.webp" alt="炸雞外帶盒" loading="lazy"><span class="t">全客製</span><h3>炸雞外帶盒，從盒型開始設計</h3><dl><dt>需求</dt><dd>大小兩種份量都需要合適的外帶盒</dd><dt>做法</dt><dd>重新設計平放盒與手提盒結構</dd><dt>交付</dt><dd>平放盒、手提盒兩款</dd></dl></a>
-      <a href="/cases/mijiou.html"><img src="/cases/covers/mijiou.webp" alt="MIJIOU 整套品牌包裝" loading="lazy"><span class="t">品牌整合</span><h3>從禮盒到提袋的整套品牌包裝</h3><dl><dt>需求</dt><dd>多種包材希望呈現同一套品牌樣子</dd><dt>做法</dt><dd>商標優化，整理成一致的包裝系統</dd><dt>交付</dt><dd>禮盒封套、提袋腰封、酥餅盒、宅配箱</dd></dl></a>
-      <a href="/cases/hs.html"><img src="/cases/covers/hs.webp" alt="紅山農產" loading="lazy"><span class="t">品牌整合</span><h3>農產品牌，從策略開始</h3><dl><dt>需求</dt><dd>建立自己的農產品牌</dd><dt>做法</dt><dd>市場分析、品牌定位到標誌與禮盒設計</dd><dt>交付</dt><dd>品牌識別、3／5／10 斤禮盒</dd></dl></a>
-    </div>
-    <p style="margin-top:28px"><a class="btn btn--ghost" href="/cases/">看全部客製作品案例</a></p>
-  </div>
-</section>
-
+<div class="cp-fold" id="cp-fold" hidden><div class="wrap"><button type="button"><span>想讓品牌設計再升級？公版盒也能搭配完整品牌策略</span><b>展開 SIPM 2.0 智慧品牌包裝整合系統 ↓</b></button></div></div>
 <!-- 04 SIPM -->
-<section id="sipm">
+<section id="sipm" data-show="f" data-fold>
   <div class="wrap">
     <p class="cp-bridge">這些成果的背後，是同一套方法。</p>
     <p class="cp-sipm-name"><b>SIPM 2.0</b>智慧品牌包裝整合系統</p>
@@ -1086,7 +1089,7 @@
 </section>
 
 <!-- 05 比較 -->
-<section id="vs" class="cp-soft">
+<section id="vs" class="cp-soft" data-show="f" data-fold>
   <div class="wrap">
     <p class="cp-bridge">同樣是做包裝，差別在哪裡？</p>
     <h2 class="cp-h2">為什麼選擇 SIPM 2.0 智慧品牌包裝整合系統？</h2>
@@ -1102,7 +1105,7 @@
 </section>
 
 <!-- 06 雙專業 -->
-<section id="team">
+<section id="team" data-show="h f">
   <div class="wrap">
     <p class="cp-bridge">這套系統，由兩個專業一起完成。</p>
     <h2 class="cp-h2">兩大專業，共同實現你的品牌價值。</h2>
@@ -1135,7 +1138,7 @@
 </section>
 
 <!-- 07 Beyond -->
-<section id="beyond" class="cp-beyond">
+<section id="beyond" class="cp-beyond" data-show="f">
   <div class="wrap">
     <p class="cp-bridge lt">包裝完成之後呢？</p>
     <h2 class="cp-h2">包裝只是起點，品牌價值可以持續延伸。</h2>
@@ -1218,6 +1221,38 @@
 </section>
 
 </div>
+
+<script>
+(function(){
+  var plan=document.querySelector('.cp-plan'); if(!plan) return;
+  var cards=plan.querySelectorAll('article[data-plan]'), pick=document.getElementById('cp-pick'),
+      fold=document.getElementById('cp-fold'), secs=document.querySelectorAll('[data-show]'),
+      names={l:'輕客製',h:'半客製',f:'全客製'}, cur=null, opened=false;
+  function apply(){
+    plan.classList.toggle('picked',!!cur);
+    cards.forEach(function(c){c.classList.toggle('sel',c.dataset.plan===cur);c.setAttribute('aria-pressed',c.dataset.plan===cur)});
+    pick.querySelector('.hd').hidden=!!cur; pick.querySelector('.on').hidden=!cur; pick.querySelector('.all').hidden=!cur;
+    if(cur) pick.querySelector('.on b').textContent=names[cur];
+    var folded=false;
+    secs.forEach(function(sec){
+      var show=!cur||sec.dataset.show.split(' ').indexOf(cur)>-1;
+      if(!show&&sec.hasAttribute('data-fold')){ if(opened) show=true; else folded=true; }
+      sec.classList.toggle('cp-off',!show);
+    });
+    fold.hidden=!folded;
+  }
+  function choose(p){cur=(cur===p)?null:p;opened=false;apply();}
+  cards.forEach(function(c){
+    c.addEventListener('click',function(e){ if(e.target.closest('a,button,summary')) return; choose(c.dataset.plan); });
+    c.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();choose(c.dataset.plan);} });
+  });
+  pick.querySelector('.all').addEventListener('click',function(){cur=null;opened=false;apply();});
+  function openSipm(){opened=true;apply();}
+  fold.querySelector('button').addEventListener('click',function(){openSipm();document.getElementById('sipm').scrollIntoView({behavior:'smooth'});});
+  document.querySelectorAll('a[href="#sipm"]').forEach(function(a){a.addEventListener('click',openSipm);});
+  apply();
+})();
+</script>
 
 </main>
 <footer class="footer">
