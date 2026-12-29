@@ -949,8 +949,8 @@
 .cp-sipm4 .core span{font-size:14px;font-weight:600;opacity:.9}
 .cp-sipm4 .core em{font-style:normal;font-size:13px;opacity:.8}
 .cp-sipm4 .core{margin-bottom:18px}
-.cp-sipm4 .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;padding-top:30px}
-.cp-sipm4 .cols::before{content:"";position:absolute;top:0;left:calc((100% - 54px)/8);right:calc((100% - 54px)/8);height:2px;background:rgba(146,72,152,.3)}
+.cp-sipm4 .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;position:relative;padding-top:30px}
+.cp-sipm4 .cols::before{content:"";position:absolute;top:0;left:calc((100% - 108px)/8);right:calc((100% - 108px)/8);height:2px;background:rgba(146,72,152,.3)}
 .cp-sipm4 .core::after{content:"";position:absolute;left:50%;bottom:-18px;width:2px;height:18px;background:rgba(146,72,152,.3)}
 .cp-sipm4 article{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 22px 22px;text-align:center;display:flex;flex-direction:column}
 .cp-sipm4 article::before{content:"";position:absolute;top:-30px;left:50%;width:2px;height:30px;background:rgba(146,72,152,.3)}
@@ -974,6 +974,9 @@
 .cp-sipm4 .av{color:#b4492f}
 @media (max-width:1000px){.cp-sipm4 .cols{grid-template-columns:1fr 1fr;padding-top:0}.cp-sipm4 .cols::before,.cp-sipm4 article::before,.cp-sipm4 .core::after{display:none}}
 @media (max-width:560px){.cp-sipm4 .cols{grid-template-columns:1fr}.cp-sipm4 .core{border-radius:20px}}
+.cp-sipm4 article:not(:last-child)::after{content:"";position:absolute;right:-31px;top:50%;width:26px;height:26px;transform:translateY(-50%);border-radius:50%;background:var(--brand-purple) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E") center/15px no-repeat;box-shadow:0 0 0 4px #fff;z-index:2}
+.cp-sipm4 .flow{display:none}
+@media (max-width:1000px){.cp-sipm4 .cols{grid-template-columns:1fr;gap:34px;max-width:460px;margin:0 auto}.cp-sipm4 article:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-30px;transform:translateX(-50%) rotate(90deg)}}
 </style>
 <div class="cp">
 
