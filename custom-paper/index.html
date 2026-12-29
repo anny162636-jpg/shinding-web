@@ -887,6 +887,25 @@
 .cp-pair .si .tl b{color:#FCF9F6}
 .cp-pair-gain{margin:26px auto 0;max-width:760px;text-align:center;padding:20px 24px;border-radius:16px;background:var(--cp-soft);font-size:15.5px;color:var(--ink-soft);line-height:1.8}
 .cp-pair-gain b{display:block;font-size:19px;color:var(--ink);margin-bottom:4px}
+.cp-aivs{margin-top:32px}
+.cp-aivs h3{font-size:clamp(20px,2.2vw,26px);color:#fff;margin:0 0 16px}
+.cp-aivs .t{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+.cp-aivs .t>div{padding:14px 20px;font-size:15px;color:rgba(255,255,255,.72);border-top:1px solid rgba(255,255,255,.1)}
+.cp-aivs .t>div.b{background:rgba(230,177,130,.12);color:#fff;font-weight:600}
+.cp-aivs .t>div.h{border-top:0;font-size:13.5px;font-weight:700;color:rgba(255,255,255,.6);letter-spacing:.04em}
+.cp-aivs .t>div.h.b{color:#E6B182}
+.cp-end{text-align:left}
+.cp-end .cp-end-h{font-size:clamp(32px,4vw,52px);margin-bottom:6px}
+.cp-end .cp-end-sub{font-size:clamp(20px,2.4vw,30px);font-weight:700;color:#fff!important;margin:0 0 14px!important;max-width:none!important}
+.cp-end p{margin-left:0!important}
+.cp-end2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:760px}
+.cp-end2 a{display:block;padding:18px 22px;border-radius:16px;text-decoration:none;transition:transform .2s}
+.cp-end2 a:hover{transform:translateY(-3px)}
+.cp-end2 .w{background:#fff;color:var(--ink)}
+.cp-end2 .g{background:#E6B182;color:#2b1d10}
+.cp-end2 small{display:block;font-size:13px;opacity:.7;letter-spacing:.04em}
+.cp-end2 b{display:block;font-size:18px;margin-top:4px}
+@media (max-width:560px){.cp-end2{grid-template-columns:1fr}}
 </style>
 <div class="cp">
 
@@ -1001,10 +1020,25 @@
   </div>
 </section>
 
+<!-- 04 代表案例 -->
+<section id="works">
+  <div class="wrap">
+    <p class="cp-bridge">真的做得到嗎？直接看案例。</p>
+    <h2 class="cp-h2">代表案例</h2>
+    <div class="cp-cases">
+      <a href="/cases/falemi.html"><img src="/cases/covers/falemi.webp" alt="一個蛋塔盒，三種花色" loading="lazy"><span class="t">半客製</span><h3>一個蛋塔盒，三種花色</h3><dl><dt>需求</dt><dd>想要自己的外帶盒，但不開模</dd><dt>做法</dt><dd>沿用公版蛋塔盒，設計三種專屬花色</dd><dt>交付</dt><dd>三款品牌外帶盒</dd></dl></a>
+      <a href="/cases/bibi.html"><img src="/cases/covers/bibi.webp" alt="炸雞外帶盒" loading="lazy"><span class="t">全客製</span><h3>炸雞外帶盒，從盒型開始設計</h3><dl><dt>需求</dt><dd>大小兩種份量都需要合適的外帶盒</dd><dt>做法</dt><dd>重新設計平放盒與手提盒結構</dd><dt>交付</dt><dd>平放盒、手提盒兩款</dd></dl></a>
+      <a href="/cases/mijiou.html"><img src="/cases/covers/mijiou.webp" alt="MIJIOU 整套品牌包裝" loading="lazy"><span class="t">品牌整合</span><h3>從禮盒到提袋的整套品牌包裝</h3><dl><dt>需求</dt><dd>多種包材希望呈現同一套品牌樣子</dd><dt>做法</dt><dd>商標優化，整理成一致的包裝系統</dd><dt>交付</dt><dd>禮盒封套、提袋腰封、酥餅盒、宅配箱</dd></dl></a>
+      <a href="/cases/hs.html"><img src="/cases/covers/hs.webp" alt="紅山農產" loading="lazy"><span class="t">品牌整合</span><h3>農產品牌，從策略開始</h3><dl><dt>需求</dt><dd>建立自己的農產品牌</dd><dt>做法</dt><dd>市場分析、品牌定位到標誌與禮盒設計</dd><dt>交付</dt><dd>品牌識別、3／5／10 斤禮盒</dd></dl></a>
+    </div>
+    <p style="margin-top:28px"><a class="btn btn--ghost" href="/cases/">看全部客製作品案例</a></p>
+  </div>
+</section>
+
 <!-- 04 SIPM -->
 <section id="sipm">
   <div class="wrap">
-    <p class="cp-bridge">不管選哪一種，我們都用同一套方法，讓每一次投資都留下價值。</p>
+    <p class="cp-bridge">這些成果的背後，是同一套方法。</p>
     <p class="cp-sipm-name"><b>SIPM 2.0</b>智慧品牌包裝整合系統</p>
     <h2 class="cp-h2">從一次包裝投資，建立持續成長的品牌資產。</h2>
     <p class="cp-lead">SIPM 2.0 結合品牌策略、智慧資產、包裝設計製造與 AI 行銷延伸。以 Brand DNA 為核心，每一次設計都會留下下一次能用的品牌資產。</p>
@@ -1088,25 +1122,20 @@
       <figure><img src="/assets/img/cp/luxi-web.webp" alt="LUXI 品牌網站" loading="lazy"><figcaption><i>05</i>品牌網站與數位應用</figcaption></figure>
       <figure><img src="/assets/img/cp/luxi-family.webp" alt="LUXI 新品與節慶延伸" loading="lazy"><figcaption><i>06</i>新品及節慶包裝延伸</figcaption></figure>
     </div>
+    <div class="cp-aivs">
+      <h3>以後我是不是不用每次都重新找設計師？</h3>
+      <div class="t">
+        <div class="h">傳統品牌營運</div><div class="h b">AI SMART 品牌營運</div>
+        <div>每次活動重新溝通風格</div><div class="b">延用既有品牌規則</div>
+        <div>新品上市重新規劃素材</div><div class="b">根據品牌資產快速延伸</div>
+        <div>不同人製作，風格容易不一致</div><div class="b">以品牌規則協助維持一致性</div>
+        <div>仰賴外部設計資源</div><div class="b">建立內部日常內容生產能力</div>
+      </div>
+    </div>
     <div class="cp-ais">
       <div><small>SHINE.IN AI SMART</small><b>AI 品牌智慧系統</b><p>SHINE.IN 獨立提供的 AI 品牌智慧系統與企業品牌賦能服務，不限食品包裝產業。即使目前沒有包裝需求，也可以單獨諮詢。</p></div>
       <div class="bt"><a class="btn" href="https://www.shineintw.com/ai-brand-system.html" target="_blank" rel="noopener">探索 SHINE.IN AI SMART ↗</a><a class="btn btn--ghost" href="https://line.me/R/oaMessage/@476tyayj/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%20SHINE.IN%20%E5%93%81%E7%89%8C%E8%A8%AD%E8%A8%88%E8%88%87%20AI%20%E6%9C%8D%E5%8B%99%E3%80%82" target="_blank" rel="noopener">LINE 諮詢品牌與 AI</a></div>
     </div>
-  </div>
-</section>
-
-<!-- 08 真實案例 -->
-<section id="works" class="cp-soft">
-  <div class="wrap">
-    <p class="cp-bridge">說了這麼多，看看真實案例。</p>
-    <h2 class="cp-h2">真實客戶案例</h2>
-    <div class="cp-cases">
-      <a href="/cases/falemi.html"><img src="/cases/covers/falemi.webp" alt="一個蛋塔盒，三種花色" loading="lazy"><span class="t">半客製</span><h3>一個蛋塔盒，三種花色</h3><dl><dt>需求</dt><dd>想要自己的外帶盒，但不開模</dd><dt>做法</dt><dd>沿用公版蛋塔盒，設計三種專屬花色</dd><dt>交付</dt><dd>三款品牌外帶盒</dd></dl></a>
-      <a href="/cases/bibi.html"><img src="/cases/covers/bibi.webp" alt="炸雞外帶盒" loading="lazy"><span class="t">全客製</span><h3>炸雞外帶盒，從盒型開始設計</h3><dl><dt>需求</dt><dd>大小兩種份量都需要合適的外帶盒</dd><dt>做法</dt><dd>重新設計平放盒與手提盒結構</dd><dt>交付</dt><dd>平放盒、手提盒兩款</dd></dl></a>
-      <a href="/cases/mijiou.html"><img src="/cases/covers/mijiou.webp" alt="MIJIOU 整套品牌包裝" loading="lazy"><span class="t">品牌整合</span><h3>從禮盒到提袋的整套品牌包裝</h3><dl><dt>需求</dt><dd>多種包材希望呈現同一套品牌樣子</dd><dt>做法</dt><dd>商標優化，整理成一致的包裝系統</dd><dt>交付</dt><dd>禮盒封套、提袋腰封、酥餅盒、宅配箱</dd></dl></a>
-      <a href="/cases/hs.html"><img src="/cases/covers/hs.webp" alt="紅山農產" loading="lazy"><span class="t">品牌整合</span><h3>農產品牌，從策略開始</h3><dl><dt>需求</dt><dd>建立自己的農產品牌</dd><dt>做法</dt><dd>市場分析、品牌定位到標誌與禮盒設計</dd><dt>交付</dt><dd>品牌識別、3／5／10 斤禮盒</dd></dl></a>
-    </div>
-    <p style="margin-top:28px"><a class="btn btn--ghost" href="/cases/">看全部客製作品案例</a></p>
   </div>
 </section>
 
@@ -1117,7 +1146,7 @@
     <h2 class="cp-h2">兩種開始方式，選適合你的。</h2>
     <div class="cp-two">
       <div><small>已有設計稿</small><h3>直接生產</h3><ol><li>傳設計稿與數量</li><li>確認盒型、紙材與加工</li><li>打樣確認（約一週）</li><li>報價、量產與出貨</li></ol><a class="btn btn--ghost" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener">SENIOR DEED｜包裝生產詢價</a></div>
-      <div class="si"><small>需要策略、設計或 AI</small><h3>品牌包裝開發</h3><ol><li>預約免費品牌包裝諮詢</li><li>品牌診斷與方向建議</li><li>設計、打樣到量產</li><li>品牌資產延伸到行銷</li></ol><a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">預約品牌包裝諮詢</a></div>
+      <div class="si"><small>需要策略、設計或 AI</small><h3>品牌包裝開發</h3><ol><li>預約免費需求評估</li><li>品牌診斷與方向建議</li><li>設計、打樣到量產</li><li>品牌資產延伸到行銷</li></ol><a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">預約品牌包裝諮詢</a></div>
     </div>
     <div class="cp-prep1">
       <div class="cp-prep-box">
@@ -1150,13 +1179,14 @@
 <!-- 10 最終 CTA -->
 <section class="cp-end" id="contact">
   <div class="wrap">
-    <h2 class="cp-h2">不需要完整的 SIPM 2.0？<br>也可以從適合你的服務開始。</h2>
-    <p>手上只有一個 Logo、甚至只有一個想法，也可以先傳產品照給我們。我們會先了解你的需求，再建議最適合的起點。</p>
-    <div class="cp-duo">
-      <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener"><small>SENIOR DEED</small>包裝生產詢價</a>
-      <a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%20SHINE.IN%20%E5%93%81%E7%89%8C%E8%A8%AD%E8%A8%88%E8%88%87%20AI%20%E6%9C%8D%E5%8B%99%E3%80%82" target="_blank" rel="noopener"><small>SHINE.IN</small>品牌設計與 AI 諮詢</a>
+    <h2 class="cp-h2 cp-end-h">不確定怎麼開始？</h2>
+    <p class="cp-end-sub">告訴我們你的產品，其他的交給我們一起規劃。</p>
+    <p>不論預算大小、是否已有設計稿，都可以先進行需求評估。</p>
+    <div class="cp-end2">
+      <a class="w" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener"><small>SENIOR DEED 薪鼎</small><b>詢問包裝生產</b></a>
+      <a class="g" href="https://line.me/R/oaMessage/@476tyayj/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%20SHINE.IN%20%E5%93%81%E7%89%8C%E8%A8%AD%E8%A8%88%E8%88%87%20AI%20%E6%9C%8D%E5%8B%99%E3%80%82" target="_blank" rel="noopener"><small>SHINE.IN 薪穎</small><b>諮詢品牌與 AI</b></a>
     </div>
-    <p class="cp-duo-n">兩個按鈕都會開啟薪鼎官方 LINE，依你的需求由對應的團隊回覆。</p>
+    <p class="cp-duo-n">初步需求評估免費；品牌顧問與設計服務會在了解需求後另行報價。兩個按鈕都會開啟薪鼎官方 LINE。</p>
   </div>
 </section>
 
