@@ -906,6 +906,27 @@
 .cp-end2 small{display:block;font-size:13px;opacity:.7;letter-spacing:.04em}
 .cp-end2 b{display:block;font-size:18px;margin-top:4px}
 @media (max-width:560px){.cp-end2{grid-template-columns:1fr}}
+.cp-dims{margin-top:32px;padding:20px 24px;border-radius:18px;background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:center}
+.cp-dims .lg{display:flex;align-items:center;gap:8px;grid-row:span 2}
+.cp-dims .lg b{font-size:16px}
+.cp-dims .x{color:var(--brand-purple);font-size:20px;margin:0 4px}
+.cp-dims p{margin:0;font-size:14.5px;color:var(--ink-soft)}.cp-dims strong{color:var(--brand-purple)}
+.cp-dims .dl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cp-dims .dl li{font-size:13px;padding:4px 12px 4px 4px;border-radius:9999px;background:var(--purple-10);color:var(--brand-purple);font-weight:600;display:flex;align-items:center;gap:6px}
+.cp-dims .dl i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--brand-purple);color:#fff;display:grid;place-items:center;font:700 11px var(--font-en)}
+.cp .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#e9eef6;color:var(--deep-blue);flex:none}
+.cp .ic.d{background:var(--purple-10);color:var(--brand-purple)}
+.cp .ic svg{width:18px;height:18px}
+.cp-plan .dimr{padding:16px 24px 0;display:grid;gap:8px}
+.cp-plan .dimr .r{display:grid;grid-template-columns:30px 62px auto 1fr;gap:8px;align-items:center;font-size:13.5px}
+.cp-plan .dimr .k{color:var(--ink-soft);font-size:12.5px}
+.cp-plan .dimr .v{font-weight:600;color:var(--ink);text-align:right}
+.cp-plan .mt{display:flex;gap:4px}
+.cp-plan .mt b{width:16px;height:8px;border-radius:4px;background:#e3e6ec}
+.cp-plan .mt b.on{background:var(--deep-blue)}
+.cp-plan .mt.free b.on{background:var(--brand-purple)}
+.cp-plan .mt.free b.opt{background:none;border:1.5px dashed var(--brand-purple);height:5px}
+@media (max-width:900px){.cp-dims{grid-template-columns:1fr}.cp-dims .lg{grid-row:auto}}
 </style>
 <div class="cp">
 
@@ -947,9 +968,18 @@
     <p class="cp-bridge">知道包裝的價值後，你可能會想：我的預算夠嗎？</p>
     <h2 class="cp-h2">好的品牌包裝，不一定需要從零開始。</h2>
     <p class="cp-lead">三種方案是不同的客製深度，不是品牌專業程度的高低。我們依你的品牌階段、產品需求與預算，建議最適合的做法。</p>
+    <div class="cp-dims">
+      <div class="lg"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><b>生產客製深度</b><span class="x">×</span><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><b>品牌設計深度</b></div>
+      <p>兩個維度可以<strong>自由搭配</strong>，不是綁在一起的套餐。公版盒型也能搭配完整的品牌策略；SIPM 不等於必須重新開發盒型。</p>
+      <ul class="dl"><li><i>1</i>基礎視覺應用</li><li><i>2</i>專屬包裝設計</li><li><i>3</i>品牌策略與智慧資產建設</li></ul>
+    </div>
     <div class="cp-plan">
       <article>
         <div class="im"><img src="/cases/falemi/s/gongban.webp" alt="公版盒型" loading="lazy"><span class="tg">輕客製</span></div>
+        <div class="dimr">
+          <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">生產客製</span><span class="mt"><b class="on"></b><b></b><b></b></span><span class="v">公版盒</span></div>
+          <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b class="opt"></b><b class="opt"></b></span><span class="v">1–3 級自由搭配</span></div>
+        </div>
         <div class="bd">
           <p class="fit">適合<b>試水溫、預算有限</b></p><p class="gain">降低初期成本</p>
           <dl>
@@ -964,6 +994,10 @@
       </article>
       <article class="hot">
         <div class="im"><img src="/cases/falemi/s/sc_meiwei.webp" alt="沿用公版盒型的品牌蛋塔盒" loading="lazy"><span class="tg">半客製・最多人選</span></div>
+        <div class="dimr">
+          <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">生產客製</span><span class="mt"><b class="on"></b><b class="on"></b><b></b></span><span class="v">沿用成熟盒型</span></div>
+          <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b class="opt"></b><b class="opt"></b></span><span class="v">1–3 級自由搭配</span></div>
+        </div>
         <div class="bd">
           <p class="fit">適合<b>已有穩定銷售的品牌</b></p><p class="gain">兼顧成本與差異化</p>
           <dl>
@@ -978,6 +1012,10 @@
       </article>
       <article>
         <div class="im"><img src="/cases/covers/bibi.webp" alt="重新設計盒型的炸雞外帶盒" loading="lazy"><span class="tg">全客製</span></div>
+        <div class="dimr">
+          <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">生產客製</span><span class="mt"><b class="on"></b><b class="on"></b><b class="on"></b></span><span class="v">全新盒型</span></div>
+          <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b class="opt"></b><b class="opt"></b></span><span class="v">1–3 級自由搭配</span></div>
+        </div>
         <div class="bd">
           <p class="fit">適合<b>特殊規格、完整品牌升級</b></p><p class="gain">高度客製化</p>
           <dl>
@@ -991,17 +1029,6 @@
         </div>
       </article>
     </div>
-    <div class="cp-matrix">
-      <div class="hd"><b>兩個維度，自由搭配</b><span>生產客製深度與品牌設計深度不是綁在一起的套餐，依你的需求各自選擇。</span></div>
-      <div class="grid">
-        <div class="c h"></div><div class="c h">生產客製深度</div><div class="c h">品牌設計深度</div>
-        <div class="c k">Level 1</div><div class="c">輕客製</div><div class="c">基礎視覺應用</div>
-        <div class="c k">Level 2</div><div class="c">半客製</div><div class="c">專屬包裝設計</div>
-        <div class="c k">Level 3</div><div class="c">全客製</div><div class="c">品牌策略與智慧資產建設</div>
-      </div>
-      <p class="ex">例如：公版盒型（輕客製）也能搭配完整的品牌策略；全新盒型也可以只做基礎視覺。</p>
-    </div>
-    <p class="cp-note2">即使選擇公版或半客製，也能依需求加上品牌策略與設計服務。SIPM 不等於必須重新開發盒型。</p>
     <details class="cp-more"><summary>同樣是 6 入蛋黃酥禮盒，看看怎麼省</summary>
     <div class="cp-cmp-wrap">
     <table class="cp-cmp">
