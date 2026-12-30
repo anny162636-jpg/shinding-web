@@ -1062,6 +1062,44 @@
 .cp-sipm4 article.here{border:2px solid var(--deep-blue);box-shadow:0 18px 40px -24px rgba(30,77,129,.5)}
 .cp-sipm4 article.here .pin{background:var(--deep-blue);color:#fff}
 @media (max-width:1000px){.cp-sipm4 article .pin{white-space:normal;text-align:center;max-width:90%}}
+.cp-dx,.cp-q2{margin-top:36px}
+.cp .stp{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--brand-purple);display:flex;align-items:center;gap:10px}
+.cp .stp b{font:800 12px var(--font-en);letter-spacing:.1em;background:var(--brand-purple);color:#fff;padding:4px 10px;border-radius:9999px}
+.cp-dx h3,.cp-q2 h3{margin:0;font-size:clamp(22px,2.8vw,30px);text-wrap:balance}
+.cp-dx .ds,.cp-q2 .ds{margin:10px 0 0;max-width:780px;font-size:15.5px;line-height:1.8;color:var(--ink-soft)}
+.cp-q2 .echo{color:var(--brand-purple);font-weight:600;margin-right:6px}
+.cp-dx .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.cp-dx .opts button{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:20px;border-radius:18px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s}
+.cp-dx .opts button:hover{transform:translateY(-2px);border-color:var(--brand-purple)}
+.cp-dx .opts button.sel{border:2px solid var(--brand-purple);background:var(--purple-10);box-shadow:0 16px 36px -22px rgba(146,72,152,.6)}
+.cp-dx .opts .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--purple-10);color:var(--brand-purple);display:grid;place-items:center}
+.cp-dx .opts .sel .ic{background:var(--brand-purple);color:#fff}.cp-dx .opts .ic svg{width:24px;height:24px}
+.cp-dx .opts .tx{display:flex;flex-direction:column;gap:4px}
+.cp-dx .opts i{font:800 12px var(--font-en);font-style:normal;color:var(--brand-purple);letter-spacing:.1em}
+.cp-dx .opts b{font-size:16.5px;line-height:1.45}.cp-dx .opts small{font-size:14px;line-height:1.65;color:var(--ink-soft)}
+.cp-dx .skip{margin:16px 0 0;font-size:14.5px;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.cp-dx .skip a{color:var(--brand-purple);font-weight:600;text-decoration:none}
+.cp-dx .skip button{border:0;background:none;padding:0;font:600 14.5px inherit;color:var(--ink-soft);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cp-q2+.cp-plan{transition:opacity .3s}
+.cp-q2:not(.ready)+.cp-plan{opacity:.45}
+.cp-q2:not(.ready)+.cp-plan:hover{opacity:1}
+.cp-rec{margin-top:24px;padding:20px 24px;border-radius:18px;background:linear-gradient(135deg,#b46abb,var(--brand-purple) 55%,#6e3274);color:#fff}
+.cp-rec .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.cp-rec .hd span{font-size:13px;font-weight:700;letter-spacing:.06em;opacity:.85}
+.cp-rec .rp{font-size:24px}.cp-rec .rb{font-size:18px;color:#FFE08A}
+.cp-rec .rm{margin:8px 0 0;font-size:15px;line-height:1.75;opacity:.95}
+.cp-rec .ra{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.cp-rec .ra button{border:1.5px solid rgba(255,255,255,.75);background:none;color:#fff;border-radius:9999px;padding:6px 14px;font:600 13px inherit;cursor:pointer}
+.cp-rec .ra button:hover{background:#fff;color:var(--brand-purple)}
+.cp-rec+.cp-path{margin-top:16px}
+.cp-path .bf>div{padding:20px;border-radius:16px;border:1.5px solid var(--brand-purple);background:var(--purple-10);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.cp-path .bf>div[data-bf="a"]{border-color:var(--deep-blue);background:#eef3f9}
+.cp-path .bf b{font-size:18px}.cp-path .bf p{margin:0 0 6px!important}
+.cp-path .bf .lc{font-size:14px!important;color:var(--ink)!important}
+.cp-path .bf .lc button,.cp-path .bf .mini button{border:0;background:none;color:var(--brand-purple);font:700 14px inherit;cursor:pointer;padding:0 0 0 4px}
+.cp-path .bf .mini{display:flex;flex-wrap:wrap;gap:8px}
+.cp-path .bf .mini button{border:1.5px solid var(--brand-purple);border-radius:9999px;padding:6px 14px;background:#fff}
+@media (max-width:900px){.cp-dx .opts{grid-template-columns:1fr}}
 </style>
 <div class="cp">
 
@@ -1103,18 +1141,23 @@
     <p class="cp-bridge">知道包裝的價值後，你可能會想：我的預算夠嗎？</p>
     <h2 class="cp-h2">好的品牌包裝，不一定需要從零開始。</h2>
     <p class="cp-lead">三種方案是不同的客製深度，不是品牌專業程度的高低。我們依你的品牌階段、產品需求與預算，建議最適合的做法。</p>
-    <div class="cp-dims">
-      <div class="lg"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><b>生產客製深度</b><span class="x">×</span><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><b>品牌建設</b></div>
-      <p>生產深度看你的產品；品牌建設看你<strong>是否已經有品牌 VI</strong>。包裝是 VI 的延伸物，有了好的基底，才能成為有效的品牌資產。還沒有的話，半客製、全客製都可以加選 SIPM。</p>
-      <ul class="dl"><li><i>1</i>基礎視覺應用</li><li><i>2</i>專屬包裝設計</li><li class="add"><i>＋</i>SIPM 品牌建設（加選）</li></ul>
+    <div class="cp-dx" id="dx">
+      <p class="stp"><b>STEP 1</b>品牌現況</p>
+      <h3>你已經擁有完整的品牌 VI 了嗎？</h3>
+      <p class="ds">包裝是品牌視覺的延伸。有了好的品牌基礎，每一次設計才能持續累積品牌辨識度，成為未來新品開發、行銷與 AI 應用的有效品牌資產。</p>
+      <div class="opts"><button type="button" data-vi="a"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg></span><span class="tx"><i>A</i><b>已有完整品牌 VI</b><small>希望延續現有品牌風格，打造專屬包裝。</small></span></button><button type="button" data-vi="b"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 15V9l6 6V9"/></svg></span><span class="tx"><i>B</i><b>已有 Logo，但沒有完整 VI</b><small>希望提升包裝質感，建立更一致的品牌形象。</small></span></button><button type="button" data-vi="c"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></span><span class="tx"><i>C</i><b>正在建立新品牌，或希望重新升級品牌</b><small>希望從品牌定位、視覺設計到未來品牌應用完整規劃。</small></span></button></div>
+      <p class="skip">已有設計稿？<a href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener">直接詢問生產報價 →</a><button type="button" data-skip>先跳過，直接看包裝方案 ↓</button></p>
     </div>
-    <p class="cp-pick" id="cp-pick"><span class="hd">點選最接近你的方案，下方只顯示相關內容</span><span class="on" hidden>目前顯示：<b></b>相關內容</span><button type="button" class="all" hidden>顯示全部 ✕</button></p>
+    <div class="cp-q2" id="q2">
+      <p class="stp"><b>STEP 2</b>包裝需求</p>
+      <h3>你希望包裝做到什麼程度？</h3>
+      <p class="ds"><span class="echo"></span>品牌現況和包裝方案彼此獨立，任何品牌都可以選擇任何一種包裝方案。</p>
+    </div>
     <div class="cp-plan">
       <article data-plan="l" tabindex="0">
         <div class="im"><img src="/cases/covers/xiangyuan.webp?v=2" alt="香園紀念教養院 烘焙禮盒：公版盒型＋品牌視覺" loading="lazy"><span class="tg">輕客製</span></div>
         <div class="dimr">
-          <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">生產客製</span><span class="mt"><b class="on"></b><b></b><b></b></span><span class="v">公版盒</span></div>
-          <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b></b><b></b></span><span class="v">基礎視覺應用</span></div>
+          <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">包裝深度</span><span class="mt"><b class="on"></b><b></b><b></b></span><span class="v">公版包裝＋品牌加工</span></div>
         </div>
         <div class="bd">
           <p class="fit">適合<b>試水溫、預算有限</b></p><p class="gain">降低初期成本</p>
@@ -1131,9 +1174,7 @@
       <article class="hot" data-plan="h" tabindex="0">
         <div class="im"><img src="/cases/covers/falemi.webp?v=4" alt="拼鮮 安東尼蛋撻：沿用公版蛋塔盒的專屬包裝設計" loading="lazy"><span class="tg">半客製・最多人選</span></div>
         <div class="dimr">
-          <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">生產客製</span><span class="mt"><b class="on"></b><b class="on"></b><b></b></span><span class="v">沿用成熟盒型</span></div>
-          <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b class="on"></b><b class="opt"></b></span><span class="v">專屬包裝設計</span></div>
-          <p class="addon"><b>＋</b>還沒有品牌 VI？可加選 SIPM 品牌建設</p>
+          <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">包裝深度</span><span class="mt"><b class="on"></b><b class="on"></b><b></b></span><span class="v">成熟盒型＋專屬印刷</span></div>
         </div>
         <div class="bd">
           <p class="fit">適合<b>已有穩定銷售的品牌</b></p><p class="gain">兼顧成本與差異化</p>
@@ -1150,9 +1191,7 @@
       <article data-plan="f" tabindex="0">
         <div class="im"><img src="/cases/covers/mijiou.webp" alt="MIJIOU 咪玖 從禮盒到提袋的整套品牌包裝" loading="lazy"><span class="tg">全客製</span></div>
         <div class="dimr">
-          <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">生產客製</span><span class="mt"><b class="on"></b><b class="on"></b><b class="on"></b></span><span class="v">全新盒型</span></div>
-          <div class="r"><span class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="k">品牌設計</span><span class="mt free"><b class="on"></b><b class="on"></b><b class="opt"></b></span><span class="v">專屬包裝設計</span></div>
-          <p class="addon"><b>＋</b>還沒有品牌 VI？可加選 SIPM 品牌建設</p>
+          <div class="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="k">包裝深度</span><span class="mt"><b class="on"></b><b class="on"></b><b class="on"></b></span><span class="v">專屬結構＋客製生產</span></div>
         </div>
         <div class="bd">
           <p class="fit">適合<b>特殊規格、完整品牌升級</b></p><p class="gain">高度客製化</p>
@@ -1167,6 +1206,11 @@
         </div>
       </article>
     </div>
+    <div class="cp-rec" id="rec" hidden>
+      <div class="hd"><span>你的推薦方案</span><b class="rp"></b><b class="rb"></b></div>
+      <p class="rm"></p>
+      <p class="ra"><button type="button" data-re="vi">重新選擇品牌現況</button><button type="button" data-re="plan">重新選擇包裝方案</button></p>
+    </div>
     <div class="cp-path" data-path="l" hidden>
       <p class="eb">輕客製｜聰明起步</p>
       <h3 class="pth">小小的改變，就能讓你的產品更有品牌感。</h3>
@@ -1174,8 +1218,8 @@
       <div class="ba"><figure><img src="/cases/xiangyuan/s/sd1.webp" alt="薪鼎公版盒型＋公版設計" loading="lazy"><figcaption><i>BEFORE</i>薪鼎公版盒型＋公版設計</figcaption></figure><span class="arw" aria-hidden="true">→</span><figure><img src="/cases/xiangyuan/s/p1.webp" alt="換上香園的品牌標誌後" loading="lazy"><figcaption><i>AFTER</i>換上香園的品牌標誌後</figcaption></figure></div>
       <h4 class="sh">你可以獲得什麼？</h4>
       <ul class="gn"><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>降低初期成本</b><p>盒型與刀模都已完成，不必為了第一批貨先付開發費。</p></li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>彈性採購</b><p>小量就能開始，賣得好再加量，不用一次壓一大筆庫存。</p></li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>快速上市</b><p>燙金加工約 1–2 個工作天，新品、節慶檔期都來得及。</p></li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>提升品牌辨識度</b><p>同樣是一個盒子，放上你的 Logo，客人記住的就是你的品牌。</p></li></ul>
-      <div class="sps"><section class="sp"><span class="n">01</span><div class="c"><h4>成熟的公版包裝資源</h4><p>薪鼎有 275 款公版盒型，蛋黃酥、蛋塔、餅乾、禮盒到提袋，多數常見品項都找得到合適的尺寸；需要內襯固定產品，也能一起搭配。</p><p><a class="lk" href="/paper/overview/">看公版盒型 →</a></p></div></section><section class="sp"><span class="n">02</span><div class="c"><h4>輕客製可以做到什麼？</h4><div class="op"><div><b>燙金 Logo</b><p>質感最好，禮盒、送禮最常用。</p></div><div><b>品牌貼紙</b><p>最省、最有彈性，適合少量多樣。</p></div><div><b>公版設計換標誌</b><p>版面已經設計好，只換上你的標誌與品名。</p></div></div></div></section><section class="sp"><span class="n">03</span><div class="c"><h4>真實案例：香園烘焙禮盒</h4><p>香園紀念教養院的禮盒，盒型和版面都用薪鼎公版的「耀輝系列」，只換上自己的標誌與品名。6 規平放盒、9 規天地盒、平放袋到中秋提袋，一整套風格一致——不必開模、不必另外找設計，確認後就能安排生產。</p><p><a class="lk" href="/cases/xiangyuan.html">看香園完整案例 →</a></p><div class="tm"><a href="/cases/mantou.html"><img src="/cases/covers/mantou.webp?v=3" alt="饅頭君" loading="lazy"><span>饅頭君</span></a><a href="/cases/danta.html"><img src="/cases/covers/danta.webp?v=3" alt="蛋塔男" loading="lazy"><span>蛋塔男</span></a><a href="/cases/fangzhou.html"><img src="/cases/covers/fangzhou.webp?v=3" alt="方舟啟智教養院" loading="lazy"><span>方舟啟智教養院</span></a></div></div></section><section class="sp"><span class="n">04</span><div class="c"><h4>費用、數量與交期</h4><dl class="ft"><dt>費用組成</dt><dd>公版盒＋燙金版費＋燙金加工；不需要模具費與設計開發費</dd><dt>起訂量</dt><dd>小量即可，依盒型在 LINE 說明</dd><dt>交期</dt><dd>燙金約 1–2 個工作天</dd></dl></div></section><section class="sp"><span class="n">05</span><div class="c"><h4>怎麼開始？</h4><ol class="fl"><li>在 LINE 告訴我們產品與數量</li><li>推薦適合的公版盒型</li><li>提供 Logo，確認燙金或貼紙位置</li><li>生產、交貨</li></ol><div class="fq"><details><summary>量很少也可以做嗎？</summary><p>可以，輕客製就是為小量設計的。各盒型起訂量不同，詢問時會一併說明。</p></details><details><summary>用公版盒，會不會跟別人一樣？</summary><p>盒型相同，但放上你的 Logo 與品牌色，客人記住的是你的品牌。想要更明顯的差異，可以升級半客製，做專屬的印刷設計。</p></details><details><summary>我只有 Logo 圖片，沒有原始檔可以嗎？</summary><p>可以先傳來，我們確認能不能直接用於燙金或貼紙。</p></details></div></div></section></div>
-      <div class="pc"><a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E6%83%B3%E5%81%9A%E5%85%AC%E7%89%88%E5%8C%85%E8%A3%9D%E5%A5%97%E7%89%88" target="_blank" rel="noopener">幫我找到適合的公版客製包裝</a><p class="up">想讓整個盒面都是你品牌的樣子？<button type="button" data-go="h">看半客製 →</button></p></div>
+      <div class="sps"><section class="sp"><span class="n">01</span><div class="c"><h4>成熟的公版包裝資源</h4><p>薪鼎有 275 款公版盒型，蛋黃酥、蛋塔、餅乾、禮盒到提袋，多數常見品項都找得到合適的尺寸；需要內襯固定產品，也能一起搭配。</p><p><a class="lk" href="/paper/overview/">看公版盒型 →</a></p></div></section><section class="sp"><span class="n">02</span><div class="c"><h4>輕客製可以做到什麼？</h4><div class="op"><div><b>燙金 Logo</b><p>質感最好，禮盒、送禮最常用。</p></div><div><b>品牌貼紙</b><p>最省、最有彈性，適合少量多樣。</p></div><div><b>公版設計換標誌</b><p>版面已經設計好，只換上你的標誌與品名。</p></div></div></div></section><section class="sp"><span class="n">03</span><div class="c"><h4>真實案例：香園烘焙禮盒</h4><p>香園紀念教養院的禮盒，盒型和版面都用薪鼎公版的「耀輝系列」，只換上自己的標誌與品名。6 規平放盒、9 規天地盒、平放袋到中秋提袋，一整套風格一致——不必開模、不必另外找設計，確認後就能安排生產。</p><p><a class="lk" href="/cases/xiangyuan.html">看香園完整案例 →</a></p><div class="tm"><a href="/cases/mantou.html"><img src="/cases/covers/mantou.webp?v=3" alt="饅頭君" loading="lazy"><span>饅頭君</span></a><a href="/cases/danta.html"><img src="/cases/covers/danta.webp?v=3" alt="蛋塔男" loading="lazy"><span>蛋塔男</span></a><a href="/cases/fangzhou.html"><img src="/cases/covers/fangzhou.webp?v=3" alt="方舟啟智教養院" loading="lazy"><span>方舟啟智教養院</span></a></div></div></section><section class="sp"><span class="n">04</span><div class="c"><h4>你的品牌搭配</h4><div class="bf"><div data-bf="a"><b>延續你現有的品牌 VI</b><p>你的品牌基礎已經完整，我們直接進入包裝開發（SIPM 的 P 階段），照你的 VI 規範設計與生產，不需要另外購買品牌設計服務。</p></div><div data-bf="b"><b>建議加選：品牌視覺優化</b><p>以你現有的 Logo 為基礎，由 SHINE.IN 薪穎整理品牌色、字體與包裝應用規則。不必導入完整系統，這次的包裝和之後的新品就能維持一致。</p><a class="btn btn--ghost" data-ln="brand" href="https://line.me/R/oaMessage/@476tyayj/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%20SHINE.IN%20%E5%93%81%E7%89%8C%E8%A8%AD%E8%A8%88%E8%88%87%20AI%20%E6%9C%8D%E5%8B%99%E3%80%82" target="_blank" rel="noopener">LINE 諮詢品牌視覺優化</a></div><div data-bf="c"><b>建議搭配：SIPM 2.0 智慧品牌建設</b><p>從品牌策略、VI 到 AI 智慧資產一次建立，這次的包裝就是品牌的第一個實體成果，之後的行銷與 AI 應用都能延續。</p><p class="lc">新品牌只放上 Logo 比較難被記住，建議從半客製開始。<button type="button" data-go="h">改看半客製 →</button></p><button type="button" class="btn" data-sipm>看 SIPM 2.0 智慧品牌建設系統 ↓</button></div><div data-bf="x"><b>先告訴我們你的品牌現況</b><p>包裝是 VI 的延伸物，有了好的基底，才能成為有效的品牌資產。</p><p class="mini"><button type="button" data-vi="a">已有完整 VI</button><button type="button" data-vi="b">有 Logo，沒有完整 VI</button><button type="button" data-vi="c">新品牌／想升級</button></p></div></div></div></section><section class="sp"><span class="n">05</span><div class="c"><h4>費用、數量與交期</h4><dl class="ft"><dt>費用組成</dt><dd>公版盒＋燙金版費＋燙金加工；不需要模具費與設計開發費</dd><dt>起訂量</dt><dd>小量即可，依盒型在 LINE 說明</dd><dt>交期</dt><dd>燙金約 1–2 個工作天</dd></dl></div></section><section class="sp"><span class="n">06</span><div class="c"><h4>怎麼開始？</h4><ol class="fl"><li>在 LINE 告訴我們產品與數量</li><li>推薦適合的公版盒型</li><li>提供 Logo，確認燙金或貼紙位置</li><li>生產、交貨</li></ol><div class="fq"><details><summary>量很少也可以做嗎？</summary><p>可以，輕客製就是為小量設計的。各盒型起訂量不同，詢問時會一併說明。</p></details><details><summary>用公版盒，會不會跟別人一樣？</summary><p>盒型相同，但放上你的 Logo 與品牌色，客人記住的是你的品牌。想要更明顯的差異，可以升級半客製，做專屬的印刷設計。</p></details><details><summary>我只有 Logo 圖片，沒有原始檔可以嗎？</summary><p>可以先傳來，我們確認能不能直接用於燙金或貼紙。</p></details></div></div></section></div>
+      <div class="pc"><a class="btn" data-ln="pkg" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E6%83%B3%E5%81%9A%E5%85%AC%E7%89%88%E5%8C%85%E8%A3%9D%E5%A5%97%E7%89%88" target="_blank" rel="noopener">幫我找到適合的公版客製包裝</a><p class="up">想讓整個盒面都是你品牌的樣子？<button type="button" data-go="h">看半客製 →</button></p></div>
     </div>
     <div class="cp-path" data-path="h" hidden>
       <p class="eb">半客製｜精準投資</p>
@@ -1184,8 +1228,8 @@
       <div class="ba"><figure><img src="/cases/falemi/s/gongban.webp" alt="薪鼎公版蛋塔盒" loading="lazy"><figcaption><i>BEFORE</i>薪鼎公版蛋塔盒</figcaption></figure><span class="arw" aria-hidden="true">→</span><figure><img src="/cases/falemi/s/sc_anthony.webp" alt="拼鮮：同一個盒型，專屬設計" loading="lazy"><figcaption><i>AFTER</i>拼鮮：同一個盒型，專屬設計</figcaption></figure></div>
       <h4 class="sh">你可以獲得什麼？</h4>
       <ul class="gn"><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>節省結構開發成本</b><p>沿用已驗證的盒型與刀模，預算不必花在開模與反覆打樣。</p></li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>專屬包裝視覺</b><p>從版面、配色到燙金等加工，整個盒面都是你品牌的樣子。</p></li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>設計與製造整合</b><p>設計階段就確認紙材、印刷與加工，做得出來，成本也控制得住。</p></li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>系列商品視覺一致</b><p>同一個盒型換花色，口味、節慶系列一眼就是同一個品牌。</p></li></ul>
-      <div class="sps"><section class="sp"><span class="n">01</span><div class="c"><h4>薪鼎成熟的生產資源</h4><p>盒型已開好刀模、結構經過驗證；需要內襯固定產品，也能用現有的內襯一起搭配。印刷與加工工藝由薪鼎整合，你只要專心在品牌的樣子上。</p></div></section><section class="sp"><span class="n">02</span><div class="c"><h4>薪鼎 × 薪穎專業合作</h4><p>包裝設計由薪穎品牌設計團隊規劃，生產由薪鼎把關。設計稿一開始就照可生產的規格做，不會出現「畫得出來、做不出來」，也不用你在設計師和工廠之間來回傳話。</p><p><a class="lk" href="#team">看兩邊怎麼分工 ↓</a></p></div></section><section class="sp"><span class="n">03</span><div class="c"><h4>真實案例：一個蛋塔盒，三種品牌樣子</h4><p>法叻米食品用同一個薪鼎公版蛋塔盒，做出三種花色：拼鮮安東尼的黑底燙金、美味蛋塔的鵝黃插畫、凱貝爾的幾何色塊。盒型不變、免開模，每個品牌都有自己的樣子。</p><div class="tri"><img src="/cases/falemi/s/sc_anthony.webp" alt="拼鮮安東尼" loading="lazy"><img src="/cases/falemi/s/sc_meiwei.webp" alt="美味蛋塔" loading="lazy"><img src="/cases/falemi/s/sc_kaibeier.webp" alt="凱貝爾" loading="lazy"></div><p><a class="lk" href="/cases/falemi.html">看完整案例 →</a></p></div></section><section class="sp"><span class="n">04</span><div class="c"><h4>已經有品牌 VI 嗎？</h4><p>包裝是 VI 的延伸物，有了好的基底，才能成為有效的品牌資產。</p><div class="fk"><div><small>已經有品牌 VI</small><b>直接做專屬包裝設計＋生產</b><p>Logo、品牌色、字體都已經有了，把它們好好用在包裝上。</p><a class="btn btn--ghost" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E6%83%B3%E5%81%9A%E5%85%AC%E7%89%88%E5%8C%85%E8%A3%9D%E5%A5%97%E7%89%88" target="_blank" rel="noopener">LINE 問半客製</a></div><div class="b"><small>還沒有品牌 VI</small><b>從建立品牌開始</b><p>先把定位、識別與品牌規則建立起來，包裝一樣可以沿用成熟盒型。</p><button type="button" class="btn" data-sipm>看 SIPM 2.0 智慧品牌建設系統 ↓</button></div></div></div></section><section class="sp"><span class="n">05</span><div class="c"><h4>費用、流程、交期與常見問題</h4><dl class="ft"><dt>費用組成</dt><dd>印刷設計＋製版／刀模＋印刷生產（免開模）</dd><dt>起訂量</dt><dd>依盒型與印刷方式，詢價時說明</dd><dt>交期</dt><dd>首次約 25 個工作天；再版約 15 個工作天</dd></dl><ol class="fl"><li>選定盒型</li><li>包裝設計提案</li><li>打樣確認</li><li>量產、交貨</li></ol><div class="fq"><details><summary>半客製和全客製差在哪？</summary><p>半客製沿用成熟盒型，客製的是設計與印刷；全客製連盒型結構都重新開發。產品放得進現有盒型，半客製通常最划算。</p></details><details><summary>之後想換花色、出新口味可以嗎？</summary><p>可以。盒型不變，新花色只需要重新設計與製版印刷，不必重新開模。</p></details><details><summary>我已經有設計稿了？</summary><p>那就不需要設計，直接走生產詢價即可。</p></details></div></div></section></div>
-      <div class="pc"><a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E6%83%B3%E5%81%9A%E5%85%AC%E7%89%88%E5%8C%85%E8%A3%9D%E5%A5%97%E7%89%88" target="_blank" rel="noopener">規劃我的專屬品牌包裝</a><p class="up">產品放不進現有盒型，或想要獨一無二的結構？<button type="button" data-go="f">看全客製 →</button></p></div>
+      <div class="sps"><section class="sp"><span class="n">01</span><div class="c"><h4>薪鼎成熟的生產資源</h4><p>盒型已開好刀模、結構經過驗證；需要內襯固定產品，也能用現有的內襯一起搭配。印刷與加工工藝由薪鼎整合，你只要專心在品牌的樣子上。</p></div></section><section class="sp"><span class="n">02</span><div class="c"><h4>薪鼎 × 薪穎專業合作</h4><p>包裝設計由薪穎品牌設計團隊規劃，生產由薪鼎把關。設計稿一開始就照可生產的規格做，不會出現「畫得出來、做不出來」，也不用你在設計師和工廠之間來回傳話。</p><p><a class="lk" href="#team">看兩邊怎麼分工 ↓</a></p></div></section><section class="sp"><span class="n">03</span><div class="c"><h4>真實案例：一個蛋塔盒，三種品牌樣子</h4><p>法叻米食品用同一個薪鼎公版蛋塔盒，做出三種花色：拼鮮安東尼的黑底燙金、美味蛋塔的鵝黃插畫、凱貝爾的幾何色塊。盒型不變、免開模，每個品牌都有自己的樣子。</p><div class="tri"><img src="/cases/falemi/s/sc_anthony.webp" alt="拼鮮安東尼" loading="lazy"><img src="/cases/falemi/s/sc_meiwei.webp" alt="美味蛋塔" loading="lazy"><img src="/cases/falemi/s/sc_kaibeier.webp" alt="凱貝爾" loading="lazy"></div><p><a class="lk" href="/cases/falemi.html">看完整案例 →</a></p></div></section><section class="sp"><span class="n">04</span><div class="c"><h4>你的品牌搭配</h4><div class="bf"><div data-bf="a"><b>延續你現有的品牌 VI</b><p>你的品牌基礎已經完整，我們直接進入包裝開發（SIPM 的 P 階段），照你的 VI 規範設計與生產，不需要另外購買品牌設計服務。</p></div><div data-bf="b"><b>建議加選：品牌視覺優化</b><p>以你現有的 Logo 為基礎，由 SHINE.IN 薪穎整理品牌色、字體與包裝應用規則。不必導入完整系統，這次的包裝和之後的新品就能維持一致。</p><a class="btn btn--ghost" data-ln="brand" href="https://line.me/R/oaMessage/@476tyayj/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%20SHINE.IN%20%E5%93%81%E7%89%8C%E8%A8%AD%E8%A8%88%E8%88%87%20AI%20%E6%9C%8D%E5%8B%99%E3%80%82" target="_blank" rel="noopener">LINE 諮詢品牌視覺優化</a></div><div data-bf="c"><b>建議搭配：SIPM 2.0 智慧品牌建設</b><p>從品牌策略、VI 到 AI 智慧資產一次建立，這次的包裝就是品牌的第一個實體成果，之後的行銷與 AI 應用都能延續。</p><p class="lc">新品牌只放上 Logo 比較難被記住，建議從半客製開始。<button type="button" data-go="h">改看半客製 →</button></p><button type="button" class="btn" data-sipm>看 SIPM 2.0 智慧品牌建設系統 ↓</button></div><div data-bf="x"><b>先告訴我們你的品牌現況</b><p>包裝是 VI 的延伸物，有了好的基底，才能成為有效的品牌資產。</p><p class="mini"><button type="button" data-vi="a">已有完整 VI</button><button type="button" data-vi="b">有 Logo，沒有完整 VI</button><button type="button" data-vi="c">新品牌／想升級</button></p></div></div></div></section><section class="sp"><span class="n">05</span><div class="c"><h4>費用、流程、交期與常見問題</h4><dl class="ft"><dt>費用組成</dt><dd>印刷設計＋製版／刀模＋印刷生產（免開模）</dd><dt>起訂量</dt><dd>依盒型與印刷方式，詢價時說明</dd><dt>交期</dt><dd>首次約 25 個工作天；再版約 15 個工作天</dd></dl><ol class="fl"><li>選定盒型</li><li>包裝設計提案</li><li>打樣確認</li><li>量產、交貨</li></ol><div class="fq"><details><summary>半客製和全客製差在哪？</summary><p>半客製沿用成熟盒型，客製的是設計與印刷；全客製連盒型結構都重新開發。產品放得進現有盒型，半客製通常最划算。</p></details><details><summary>之後想換花色、出新口味可以嗎？</summary><p>可以。盒型不變，新花色只需要重新設計與製版印刷，不必重新開模。</p></details><details><summary>我已經有設計稿了？</summary><p>那就不需要設計，直接走生產詢價即可。</p></details></div></div></section></div>
+      <div class="pc"><a class="btn" data-ln="pkg" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E6%83%B3%E5%81%9A%E5%85%AC%E7%89%88%E5%8C%85%E8%A3%9D%E5%A5%97%E7%89%88" target="_blank" rel="noopener">規劃我的專屬品牌包裝</a><p class="up">產品放不進現有盒型，或想要獨一無二的結構？<button type="button" data-go="f">看全客製 →</button></p></div>
     </div>
     <div class="cp-path" data-path="f" hidden>
       <p class="eb">全客製｜創造獨特價值</p>
@@ -1194,8 +1238,8 @@
       <div class="ba"><figure><img src="/assets/img/cp/craft-structure.webp" alt="專屬結構規劃（示意）" loading="lazy"><figcaption><i>BEFORE</i>專屬結構規劃（示意）</figcaption></figure><span class="arw" aria-hidden="true">→</span><figure><img src="/cases/covers/mijiou.webp" alt="MIJIOU：完整的品牌包裝成果" loading="lazy"><figcaption><i>AFTER</i>MIJIOU：完整的品牌包裝成果</figcaption></figure></div>
       <h4 class="sh">你可以獲得什麼？</h4>
       <ul class="gn"><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>專屬產品結構</b><p>依產品尺寸、重量與擺放方式設計，不再遷就現成的盒子。</p></li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>紙塑整合開發</b><p>紙盒與塑膠內襯一起規劃，固定、保護與開盒體驗一次到位。</p></li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>材質與工藝規劃</b><p>紙材、燙金、壓紋等工藝在設計階段就評估，美感與成本一起顧。</p></li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>獨特品牌體驗</b><p>從打開盒子的那一刻起，就是只屬於你品牌的體驗。</p></li></ul>
-      <div class="sps"><section class="sp"><span class="n">01</span><div class="c"><h4>特殊產品的包裝解決方案</h4><p>尺寸特殊、容易碰撞、需要固定或陳列——現成盒型放不下、放不好的時候，就從結構開始解決。</p><p><a class="lk" href="/cases/bibi.html">案例：炸雞外帶盒，從盒型開始設計 →</a></p></div></section><section class="sp"><span class="n">02</span><div class="c"><h4>薪鼎的工程與製造能力</h4><p>31 年包裝製造經驗，結構設計、紙塑整合、印刷與加工工藝、打樣到量產，同一個團隊把關。</p></div></section><section class="sp"><span class="n">03</span><div class="c"><h4>薪鼎 × 薪穎專業合作</h4><p>品牌與包裝設計由薪穎規劃，結構與量產由薪鼎負責，兩邊從第一天就一起討論，設計和製造不脫節。</p><p><a class="lk" href="#team">看兩邊怎麼分工 ↓</a></p></div></section><section class="sp"><span class="n">04</span><div class="c"><h4>完整開發案例：MIJIOU 咪玖</h4><dl class="ft"><dt>需求</dt><dd>多種包材，希望呈現同一套品牌樣子</dd><dt>做法</dt><dd>先優化商標、建立核心視覺，再延伸到禮盒封套、提袋腰封、酥餅盒與宅配箱</dd><dt>成果</dt><dd>2022–2024 年長期合作，每一年的新包材都延續同一套品牌</dd></dl><p><a class="lk" href="/cases/mijiou.html">看完整案例 →</a></p></div></section><section class="sp"><span class="n">05</span><div class="c"><h4>已經有品牌 VI 嗎？</h4><p>包裝是 VI 的延伸物，有了好的基底，才能成為有效的品牌資產。</p><div class="fk"><div><small>已經有品牌 VI</small><b>直接開發專屬包裝</b><p>結構、設計到量產，為你的產品量身打造。</p><a class="btn btn--ghost" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">LINE 問全客製</a></div><div class="b"><small>還沒有品牌 VI</small><b>先建立品牌，再開發包裝</b><p>從品牌策略、VI 到 AI 智慧資產，包裝是其中最重要的成果。</p><button type="button" class="btn" data-sipm>看 SIPM 2.0 智慧品牌建設系統 ↓</button></div></div></div></section><section class="sp"><span class="n">06</span><div class="c"><h4>專案費用、合作流程與常見問題</h4><dl class="ft"><dt>費用組成</dt><dd>品牌／包裝設計＋打樣＋刀模製版＋生產</dd><dt>起訂量</dt><dd>依結構與材質評估，詢價時說明</dd><dt>交期</dt><dd>設計約 2 週至 1 個月，加上生產首次約 25 個工作天</dd></dl><ol class="fl"><li>需求評估</li><li>結構與設計提案</li><li>打樣確認</li><li>量產、交貨</li></ol><div class="fq"><details><summary>全客製一定要很大的量嗎？</summary><p>起訂量依結構與材質而定，評估時會一起說明。不確定量夠不夠，可以先聊。</p></details><details><summary>可以先做一部分嗎？</summary><p>可以。例如先開發主力禮盒，其他包材沿用公版，之後再逐步延伸。</p></details><details><summary>從開始到交貨要多久？</summary><p>設計約 2 週至 1 個月，打樣確認後進入量產，首次生產約 25 個工作天。</p></details></div></div></section></div>
-      <div class="pc"><a class="btn" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">預約專屬包裝開發評估</a></div>
+      <div class="sps"><section class="sp"><span class="n">01</span><div class="c"><h4>特殊產品的包裝解決方案</h4><p>尺寸特殊、容易碰撞、需要固定或陳列——現成盒型放不下、放不好的時候，就從結構開始解決。</p><p><a class="lk" href="/cases/bibi.html">案例：炸雞外帶盒，從盒型開始設計 →</a></p></div></section><section class="sp"><span class="n">02</span><div class="c"><h4>薪鼎的工程與製造能力</h4><p>31 年包裝製造經驗，結構設計、紙塑整合、印刷與加工工藝、打樣到量產，同一個團隊把關。</p></div></section><section class="sp"><span class="n">03</span><div class="c"><h4>薪鼎 × 薪穎專業合作</h4><p>品牌與包裝設計由薪穎規劃，結構與量產由薪鼎負責，兩邊從第一天就一起討論，設計和製造不脫節。</p><p><a class="lk" href="#team">看兩邊怎麼分工 ↓</a></p></div></section><section class="sp"><span class="n">04</span><div class="c"><h4>完整開發案例：MIJIOU 咪玖</h4><dl class="ft"><dt>需求</dt><dd>多種包材，希望呈現同一套品牌樣子</dd><dt>做法</dt><dd>先優化商標、建立核心視覺，再延伸到禮盒封套、提袋腰封、酥餅盒與宅配箱</dd><dt>成果</dt><dd>2022–2024 年長期合作，每一年的新包材都延續同一套品牌</dd></dl><p><a class="lk" href="/cases/mijiou.html">看完整案例 →</a></p></div></section><section class="sp"><span class="n">05</span><div class="c"><h4>你的品牌搭配</h4><div class="bf"><div data-bf="a"><b>延續你現有的品牌 VI</b><p>你的品牌基礎已經完整，我們直接進入包裝開發（SIPM 的 P 階段），照你的 VI 規範設計與生產，不需要另外購買品牌設計服務。</p></div><div data-bf="b"><b>建議加選：品牌視覺優化</b><p>以你現有的 Logo 為基礎，由 SHINE.IN 薪穎整理品牌色、字體與包裝應用規則。不必導入完整系統，這次的包裝和之後的新品就能維持一致。</p><a class="btn btn--ghost" data-ln="brand" href="https://line.me/R/oaMessage/@476tyayj/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%20SHINE.IN%20%E5%93%81%E7%89%8C%E8%A8%AD%E8%A8%88%E8%88%87%20AI%20%E6%9C%8D%E5%8B%99%E3%80%82" target="_blank" rel="noopener">LINE 諮詢品牌視覺優化</a></div><div data-bf="c"><b>建議搭配：SIPM 2.0 智慧品牌建設</b><p>從品牌策略、VI 到 AI 智慧資產一次建立，這次的包裝就是品牌的第一個實體成果，之後的行銷與 AI 應用都能延續。</p><p class="lc">新品牌只放上 Logo 比較難被記住，建議從半客製開始。<button type="button" data-go="h">改看半客製 →</button></p><button type="button" class="btn" data-sipm>看 SIPM 2.0 智慧品牌建設系統 ↓</button></div><div data-bf="x"><b>先告訴我們你的品牌現況</b><p>包裝是 VI 的延伸物，有了好的基底，才能成為有效的品牌資產。</p><p class="mini"><button type="button" data-vi="a">已有完整 VI</button><button type="button" data-vi="b">有 Logo，沒有完整 VI</button><button type="button" data-vi="c">新品牌／想升級</button></p></div></div></div></section><section class="sp"><span class="n">06</span><div class="c"><h4>專案費用、合作流程與常見問題</h4><dl class="ft"><dt>費用組成</dt><dd>品牌／包裝設計＋打樣＋刀模製版＋生產</dd><dt>起訂量</dt><dd>依結構與材質評估，詢價時說明</dd><dt>交期</dt><dd>設計約 2 週至 1 個月，加上生產首次約 25 個工作天</dd></dl><ol class="fl"><li>需求評估</li><li>結構與設計提案</li><li>打樣確認</li><li>量產、交貨</li></ol><div class="fq"><details><summary>全客製一定要很大的量嗎？</summary><p>起訂量依結構與材質而定，評估時會一起說明。不確定量夠不夠，可以先聊。</p></details><details><summary>可以先做一部分嗎？</summary><p>可以。例如先開發主力禮盒，其他包材沿用公版，之後再逐步延伸。</p></details><details><summary>從開始到交貨要多久？</summary><p>設計約 2 週至 1 個月，打樣確認後進入量產，首次生產約 25 個工作天。</p></details></div></div></section></div>
+      <div class="pc"><a class="btn" data-ln="pkg" href="https://line.me/R/oaMessage/@476tyayj/?%E6%88%91%E8%A6%81%E5%81%9A%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D" target="_blank" rel="noopener">預約專屬包裝開發評估</a></div>
     </div>
     <details class="cp-more"><summary>同樣是 6 入蛋黃酥禮盒，看看怎麼省</summary>
     <div class="cp-cmp-wrap">
@@ -1298,7 +1342,7 @@
 </section>
 
 <!-- 06 雙專業 -->
-<section id="team" data-show="h f">
+<section id="team">
   <div class="wrap">
     <p class="cp-bridge">這套系統，由兩個專業一起完成。</p>
     <h2 class="cp-h2">兩大專業，共同實現你的品牌價值。</h2>
@@ -1418,35 +1462,49 @@
 <script>
 (function(){
   var plan=document.querySelector('.cp-plan'); if(!plan) return;
-  var cards=plan.querySelectorAll('article[data-plan]'), pick=document.getElementById('cp-pick'),
-      fold=document.getElementById('cp-fold'), secs=document.querySelectorAll('[data-show]'),
-      names={l:'輕客製',h:'半客製',f:'全客製'}, cur=null, opened=false;
-  function apply(){
-    plan.classList.toggle('picked',!!cur);
-    cards.forEach(function(c){c.classList.toggle('sel',c.dataset.plan===cur);c.setAttribute('aria-pressed',c.dataset.plan===cur)});
-    pick.querySelector('.hd').hidden=!!cur; pick.querySelector('.on').hidden=!cur; pick.querySelector('.all').hidden=!cur;
-    if(cur) pick.querySelector('.on b').textContent=names[cur];
-    var folded=false;
-    secs.forEach(function(sec){
-      var show=!cur||sec.dataset.show.split(' ').indexOf(cur)>-1;
-      if(!show&&sec.hasAttribute('data-fold')&&opened){ show=true; }
-      sec.classList.toggle('cp-off',!show);
-    });
-    fold.hidden=!folded;
-    document.querySelectorAll('.cp-path').forEach(function(x){x.hidden=x.dataset.path!==cur;});
+  var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
+  var cards=$$('article[data-plan]',plan), dx=$('#dx'), q2=$('#q2'), rec=$('#rec'), fold=$('#cp-fold');
+  var PN={l:'輕客製',h:'半客製',f:'全客製'}, VN={a:'已有完整品牌 VI',b:'已有 Logo，但沒有完整 VI',c:'正在建立新品牌，或希望重新升級品牌'};
+  var RB={a:'延續現有 VI',b:'＋ 品牌視覺優化',c:'＋ SIPM 2.0 智慧品牌建設'};
+  var RM={a:'你的品牌基礎已經完整，這次包裝會延續現有 VI，把重點放在包裝本身。',b:'先把品牌色、字體與應用規則整理好，這次的包裝和之後的新品都會更一致。',c:'從品牌定位與 VI 開始建立，包裝會是品牌的第一個實體成果，之後的行銷與 AI 應用都能延續。',x:'還沒選品牌現況？回到 STEP 1，推薦會更精準。'};
+  var st={vi:null,plan:null}, opened=false, base=null;
+  try{var sv=JSON.parse(localStorage.getItem('cpdx')||'{}'); if(sv.vi in VN) st.vi=sv.vi; if(sv.plan in PN) st.plan=sv.plan;}catch(e){}
+  var ln=$('a[data-ln]'); if(ln) base=ln.getAttribute('href').split('?')[0];
+  function save(){try{localStorage.setItem('cpdx',JSON.stringify(st))}catch(e){}}
+  function msg(kind){
+    var t=kind==='brand'?'您好，我想諮詢 SHINE.IN 品牌視覺優化。':'您好，我想詢問紙類客製包裝。';
+    if(st.plan) t+='\n包裝方案：'+PN[st.plan]; if(st.vi) t+='\n品牌現況：'+VN[st.vi]; return t;
   }
-  function choose(p,go){cur=(cur===p&&!go)?null:p;opened=false;apply();
-    var pn=document.querySelector('.cp-path:not([hidden])'); if(pn){var r=pn.getBoundingClientRect(); if(go||r.top>innerHeight-120) setTimeout(function(){(go?plan:pn).scrollIntoView({behavior:'smooth',block:'start'})},60);}}
-  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){choose(b.dataset.go,true);});});
-  document.querySelectorAll('[data-sipm]').forEach(function(b){b.addEventListener('click',function(){openSipm();document.getElementById('sipm').scrollIntoView({behavior:'smooth'});});});
+  function apply(){
+    var vi=st.vi, p=st.plan, any=!!(vi||p);
+    $$('[data-vi]',dx).forEach(function(b){b.classList.toggle('sel',b.dataset.vi===vi);b.setAttribute('aria-pressed',b.dataset.vi===vi)});
+    dx.classList.toggle('done',!!vi); q2.classList.toggle('ready',!!vi||!!p||q2.dataset.skip==='1');
+    $('.echo',q2).textContent=vi?('品牌現況：'+VN[vi]+'。'):'';
+    plan.classList.toggle('picked',!!p);
+    cards.forEach(function(c){c.classList.toggle('sel',c.dataset.plan===p);c.setAttribute('aria-pressed',c.dataset.plan===p)});
+    rec.hidden=!p;
+    if(p){ $('.rp',rec).textContent=PN[p]; $('.rb',rec).textContent=vi?RB[vi]:''; $('.rm',rec).textContent=(vi==='c'&&p==='l')?'新品牌只放上 Logo 比較難被記住。建議從半客製＋SIPM 開始；想先小量試水溫，輕客製也可以。':RM[vi||'x']; }
+    $$('.cp-path').forEach(function(x){x.hidden=x.dataset.path!==p;});
+    $$('.bf').forEach(function(b){ $$('[data-bf]',b).forEach(function(d){d.hidden=d.dataset.bf!==(vi||'x');}); var lc=$('.lc',b); if(lc) lc.hidden=!(vi==='c'&&b.closest('.cp-path').dataset.path==='l'); });
+    if(base) $$('a[data-ln]').forEach(function(a){ if(any) a.href=base+'?'+encodeURIComponent(msg(a.dataset.ln)); });
+    var show={sipm:!p||vi==='c'||opened, vs:!p||vi==='c'||opened, beyond:!p||vi==='c'||opened, team:!p||p!=='l'||vi==='b'||vi==='c', start:!p};
+    Object.keys(show).forEach(function(id){var e=document.getElementById(id); if(e) e.classList.toggle('cp-off',!show[id]);});
+    if(fold) fold.hidden=true;
+  }
+  function go(el){ setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
+  function setVi(v,scroll){ st.vi=v; opened=false; save(); apply(); if(scroll) go(st.plan?rec:q2); }
+  function setPlan(p,force){ st.plan=(st.plan===p&&!force)?null:p; opened=false; save(); apply(); if(st.plan) go(rec); }
+  $$('[data-vi]').forEach(function(b){ b.addEventListener('click',function(){ setVi(b.dataset.vi, !b.closest('.cp-path')); }); });
   cards.forEach(function(c){
-    c.addEventListener('click',function(e){ if(e.target.closest('a,button,summary')) return; choose(c.dataset.plan); });
-    c.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();choose(c.dataset.plan);} });
+    c.addEventListener('click',function(e){ if(e.target.closest('a,button,summary')) return; setPlan(c.dataset.plan); });
+    c.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();setPlan(c.dataset.plan);} });
   });
-  pick.querySelector('.all').addEventListener('click',function(){cur=null;opened=false;apply();});
-  function openSipm(){opened=true;apply();}
-  fold.querySelector('button').addEventListener('click',function(){openSipm();document.getElementById('sipm').scrollIntoView({behavior:'smooth'});});
-  document.querySelectorAll('a[href="#sipm"]').forEach(function(a){a.addEventListener('click',openSipm);});
+  $$('[data-skip]').forEach(function(b){ b.addEventListener('click',function(){ q2.dataset.skip='1'; apply(); go(q2); }); });
+  $$('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ setPlan(b.dataset.go,true); }); });
+  $$('[data-re]').forEach(function(b){ b.addEventListener('click',function(){ go(b.dataset.re==='vi'?dx:q2); }); });
+  function openSipm(){ opened=true; apply(); }
+  $$('[data-sipm]').forEach(function(b){ b.addEventListener('click',function(){ openSipm(); go($('#sipm')); }); });
+  $$('a[href="#sipm"]').forEach(function(a){ a.addEventListener('click',openSipm); });
   apply();
 })();
 </script>
