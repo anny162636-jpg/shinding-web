@@ -1100,6 +1100,46 @@
 .cp-path .bf .mini{display:flex;flex-wrap:wrap;gap:8px}
 .cp-path .bf .mini button{border:1.5px solid var(--brand-purple);border-radius:9999px;padding:6px 14px;background:#fff}
 @media (max-width:900px){.cp-dx .opts{grid-template-columns:1fr}}
+.cp-quiz{margin-top:40px;text-align:center}
+.cp-quiz .eyb{margin:0;font:700 12px var(--font-en);letter-spacing:.24em;color:var(--brand-purple)}
+.cp-quiz .qh{margin:8px auto 22px;font-size:clamp(22px,2.8vw,30px);text-wrap:balance}
+.cp-quiz .card{max-width:760px;margin:0 auto;text-align:left;background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3.5vw,40px);box-shadow:0 30px 60px -40px rgba(146,72,152,.45)}
+.cp-quiz .bar{display:flex;align-items:center;gap:14px}
+.cp-quiz .cnt{font:600 14px var(--font-en);color:var(--ink-soft);white-space:nowrap}.cp-quiz .cnt b{font-size:22px;color:var(--brand-purple)}
+.cp-quiz .trk{flex:1;height:4px;border-radius:2px;background:#eee}.cp-quiz .trk i{display:block;height:100%;border-radius:2px;background:var(--brand-purple);transition:width .35s}
+.cp-quiz .back{border:0;background:none;color:var(--ink-soft);font:600 13px inherit;cursor:pointer;white-space:nowrap}
+.cp-quiz .trail{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cp-quiz .trail:empty{display:none}
+.cp-quiz .trail li{font-size:12.5px;padding:4px 10px 4px 4px;border-radius:9999px;background:var(--purple-10);color:var(--ink);display:flex;align-items:center;gap:6px}
+.cp-quiz .trail b{width:18px;height:18px;border-radius:50%;background:var(--brand-purple);color:#fff;display:grid;place-items:center;font:700 10px var(--font-en)}
+.cp-quiz .qn{margin:24px 0 4px;font:700 12px var(--font-en);letter-spacing:.16em;color:var(--brand-purple)}
+.cp-quiz h4{margin:0 0 16px;font-size:clamp(19px,2.3vw,24px)}
+.cp-quiz .op{display:flex;flex-direction:column}
+.cp-quiz .op button{display:flex;align-items:center;gap:14px;padding:16px 6px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font:500 16px inherit;color:var(--ink);cursor:pointer;transition:background .2s,padding .2s}
+.cp-quiz .op button:last-child{border-bottom:1px solid var(--line)}
+.cp-quiz .op button:hover{background:var(--purple-10);padding-left:14px}
+.cp-quiz .op .dot{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--brand-purple)}
+.cp-quiz .op button.sel .dot{background:var(--brand-purple);box-shadow:inset 0 0 0 3px #fff}
+.cp-quiz .q{animation:cpIn .3s ease}
+.cp-quiz .res{text-align:center;padding-top:20px;animation:cpIn .35s ease}
+.cp-quiz .rl{margin:0;font-size:14px;font-weight:700;color:var(--brand-purple)}
+.cp-quiz .rt{margin:8px 0 10px;font-size:clamp(22px,3vw,30px);text-wrap:balance}
+.cp-quiz .rd{margin:0 auto;max-width:560px;font-size:15.5px;line-height:1.8;color:var(--ink-soft)}
+.cp-quiz .lad{display:flex;justify-content:center;margin:26px auto 6px;max-width:460px;position:relative}
+.cp-quiz .lad::before{content:"";position:absolute;top:8px;left:16%;right:16%;height:2px;background:var(--line)}
+.cp-quiz .lad span{flex:1;display:flex;flex-direction:column;align-items:center;font-size:14px;font-weight:600;color:var(--ink-soft);position:relative}
+.cp-quiz .lad span::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--line);margin-bottom:8px}
+.cp-quiz .lad span.on{color:var(--ink)}.cp-quiz .lad span.on::before{background:var(--brand-purple);border-color:var(--brand-purple);box-shadow:0 0 0 6px var(--purple-10)}
+.cp-quiz .lad i{font-style:normal;font-size:12px;color:var(--brand-purple);min-height:18px}
+.cp-quiz .rbr{margin:14px auto 0;max-width:560px;padding:12px 16px;border-radius:12px;background:var(--purple-10);font-size:14.5px;line-height:1.7;color:var(--ink)}
+.cp-quiz .rfile{margin:10px auto 0;max-width:560px;font-size:14px;color:var(--deep-blue);font-weight:600}
+.cp-quiz .ra{margin-top:22px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.cp-quiz .redo{margin-top:14px;border:0;background:none;color:var(--ink-soft);font:600 13px inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cp-quiz .skip{margin:16px 0 0;font-size:14.5px;color:var(--ink-soft);display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px}
+.cp-quiz .skip a{color:var(--brand-purple);font-weight:600;text-decoration:none}
+.cp-quiz .skip button{border:0;background:none;padding:0;font:600 14.5px inherit;color:var(--ink-soft);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cp-q2{margin-top:48px}
+.cp-q2 .stp{font-size:14px;font-weight:700;color:var(--brand-purple);margin:0 0 4px}
 </style>
 <div class="cp">
 
@@ -1141,17 +1181,30 @@
     <p class="cp-bridge">知道包裝的價值後，你可能會想：我的預算夠嗎？</p>
     <h2 class="cp-h2">好的品牌包裝，不一定需要從零開始。</h2>
     <p class="cp-lead">三種方案是不同的客製深度，不是品牌專業程度的高低。我們依你的品牌階段、產品需求與預算，建議最適合的做法。</p>
-    <div class="cp-dx" id="dx">
-      <p class="stp"><b>STEP 1</b>品牌現況</p>
-      <h3>你已經擁有完整的品牌 VI 了嗎？</h3>
-      <p class="ds">包裝是品牌視覺的延伸。有了好的品牌基礎，每一次設計才能持續累積品牌辨識度，成為未來新品開發、行銷與 AI 應用的有效品牌資產。</p>
-      <div class="opts"><button type="button" data-vi="a"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg></span><span class="tx"><i>A</i><b>已有完整品牌 VI</b><small>希望延續現有品牌風格，打造專屬包裝。</small></span></button><button type="button" data-vi="b"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 15V9l6 6V9"/></svg></span><span class="tx"><i>B</i><b>已有 Logo，但沒有完整 VI</b><small>希望提升包裝質感，建立更一致的品牌形象。</small></span></button><button type="button" data-vi="c"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></span><span class="tx"><i>C</i><b>正在建立新品牌，或希望重新升級品牌</b><small>希望從品牌定位、視覺設計到未來品牌應用完整規劃。</small></span></button></div>
-      <p class="skip">已有設計稿？<a href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener">直接詢問生產報價 →</a><button type="button" data-skip>先跳過，直接看包裝方案 ↓</button></p>
+    <div class="cp-quiz" id="quiz">
+      <p class="eyb">PACKAGING FIT CHECK</p>
+      <h3 class="qh">回答 5 個問題，找到最適合你的包裝方案。</h3>
+      <div class="card">
+        <div class="bar"><span class="cnt"><b>1</b>／5</span><span class="trk"><i></i></span><button type="button" class="back">← 上一題</button></div>
+        <ol class="trail"></ol>
+        <div class="qs"><div class="q" data-i="0" hidden><p class="qn">QUESTION 01</p><h4>你的品牌，現在有哪些基礎？</h4><div class="op"><button type="button" data-v="a"><span class="dot"></span>有完整的視覺規範：Logo、色彩、字體都有</button><button type="button" data-v="b"><span class="dot"></span>有 Logo，其他每次看感覺</button><button type="button" data-v="c"><span class="dot"></span>還沒有 Logo，或想重新升級品牌</button></div></div><div class="q" data-i="1" hidden><p class="qn">QUESTION 02</p><h4>你的產品，放得進現成的盒子嗎？</h4><div class="op"><button type="button" data-v="std"><span class="dot"></span>尺寸常見，現成盒型應該放得下</button><button type="button" data-v="unk"><span class="dot"></span>不確定，想請你們幫我看看</button><button type="button" data-v="sp"><span class="dot"></span>尺寸或形狀特殊，或需要固定、保護</button></div></div><div class="q" data-i="2" hidden><p class="qn">QUESTION 03</p><h4>這次的包裝預算，你比較想怎麼用？</h4><div class="op"><button type="button" data-v="l"><span class="dot"></span>盡量省：用現成盒型，放上 Logo 就好</button><button type="button" data-v="h"><span class="dot"></span>省在開模，把預算花在專屬設計上</button><button type="button" data-v="f"><span class="dot"></span>願意投資：從盒型結構到工藝都量身打造</button></div></div><div class="q" data-i="3" hidden><p class="qn">QUESTION 04</p><h4>盒面設計，你想怎麼處理？</h4><div class="op"><button type="button" data-v="stock"><span class="dot"></span>用現成的公版設計，換上我的品牌標誌</button><button type="button" data-v="own"><span class="dot"></span>要專屬設計，整個盒面都是我的品牌</button><button type="button" data-v="file"><span class="dot"></span>我已經有設計稿了</button></div></div><div class="q" data-i="4" hidden><p class="qn">QUESTION 05</p><h4>數量和時程，比較接近哪一種？</h4><div class="op"><button type="button" data-v="try"><span class="dot"></span>小量先試，希望越快越好</button><button type="button" data-v="steady"><span class="dot"></span>穩定出貨，有固定的檔期</button><button type="button" data-v="plan"><span class="dot"></span>數量和時程都還在規劃</button></div></div></div>
+        <div class="res" hidden>
+          <p class="rl">✦ 你的結果</p>
+          <h4 class="rt"></h4>
+          <p class="rd"></p>
+          <div class="lad"><span data-p="l"><i></i>輕客製</span><span data-p="h"><i></i>半客製</span><span data-p="f"><i></i>全客製</span></div>
+          <p class="rbr"></p>
+          <p class="rfile" hidden>你已經有設計稿：可以直接詢問生產報價，不必從設計開始。</p>
+          <div class="ra"><button type="button" class="btn go">看我的專屬方案 ↓</button><a class="btn btn--ghost" data-ln="pkg" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener">把結果傳到 LINE 詢價</a></div>
+          <button type="button" class="redo">重新回答</button>
+        </div>
+      </div>
+      <p class="skip">已有設計稿？<a href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener">直接詢問生產報價 →</a><button type="button" data-skip>不想作答？直接比較三種方案 ↓</button></p>
     </div>
-    <div class="cp-q2" id="q2">
-      <p class="stp"><b>STEP 2</b>包裝需求</p>
-      <h3>你希望包裝做到什麼程度？</h3>
-      <p class="ds"><span class="echo"></span>品牌現況和包裝方案彼此獨立，任何品牌都可以選擇任何一種包裝方案。</p>
+    <div class="cp-q2 ready" id="q2">
+      <p class="stp">三種包裝方案</p>
+      <h3>或直接點選最接近你的方案</h3>
+      <p class="ds"><span class="echo"></span>任何品牌現況，都可以搭配任何一種包裝方案。</p>
     </div>
     <div class="cp-plan">
       <article data-plan="l" tabindex="0">
@@ -1463,26 +1516,26 @@
 (function(){
   var plan=document.querySelector('.cp-plan'); if(!plan) return;
   var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
-  var cards=$$('article[data-plan]',plan), dx=$('#dx'), q2=$('#q2'), rec=$('#rec'), fold=$('#cp-fold');
+  var cards=$$('article[data-plan]',plan), dx=$('#quiz'), q2=$('#q2'), rec=$('#rec'), fold=$('#cp-fold');
   var PN={l:'輕客製',h:'半客製',f:'全客製'}, VN={a:'已有完整品牌 VI',b:'已有 Logo，但沒有完整 VI',c:'正在建立新品牌，或希望重新升級品牌'};
   var RB={a:'延續現有 VI',b:'＋ 品牌視覺優化',c:'＋ SIPM 2.0 智慧品牌建設'};
   var RM={a:'你的品牌基礎已經完整，這次包裝會延續現有 VI，把重點放在包裝本身。',b:'先把品牌色、字體與應用規則整理好，這次的包裝和之後的新品都會更一致。',c:'從品牌定位與 VI 開始建立，包裝會是品牌的第一個實體成果，之後的行銷與 AI 應用都能延續。',x:'還沒選品牌現況？回到 STEP 1，推薦會更精準。'};
-  var st={vi:null,plan:null}, opened=false, base=null;
-  try{var sv=JSON.parse(localStorage.getItem('cpdx')||'{}'); if(sv.vi in VN) st.vi=sv.vi; if(sv.plan in PN) st.plan=sv.plan;}catch(e){}
+  var QZ=[{"lab": "品牌現況", "o": ["有完整的視覺規範：Logo、色彩、字體都有", "有 Logo，其他每次看感覺", "還沒有 Logo，或想重新升級品牌"], "v": ["a", "b", "c"]}, {"lab": "產品尺寸", "o": ["尺寸常見，現成盒型應該放得下", "不確定，想請你們幫我看看", "尺寸或形狀特殊，或需要固定、保護"], "v": ["std", "unk", "sp"]}, {"lab": "預算方向", "o": ["盡量省：用現成盒型，放上 Logo 就好", "省在開模，把預算花在專屬設計上", "願意投資：從盒型結構到工藝都量身打造"], "v": ["l", "h", "f"]}, {"lab": "盒面設計", "o": ["用現成的公版設計，換上我的品牌標誌", "要專屬設計，整個盒面都是我的品牌", "我已經有設計稿了"], "v": ["stock", "own", "file"]}, {"lab": "數量時程", "o": ["小量先試，希望越快越好", "穩定出貨，有固定的檔期", "數量和時程都還在規劃"], "v": ["try", "steady", "plan"]}];
+  var st={vi:null,plan:null,ans:null}, opened=false, base=null;
+  try{var sv=JSON.parse(localStorage.getItem('cpdx')||'{}'); if(sv.vi in VN) st.vi=sv.vi; if(sv.plan in PN) st.plan=sv.plan; if(sv.ans) st.ans=sv.ans;}catch(e){}
   var ln=$('a[data-ln]'); if(ln) base=ln.getAttribute('href').split('?')[0];
   function save(){try{localStorage.setItem('cpdx',JSON.stringify(st))}catch(e){}}
   function msg(kind){
     var t=kind==='brand'?'您好，我想諮詢 SHINE.IN 品牌視覺優化。':'您好，我想詢問紙類客製包裝。';
-    if(st.plan) t+='\n包裝方案：'+PN[st.plan]; if(st.vi) t+='\n品牌現況：'+VN[st.vi]; return t;
+    if(st.plan) t+='\n包裝方案：'+PN[st.plan]+(st.vi?' '+RB[st.vi]:''); if(st.vi) t+='\n品牌現況：'+VN[st.vi]; if(st.ans){QZ.forEach(function(q,i){ if(i>0&&st.ans[i]!=null) t+='\n'+q.lab+'：'+q.o[st.ans[i]]; });} return t;
   }
   function apply(){
     var vi=st.vi, p=st.plan, any=!!(vi||p);
-    $$('[data-vi]',dx).forEach(function(b){b.classList.toggle('sel',b.dataset.vi===vi);b.setAttribute('aria-pressed',b.dataset.vi===vi)});
-    dx.classList.toggle('done',!!vi); q2.classList.toggle('ready',!!vi||!!p||q2.dataset.skip==='1');
+    dx.classList.toggle('done',!!vi); 
     $('.echo',q2).textContent=vi?('品牌現況：'+VN[vi]+'。'):'';
     plan.classList.toggle('picked',!!p);
     cards.forEach(function(c){c.classList.toggle('sel',c.dataset.plan===p);c.setAttribute('aria-pressed',c.dataset.plan===p)});
-    rec.hidden=!p;
+    rec.hidden=true;
     if(p){ $('.rp',rec).textContent=PN[p]; $('.rb',rec).textContent=vi?RB[vi]:''; $('.rm',rec).textContent=(vi==='c'&&p==='l')?'新品牌只放上 Logo 比較難被記住。建議從半客製＋SIPM 開始；想先小量試水溫，輕客製也可以。':RM[vi||'x']; }
     $$('.cp-path').forEach(function(x){x.hidden=x.dataset.path!==p;});
     $$('.bf').forEach(function(b){ $$('[data-bf]',b).forEach(function(d){d.hidden=d.dataset.bf!==(vi||'x');}); var lc=$('.lc',b); if(lc) lc.hidden=!(vi==='c'&&b.closest('.cp-path').dataset.path==='l'); });
@@ -1494,7 +1547,7 @@
   function go(el){ setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
   function setVi(v,scroll){ st.vi=v; opened=false; save(); apply(); if(scroll) go(st.plan?rec:q2); }
   function setPlan(p,force){ st.plan=(st.plan===p&&!force)?null:p; opened=false; save(); apply(); if(st.plan) go(rec); }
-  $$('[data-vi]').forEach(function(b){ b.addEventListener('click',function(){ setVi(b.dataset.vi, !b.closest('.cp-path')); }); });
+  $$('.cp-path [data-vi]').forEach(function(b){ b.addEventListener('click',function(){ setVi(b.dataset.vi,false); }); });
   cards.forEach(function(c){
     c.addEventListener('click',function(e){ if(e.target.closest('a,button,summary')) return; setPlan(c.dataset.plan); });
     c.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();setPlan(c.dataset.plan);} });
@@ -1505,6 +1558,43 @@
   function openSipm(){ opened=true; apply(); }
   $$('[data-sipm]').forEach(function(b){ b.addEventListener('click',function(){ openSipm(); go($('#sipm')); }); });
   $$('a[href="#sipm"]').forEach(function(a){ a.addEventListener('click',openSipm); });
+
+  /* ---- quiz ---- */
+  var qz=$('#quiz'), qi=0, ans=st.ans?st.ans.slice():[];
+  var RT={l:'先用公版，快速做出品牌感。',h:'沿用成熟盒型，把預算花在專屬設計上。',f:'從結構開始，為你的產品量身打造。'};
+  var RD={l:'你的需求重點是省成本、快上市。成熟的公版盒加上燙金 Logo 或品牌貼紙，就能讓產品一眼被認出來。',h:'產品放得進成熟盒型，就不必花錢開模。省下的預算放在專屬的盒面設計，做出跟別人不一樣的品牌樣子。',f:'產品規格特殊，或你想要獨一無二的開盒體驗。從結構、紙塑整合到工藝，為產品量身開發。'};
+  var RBR={a:'品牌搭配：你已經有完整的 VI，直接延續現有品牌風格開發包裝即可。',b:'品牌搭配：建議加選「品牌視覺優化」，先把品牌色、字體與應用規則整理好，包裝會更一致。',c:'品牌搭配：建議搭配 SIPM 2.0 智慧品牌建設，從品牌策略與 VI 開始，包裝是品牌的第一個實體成果。'};
+  function score(){
+    var sc={l:0,h:0,f:0}, a=ans;
+    ({std:{l:1,h:1},unk:{h:1},sp:{f:3}})[QZ[1].v[a[1]]] && (function(o){for(var k in o) sc[k]+=o[k];})(({std:{l:1,h:1},unk:{h:1},sp:{f:3}})[QZ[1].v[a[1]]]);
+    sc[QZ[2].v[a[2]]]+=2;
+    var d=QZ[3].v[a[3]]; if(d==='stock') sc.l+=2; else if(d==='own'){sc.h+=1;sc.f+=1;} else {sc.h+=1;}
+    var q=QZ[4].v[a[4]]; if(q==='try') sc.l+=1; else if(q==='steady') sc.h+=1;
+    var best='h'; ['l','h','f'].forEach(function(k){ if(sc[k]>sc[best]) best=k; });
+    var vi=QZ[0].v[a[0]]; if(vi==='c'&&best==='l') best='h';
+    return {plan:best,vi:vi,file:d==='file'};
+  }
+  function render(){
+    var n=QZ.length, done=ans.length>=n && ans.every(function(x){return x!=null});
+    $$('.q',qz).forEach(function(q){ q.hidden=done||(+q.dataset.i!==qi); });
+    $('.cnt b',qz).textContent=done?n:qi+1; $('.trk i',qz).style.width=((done?n:qi)/n*100)+'%';
+    $('.back',qz).hidden=!done&&qi===0;
+    var tr=$('.trail',qz); tr.innerHTML='';
+    if(!done) for(var i=0;i<qi;i++){ var li=document.createElement('li'); li.innerHTML='<b>'+(i+1)+'</b>'+QZ[i].o[ans[i]]; tr.appendChild(li); }
+    $$('.q',qz).forEach(function(q){ var i=+q.dataset.i; $$('button',q).forEach(function(b,j){ b.classList.toggle('sel',ans[i]===j); }); });
+    var res=$('.res',qz); res.hidden=!done;
+    if(done){ var r=score(); $('.rt',res).textContent=RT[r.plan]; $('.rd',res).textContent=RD[r.plan];
+      $$('.lad span',res).forEach(function(s){ s.classList.toggle('on',s.dataset.p===r.plan); s.querySelector('i').textContent=s.dataset.p===r.plan?'你在這裡':''; });
+      $('.rbr',res).textContent=RBR[r.vi]; $('.rfile',res).hidden=!r.file; return r; }
+  }
+  $$('.q',qz).forEach(function(q){ var i=+q.dataset.i; $$('button',q).forEach(function(b,j){ b.addEventListener('click',function(){
+    ans[i]=j; ans.length=Math.max(ans.length,i+1);
+    if(i<QZ.length-1){ qi=i+1; render(); } else { qi=QZ.length; st.ans=ans.slice(); var r=render(); st.vi=r.vi; st.plan=r.plan; opened=false; save(); apply(); }
+  }); }); });
+  $('.back',qz).addEventListener('click',function(){ if(ans.length>=QZ.length&&$('.res',qz).hidden===false){ qi=QZ.length-1; ans.length=QZ.length-1; } else if(qi>0){ qi--; ans.length=qi; } render(); });
+  $('.redo',qz).addEventListener('click',function(){ ans=[]; qi=0; st.ans=null; save(); render(); });
+  $('.res .go',qz).addEventListener('click',function(){ go(document.querySelector('.cp-path:not([hidden])')||plan); });
+  if(ans.length>=QZ.length) qi=QZ.length; render();
   apply();
 })();
 </script>
