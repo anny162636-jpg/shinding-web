@@ -1173,6 +1173,18 @@
 .cp-quiz .ab .b{background:var(--purple-10);color:var(--brand-purple);font-weight:600}
 .cp-quiz .abn{margin:10px 0 12px;font-size:14px;color:var(--ink);text-align:center;font-weight:600}
 .cp-quiz .ab .btn{display:flex;margin:0 auto;width:max-content}
+.cp-quiz .qnote{margin:-8px 0 14px;font-size:13.5px;color:var(--deep-blue);background:#eef3f9;padding:8px 12px;border-radius:10px}
+.cp-quiz .op.tm{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.cp-quiz .op.tm button:nth-last-child(2){border-bottom:1px solid var(--line)}
+.cp-quiz .rtime{margin:14px auto 0;max-width:620px;font-size:14px;color:var(--ink-soft)}
+.cp-quiz .rtime.warn{color:#b4492f;font-weight:600}
+.cp-quiz .pat{margin:22px auto 0;max-width:660px;text-align:left}
+.cp-quiz .ph2{margin:0 0 10px;font-size:16px;font-weight:700;text-align:center}
+.cp-quiz .pg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.cp-quiz .pg a{text-decoration:none;color:var(--ink);font-size:12px;text-align:center}
+.cp-quiz .pg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;margin-bottom:4px;background:#f3f3f3}
+.cp-quiz .pm{margin:10px 0 0;font-size:13.5px;text-align:center;color:var(--ink-soft)}.cp-quiz .pm a{color:var(--brand-purple);font-weight:700;text-decoration:none}
+@media (max-width:560px){.cp-quiz .pg{grid-template-columns:repeat(3,1fr)}.cp-quiz .op.tm{grid-template-columns:1fr}}
 </style>
 <div class="cp">
 
@@ -1230,11 +1242,11 @@
     <p class="cp-lead">三種方案是不同的客製深度，不是品牌專業程度的高低。我們依你的品牌階段、產品需求與預算，建議最適合的做法。</p>
     <div class="cp-quiz" id="quiz">
       <p class="eyb">PACKAGING FIT CHECK</p>
-      <h3 class="qh">回答 6 個問題，找到最適合你的包裝方案。</h3>
+      <h3 class="qh">回答 7 個問題，找到最適合你的包裝方案。</h3>
       <div class="card">
-        <div class="bar"><span class="cnt"><b>1</b>／6</span><span class="trk"><i></i></span><button type="button" class="back">← 上一題</button></div>
+        <div class="bar"><span class="cnt"><b>1</b>／7</span><span class="trk"><i></i></span><button type="button" class="back">← 上一題</button></div>
         <ol class="trail"></ol>
-        <div class="qs"><div class="q" data-i="0" hidden><p class="qn">QUESTION 01</p><h4>你的品牌，現在有哪些基礎？</h4><div class="op"><button type="button" data-v="a"><span class="dot"></span>有完整的視覺規範：Logo、色彩、字體都有</button><button type="button" data-v="b"><span class="dot"></span>有 Logo，其他每次看感覺</button><button type="button" data-v="c"><span class="dot"></span>還沒有 Logo，或想重新升級品牌</button></div></div><div class="q" data-i="1" hidden><p class="qn">QUESTION 02</p><h4>你的產品，放得進現成的盒子嗎？</h4><div class="op"><button type="button" data-v="std"><span class="dot"></span>尺寸常見，現成盒型應該放得下</button><button type="button" data-v="unk"><span class="dot"></span>不確定，想請你們幫我看看</button><button type="button" data-v="sp"><span class="dot"></span>尺寸或形狀特殊，或需要固定、保護</button></div></div><div class="q" data-i="2" hidden><p class="qn">QUESTION 03</p><h4>這次的包裝預算，你比較想怎麼用？</h4><div class="op"><button type="button" data-v="l"><span class="dot"></span>盡量省：用現成盒型，放上 Logo 就好</button><button type="button" data-v="h"><span class="dot"></span>省在開模，把預算花在專屬設計上</button><button type="button" data-v="f"><span class="dot"></span>願意投資：從盒型結構到工藝都量身打造</button></div></div><div class="q" data-i="3" hidden><p class="qn">QUESTION 04</p><h4>盒面設計，你想怎麼處理？</h4><div class="op"><button type="button" data-v="stock"><span class="dot"></span>用現成的公版設計，換上我的品牌標誌</button><button type="button" data-v="own"><span class="dot"></span>要專屬設計，整個盒面都是我的品牌</button><button type="button" data-v="file"><span class="dot"></span>我已經有設計稿了</button></div></div><div class="q" data-i="4" hidden><p class="qn">QUESTION 05</p><h4>數量和時程，比較接近哪一種？</h4><div class="op"><button type="button" data-v="try"><span class="dot"></span>小量先試，希望越快越好</button><button type="button" data-v="steady"><span class="dot"></span>穩定出貨，有固定的檔期</button><button type="button" data-v="plan"><span class="dot"></span>數量和時程都還在規劃</button></div></div><div class="q" data-i="5" hidden><p class="qn">QUESTION 06</p><h4>你希望這次的設計投資，為品牌帶來什麼？</h4><div class="op"><button type="button" data-v="now"><span class="dot"></span><span class="ot"><b>滿足這次的包裝需求</b><small>控制預算，順利完成生產。</small></span></button><button type="button" data-v="vis"><span class="dot"></span><span class="ot"><b>建立能持續使用的品牌視覺</b><small>讓未來的新品與包裝延續一致的風格。</small></span></button><button type="button" data-v="ai"><span class="dot"></span><span class="ot"><b>建立 AI 時代的品牌智慧資產</b><small>讓品牌素材可以延伸至商品圖片、社群、網站及自主 AI 應用。</small></span></button></div></div></div>
+        <div class="qs"><div class="q" data-i="0" hidden><p class="qn">QUESTION 01</p><h4>你的品牌，現在有哪些基礎？</h4><div class="op"><button type="button" data-v="a"><span class="dot"></span><span class="ot"><b>有完整的視覺規範：Logo、色彩、字體都有</b></span></button><button type="button" data-v="b"><span class="dot"></span><span class="ot"><b>有 Logo，其他每次看感覺</b></span></button><button type="button" data-v="c"><span class="dot"></span><span class="ot"><b>還沒有 Logo，或想重新升級品牌</b></span></button></div></div><div class="q" data-i="1" hidden><p class="qn">QUESTION 02</p><h4>你的產品，放得進薪鼎的公版盒嗎？</h4><div class="op"><button type="button" data-v="std"><span class="dot"></span><span class="ot"><b>放得進，想從薪鼎的公版盒型裡挑</b><small>蛋黃酥、蛋塔、餅乾、蛋糕這類常見品項</small></span></button><button type="button" data-v="have"><span class="dot"></span><span class="ot"><b>我手上已有樣品盒，或尺寸很明確</b><small>想請你們比對公版盒型，或照尺寸製作</small></span></button><button type="button" data-v="unk"><span class="dot"></span><span class="ot"><b>不確定，想請你們幫我看看</b></span></button><button type="button" data-v="sp"><span class="dot"></span><span class="ot"><b>尺寸或形狀特殊，公版盒放不下</b><small>或需要固定、保護產品</small></span></button></div></div><div class="q" data-i="2" hidden><p class="qn">QUESTION 03</p><h4>這次的包裝預算，你比較想怎麼用？</h4><div class="op"><button type="button" data-v="l"><span class="dot"></span><span class="ot"><b>盡量省：用薪鼎公版盒，放上 Logo 就好</b></span></button><button type="button" data-v="h"><span class="dot"></span><span class="ot"><b>沿用公版盒型尺寸，省下開發刀模的費用</b><small>把預算花在專屬的盒面設計上</small></span></button><button type="button" data-v="f"><span class="dot"></span><span class="ot"><b>願意投資：從盒型結構到工藝都量身打造</b></span></button></div></div><div class="q" data-i="3" hidden><p class="qn">QUESTION 04</p><h4>盒面設計，你想怎麼處理？</h4><div class="op"><button type="button" data-v="stock"><span class="dot"></span><span class="ot"><b>用現成的公版設計，換上我的品牌標誌</b></span></button><button type="button" data-v="own"><span class="dot"></span><span class="ot"><b>要專屬設計，整個盒面都是我的品牌</b></span></button><button type="button" data-v="file"><span class="dot"></span><span class="ot"><b>我已經有設計稿了</b></span></button></div></div><div class="q" data-i="4" hidden><p class="qn">QUESTION 05</p><h4>這次預計的數量大約多少？</h4><p class="qnote">客製印刷多數盒型 1,000 個起訂，常見為 2,000–3,000 個，實際依盒型而定。</p><div class="op"><button type="button" data-v="q1"><span class="dot"></span><span class="ot"><b>1,000–2,000 個</b></span></button><button type="button" data-v="q2"><span class="dot"></span><span class="ot"><b>2,000–5,000 個</b></span></button><button type="button" data-v="q3"><span class="dot"></span><span class="ot"><b>5,000 個以上</b></span></button><button type="button" data-v="q0"><span class="dot"></span><span class="ot"><b>還不確定</b></span></button></div></div><div class="q" data-i="5" hidden><p class="qn">QUESTION 06</p><h4>你希望什麼時候拿到盒子？</h4><p class="qnote">有明確的時間，我們才能幫你倒推設計與生產時程。</p><div class="op tm"></div></div><div class="q" data-i="6" hidden><p class="qn">QUESTION 07</p><h4>你希望這次的設計投資，為品牌帶來什麼？</h4><div class="op"><button type="button" data-v="now"><span class="dot"></span><span class="ot"><b>先滿足這次的包裝需求</b><small>控制預算，順利完成生產。</small></span></button><button type="button" data-v="vis"><span class="dot"></span><span class="ot"><b>同時建立能持續使用的品牌視覺</b><small>讓之後的新品與包裝，延續一致的風格。</small></span></button><button type="button" data-v="ai"><span class="dot"></span><span class="ot"><b>同時建立 AI 時代的品牌智慧資產</b><small>品牌素材可以延伸到商品圖、社群、網站，自己用 AI 也做得出品牌的樣子。</small></span></button></div></div></div>
         <div class="res" hidden>
           <p class="rl">✦ 為你找到最適合的包裝解決方案</p>
           <h4 class="rt"></h4>
@@ -1242,6 +1254,8 @@
           <div class="lad"><span data-p="l"><i></i>輕客製</span><span data-p="h"><i></i>半客製</span><span data-p="f"><i></i>全客製</span></div>
           <div class="dims"></div>
           <div class="ab" hidden></div>
+          <p class="rtime"></p>
+          <div class="pat" hidden><p class="ph2">先挑挑看：薪鼎公版設計花色</p><div class="pg"><a href="/collections/設計系列-流盈金兔系列-副本/" target="_blank" rel="noopener"><img src="/assets/img/c/t-347267367070.webp" alt="相聚&amp;耀月同心" loading="lazy"><span>相聚&amp;耀月同心</span></a><a href="/collections/微光系列/" target="_blank" rel="noopener"><img src="/assets/img/c/t-327770308766.webp" alt="微光&amp;煙花讚月" loading="lazy"><span>微光&amp;煙花讚月</span></a><a href="/collections/花開富貴系列/" target="_blank" rel="noopener"><img src="/assets/img/c/t-327770177694.webp" alt="花開富貴" loading="lazy"><span>花開富貴</span></a><a href="/collections/星夢系列/" target="_blank" rel="noopener"><img src="/assets/img/c/t-304796106910.webp" alt="星夢系列" loading="lazy"><span>星夢系列</span></a><a href="/collections/花朝系列/" target="_blank" rel="noopener"><img src="/assets/img/c/t-304796205214.webp" alt="花朝系列" loading="lazy"><span>花朝系列</span></a><a href="/collections/甜夢熊熊系列/" target="_blank" rel="noopener"><img src="/assets/img/c/t-314943144094.webp" alt="甜夢熊熊系列" loading="lazy"><span>甜夢熊熊系列</span></a><a href="/collections/月光星河系列/" target="_blank" rel="noopener"><img src="/assets/img/c/t-304796172446.webp" alt="月光星河系列" loading="lazy"><span>月光星河系列</span></a><a href="/collections/告白月亮系列/" target="_blank" rel="noopener"><img src="/assets/img/c/t-304796270750.webp" alt="告白月亮系列" loading="lazy"><span>告白月亮系列</span></a><a href="/collections/日日好日系列/" target="_blank" rel="noopener"><img src="/assets/img/c/t-304796303518.webp" alt="日日好日系列" loading="lazy"><span>日日好日系列</span></a><a href="/collections/予月系列/" target="_blank" rel="noopener"><img src="/assets/img/c/t-292690428062.webp" alt="予月系列" loading="lazy"><span>予月系列</span></a><a href="/collections/暮光系列/" target="_blank" rel="noopener"><img src="/assets/img/c/t-292690264222.webp" alt="暮光系列" loading="lazy"><span>暮光系列</span></a><a href="/collections/流盈金兔系列/" target="_blank" rel="noopener"><img src="/assets/img/c/t-292690329758.webp" alt="流盈金兔系列" loading="lazy"><span>流盈金兔系列</span></a></div><p class="pm"><a href="/collections/紙類包裝-設計系列款/" target="_blank" rel="noopener">看全部 37 個公版設計系列 →</a>　挑好喜歡的花色，傳到 LINE 給我們。</p></div>
           <p class="rfile" hidden>你已經有設計稿：可以直接詢問生產報價，不必從設計開始。</p>
           <div class="ra"><button type="button" class="btn go">看我的專屬方案 ↓</button><a class="btn btn--ghost" data-ln="pkg" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener">把結果傳到 LINE 詢價</a></div>
           <button type="button" class="redo">重新回答</button>
@@ -1568,7 +1582,7 @@
   var PN={l:'輕客製',h:'半客製',f:'全客製'}, VN={a:'已有完整品牌 VI',b:'已有 Logo，但沒有完整 VI',c:'正在建立新品牌，或希望重新升級品牌'};
   var RB={a:'延續現有 VI',b:'＋ 品牌視覺優化',c:'＋ SIPM 2.0 智慧品牌建設'};
   var RM={a:'你的品牌基礎已經完整，這次包裝會延續現有 VI，把重點放在包裝本身。',b:'先把品牌色、字體與應用規則整理好，這次的包裝和之後的新品都會更一致。',c:'從品牌定位與 VI 開始建立，包裝會是品牌的第一個實體成果，之後的行銷與 AI 應用都能延續。',x:'還沒選品牌現況？回到 STEP 1，推薦會更精準。'};
-  var QZ=[{"lab": "品牌現況", "o": ["有完整的視覺規範：Logo、色彩、字體都有", "有 Logo，其他每次看感覺", "還沒有 Logo，或想重新升級品牌"], "v": ["a", "b", "c"]}, {"lab": "產品尺寸", "o": ["尺寸常見，現成盒型應該放得下", "不確定，想請你們幫我看看", "尺寸或形狀特殊，或需要固定、保護"], "v": ["std", "unk", "sp"]}, {"lab": "預算方向", "o": ["盡量省：用現成盒型，放上 Logo 就好", "省在開模，把預算花在專屬設計上", "願意投資：從盒型結構到工藝都量身打造"], "v": ["l", "h", "f"]}, {"lab": "盒面設計", "o": ["用現成的公版設計，換上我的品牌標誌", "要專屬設計，整個盒面都是我的品牌", "我已經有設計稿了"], "v": ["stock", "own", "file"]}, {"lab": "數量時程", "o": ["小量先試，希望越快越好", "穩定出貨，有固定的檔期", "數量和時程都還在規劃"], "v": ["try", "steady", "plan"]}, {"lab": "設計投資", "o": ["滿足這次的包裝需求", "建立能持續使用的品牌視覺", "建立 AI 時代的品牌智慧資產"], "v": ["now", "vis", "ai"]}];
+  var QZ=[{"lab": "品牌現況", "o": ["有完整的視覺規範：Logo、色彩、字體都有", "有 Logo，其他每次看感覺", "還沒有 Logo，或想重新升級品牌"], "v": ["a", "b", "c"]}, {"lab": "產品尺寸", "o": ["放得進，想從薪鼎的公版盒型裡挑", "我手上已有樣品盒，或尺寸很明確", "不確定，想請你們幫我看看", "尺寸或形狀特殊，公版盒放不下"], "v": ["std", "have", "unk", "sp"]}, {"lab": "預算方向", "o": ["盡量省：用薪鼎公版盒，放上 Logo 就好", "沿用公版盒型尺寸，省下開發刀模的費用", "願意投資：從盒型結構到工藝都量身打造"], "v": ["l", "h", "f"]}, {"lab": "盒面設計", "o": ["用現成的公版設計，換上我的品牌標誌", "要專屬設計，整個盒面都是我的品牌", "我已經有設計稿了"], "v": ["stock", "own", "file"]}, {"lab": "預計數量", "o": ["1,000–2,000 個", "2,000–5,000 個", "5,000 個以上", "還不確定"], "v": ["q1", "q2", "q3", "q0"]}, {"lab": "期望交貨", "o": [], "v": []}, {"lab": "設計投資", "o": ["先滿足這次的包裝需求", "同時建立能持續使用的品牌視覺", "同時建立 AI 時代的品牌智慧資產"], "v": ["now", "vis", "ai"]}];
   var st={vi:null,plan:null,ans:null,fut:null}, opened=false, base=null;
   try{var sv=JSON.parse(localStorage.getItem('cpdx')||'{}'); if(sv.vi in VN) st.vi=sv.vi; if(sv.plan in PN) st.plan=sv.plan; if(sv.ans) st.ans=sv.ans; if(sv.fut) st.fut=sv.fut;}catch(e){}
   var ln=$('a[data-ln]'); if(ln) base=ln.getAttribute('href').split('?')[0];
@@ -1608,15 +1622,22 @@
   $$('a[href="#sipm"]').forEach(function(a){ a.addEventListener('click',openSipm); });
 
   /* ---- quiz ---- */
+  (function(){ var now=new Date(), d=new Date(now.getFullYear(),now.getMonth(),now.getDate()<=15?16:1); if(now.getDate()>15) d.setMonth(d.getMonth()+1);
+    var o=[],v=[],box=document.querySelector('#quiz .op.tm');
+    for(var k=0;k<8;k++){ var y=d.getFullYear(),m=d.getMonth()+1,h=d.getDate()===1?1:2; o.push(y+' 年 '+m+' 月'+(h===1?'上半月':'下半月')); v.push(y+'-'+(m<10?'0':'')+m+'-'+(h===1?'01':'16')); if(h===1) d.setDate(16); else {d.setDate(1);d.setMonth(d.getMonth()+1);} }
+    o.push('還沒確定'); v.push('tbd'); QZ[5].o=o; QZ[5].v=v;
+    if(box) box.innerHTML=o.map(function(t,i){return '<button type="button" data-v="'+v[i]+'"><span class="dot"></span><span class="ot"><b>'+t+'</b></span></button>';}).join('');
+  })();
   var qz=$('#quiz'), qi=0, ans=st.ans?st.ans.slice():[];
   var RT={l:'先用公版，快速做出品牌感。',h:'沿用成熟盒型，把預算花在專屬設計上。',f:'從結構開始，為你的產品量身打造。'};
   var RD={l:'你的需求重點是省成本、快上市。成熟的公版盒加上燙金 Logo 或品牌貼紙，就能讓產品一眼被認出來。',h:'產品放得進成熟盒型，就不必花錢開模。省下的預算放在專屬的盒面設計，做出跟別人不一樣的品牌樣子。',f:'產品規格特殊，或你想要獨一無二的開盒體驗。從結構、紙塑整合到工藝，為產品量身開發。'};
   var RBR={a:'品牌搭配：你已經有完整的 VI，直接延續現有品牌風格開發包裝即可。',b:'品牌搭配：建議加選「品牌視覺優化」，先把品牌色、字體與應用規則整理好，包裝會更一致。',c:'品牌搭配：建議搭配 SIPM 2.0 智慧品牌建設，從品牌策略與 VI 開始，包裝是品牌的第一個實體成果。'};
   function score(){
-    var a=ans, vi=QZ[0].v[a[0]], size=QZ[1].v[a[1]], bud=QZ[2].v[a[2]], des=QZ[3].v[a[3]], gl=QZ[5].v[a[5]];
+    var a=ans, vi=QZ[0].v[a[0]], size=QZ[1].v[a[1]], bud=QZ[2].v[a[2]], des=QZ[3].v[a[3]], tm=QZ[5].v[a[5]], gl=QZ[6].v[a[6]];
     var plan = size==='sp' ? 'f' : bud==='f' ? 'f' : des==='stock' ? 'l' : (des==='own'||des==='file') ? 'h' : bud;
     var fut = gl==='ai' ? (vi==='a'?'ai':'c') : gl==='vis' ? (vi==='a'?'a':'b') : (vi==='a'?'a':vi==='c'?'cp':'n');
-    return {plan:plan,vi:vi,fut:fut,des:des,file:des==='file',tight:size==='sp'&&bud==='l'};
+    var wk=null; if(tm&&tm!=='tbd'){ var t=new Date(tm+'T00:00:00'); wk=Math.round((t-new Date())/6048e5); }
+    return {plan:plan,vi:vi,fut:fut,des:des,file:des==='file',tight:size==='sp'&&bud==='l',tmTxt:QZ[5].o[a[5]],wk:wk};
   }
   function render(){
     var n=QZ.length, done=ans.length>=n && ans.every(function(x){return x!=null});
@@ -1642,6 +1663,11 @@
       var ab=$('.ab',res); ab.hidden=r.fut!=='cp';
       if(r.fut==='cp') ab.innerHTML='<p class="abh">也可以這樣選：兩種發展方向</p><table><thead><tr><th></th><th>方案 A：低成本起步</th><th class="b">方案 B：長期品牌建設</th></tr></thead><tbody><tr><th>包裝生產</th><td>'+PN[r.plan]+'</td><td class="b">'+PN[r.plan]+'</td></tr><tr><th>品牌設計</th><td>'+(r.des==='stock'?'公版套用 Logo':D2[0])+'</td><td class="b">SIPM 品牌建設</td></tr><tr><th>優勢</th><td>降低初期支出</td><td class="b">累積長期品牌資產</td></tr><tr><th>適合</th><td>短期市場測試</td><td class="b">長期經營品牌</td></tr></tbody></table><p class="abn">兩種方案的包裝生產成本都可以維持在'+PN[r.plan]+'的範圍，差別在於品牌建設的投入。</p><button type="button" class="btn btn--ghost" data-sipm2>看 SIPM 2.0 品牌建設 ↓</button>';
       var sb=$('[data-sipm2]',res); if(sb) sb.addEventListener('click',function(){ opened=true; apply(); go($('#sipm')); });
+      var rt=$('.rtime',res), need=(r.plan==='l')?0:((r.des==='own')?9:5), wtxt='';
+      if(r.wk!==null){ wtxt='期望交貨：'+r.tmTxt+'（距今約 '+Math.max(r.wk,0)+' 週）'; if(need&&r.wk<need) wtxt+='。'+PN[r.plan]+'首次生產約 25 個工作天'+(r.des==='own'?'，加上設計約 2 週至 1 個月':'')+'，時間會比較緊，建議盡快在 LINE 跟我們確認。'; }
+      else wtxt='期望交貨：還沒確定。有明確時間後，我們可以幫你倒推設計與生產時程。';
+      rt.textContent=wtxt; rt.classList.toggle('warn',!!(need&&r.wk!==null&&r.wk<need));
+      $('.pat',res).hidden=!(r.plan==='l'&&r.des==='stock');
       $('.rfile',res).hidden=!r.file; return r; }
   }
   $$('.q',qz).forEach(function(q){ var i=+q.dataset.i; $$('button',q).forEach(function(b,j){ b.addEventListener('click',function(){
