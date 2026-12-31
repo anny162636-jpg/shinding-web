@@ -1207,6 +1207,26 @@
 .cp-quiz .combo b.op{background:#fbf1e6;color:#8a4b12}.cp-quiz .combo b small{font-size:11px;margin-left:6px;font-weight:600;opacity:.8}
 .cp-quiz .combo i{font-style:normal;font-weight:800;color:var(--brand-purple)}
 .cp-quiz .combo b{white-space:nowrap}
+.cp-quiz .pk{margin:22px auto 0;max-width:660px;text-align:left;padding:18px;border-radius:16px;background:#f7f5fa}
+.cp-quiz .pk .ph2{margin:0 0 12px;font-size:17px;font-weight:800;text-align:center}
+.cp-quiz .pst{margin:14px 0 8px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.cp-quiz .pst b{width:22px;height:22px;border-radius:50%;background:var(--brand-purple);color:#fff;display:grid;place-items:center;font:700 12px var(--font-en)}
+.cp-quiz .pst small{font-weight:400;color:var(--ink-soft);font-size:12.5px}
+.cp-quiz .pcat{display:flex;flex-wrap:wrap;gap:6px}
+.cp-quiz .pcat button{border:1px solid var(--line);background:#fff;border-radius:9999px;padding:5px 12px;font:600 13px inherit;cursor:pointer;color:var(--ink)}
+.cp-quiz .pcat button.on{background:var(--brand-purple);border-color:var(--brand-purple);color:#fff}
+.cp-quiz .pbox,.cp-quiz .pg2{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cp-quiz .pbox button,.cp-quiz .pg2 button{border:1.5px solid transparent;background:#fff;border-radius:12px;padding:6px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:3px}
+.cp-quiz .pbox button.on,.cp-quiz .pg2 button.on{border-color:var(--brand-purple);box-shadow:0 8px 20px -12px rgba(146,72,152,.6)}
+.cp-quiz .pbox img,.cp-quiz .pg2 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#f1f1f1}
+.cp-quiz .pbox b{font-size:13px;line-height:1.35}.cp-quiz .pbox small{font-size:11px;color:var(--deep-blue)}.cp-quiz .pbox small.mto{color:#8a4b12}
+.cp-quiz .pg2 span{font-size:12.5px;font-weight:600;text-align:center}
+.cp-quiz .pbox .more{grid-column:1/-1;align-items:center;justify-content:center;border:1px dashed var(--brand-purple);color:var(--brand-purple);font-weight:700;font-size:13px;padding:10px}
+.cp-quiz .psum{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff;border:1.5px solid var(--brand-purple);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px}
+.cp-quiz .psum span{font-size:12px;font-weight:700;color:var(--brand-purple)}.cp-quiz .psum b{font-size:15px}
+.cp-quiz .psum a{color:var(--brand-purple);font-weight:600;text-decoration:none;font-size:13px}.cp-quiz .psum em{font-style:normal;font-size:12px;color:var(--ink-soft);width:100%}
+.cp-quiz .pk .pm{text-align:center;margin-top:12px}
+@media (max-width:560px){.cp-quiz .pbox,.cp-quiz .pg2{grid-template-columns:repeat(2,1fr)}}
 </style>
 <div class="cp">
 
@@ -1268,7 +1288,7 @@
       <div class="card">
         <div class="bar"><span class="cnt"><b>1</b>／7</span><span class="trk"><i></i></span><button type="button" class="back">← 上一題</button></div>
         <ol class="trail"></ol>
-        <div class="qs"><div class="q" data-i="0" hidden><p class="qn">QUESTION 01</p><h4>你的品牌，現在有哪些基礎？</h4><div class="op"><button type="button" data-v="a"><span class="dot"></span><span class="ot"><b>有完整的視覺規範：Logo、色彩、字體都有</b></span></button><button type="button" data-v="b"><span class="dot"></span><span class="ot"><b>有 Logo，其他每次看感覺</b></span></button><button type="button" data-v="c"><span class="dot"></span><span class="ot"><b>還沒有 Logo，或想重新升級品牌</b></span></button></div></div><div class="q" data-i="1" hidden><p class="qn">QUESTION 02</p><h4>你的產品，放得進薪鼎的公版盒嗎？</h4><div class="op"><button type="button" data-v="std"><span class="dot"></span><span class="ot"><b>放得進，想從薪鼎的公版盒型裡挑</b><small>蛋黃酥、蛋塔、餅乾、蛋糕這類常見品項</small></span></button><button type="button" data-v="have"><span class="dot"></span><span class="ot"><b>我手上已有樣品盒，或尺寸很明確</b><small>想請你們比對公版盒型，或照尺寸製作</small></span></button><button type="button" data-v="unk"><span class="dot"></span><span class="ot"><b>不確定，想請你們幫我看看</b></span></button><button type="button" data-v="sp"><span class="dot"></span><span class="ot"><b>尺寸或形狀特殊，公版盒放不下</b><small>或需要固定、保護產品</small></span></button></div></div><div class="q" data-i="2" hidden><p class="qn">QUESTION 03</p><h4>這次的包裝預算，你比較想怎麼用？</h4><div class="op"><button type="button" data-v="l"><span class="dot"></span><span class="ot"><b>盡量省：用薪鼎公版盒，放上 Logo 就好</b></span></button><button type="button" data-v="h"><span class="dot"></span><span class="ot"><b>沿用公版盒型尺寸，省下開發刀模的費用</b><small>把預算花在專屬的盒面設計上</small></span></button><button type="button" data-v="f"><span class="dot"></span><span class="ot"><b>願意投資：從盒型結構到工藝都量身打造</b></span></button></div></div><div class="q" data-i="3" hidden><p class="qn">QUESTION 04</p><h4>盒面設計，你想怎麼處理？</h4><div class="op"><button type="button" data-v="stock"><span class="dot"></span><span class="ot"><b>用現成的公版設計，換上我的品牌標誌</b></span></button><button type="button" data-v="own"><span class="dot"></span><span class="ot"><b>要專屬設計，整個盒面都是我的品牌</b></span></button><button type="button" data-v="file"><span class="dot"></span><span class="ot"><b>我已經有設計稿了</b></span></button></div></div><div class="q" data-i="4" hidden><p class="qn">QUESTION 05</p><h4>這次預計的數量大約多少？</h4><p class="qnote">客製印刷多數盒型 1,000 個起訂，常見為 2,000–3,000 個，實際依盒型而定。</p><div class="op"><button type="button" data-v="q1"><span class="dot"></span><span class="ot"><b>1,000–2,000 個</b></span></button><button type="button" data-v="q2"><span class="dot"></span><span class="ot"><b>2,000–5,000 個</b></span></button><button type="button" data-v="q3"><span class="dot"></span><span class="ot"><b>5,000 個以上</b></span></button><button type="button" data-v="q0"><span class="dot"></span><span class="ot"><b>還不確定</b></span></button></div></div><div class="q" data-i="5" hidden><p class="qn">QUESTION 06</p><h4>你希望什麼時候拿到盒子？</h4><p class="qnote">有明確的時間，我們才能幫你倒推設計與生產時程。</p><div class="op tm"></div></div><div class="q" data-i="6" hidden><p class="qn">QUESTION 07</p><h4>你希望這次的設計投資，為品牌帶來什麼？</h4><div class="op"><button type="button" data-v="now"><span class="dot"></span><span class="ot"><b>先滿足這次的包裝需求</b><small>控制預算，順利完成生產。</small></span></button><button type="button" data-v="ai"><span class="dot"></span><span class="ot"><b>同時建立品牌視覺與 AI 智慧資產</b><small>讓之後的新品、包裝與 AI 應用，都延續一致的品牌風格。</small></span></button></div></div></div>
+        <div class="qs"><div class="q" data-i="0" hidden><p class="qn">QUESTION 01</p><h4>你的品牌，現在有哪些基礎？</h4><div class="op"><button type="button" data-v="a"><span class="dot"></span><span class="ot"><b>有完整的視覺規範：Logo、色彩、字體都有</b></span></button><button type="button" data-v="b"><span class="dot"></span><span class="ot"><b>有 Logo，其他每次看感覺</b></span></button><button type="button" data-v="c"><span class="dot"></span><span class="ot"><b>還沒有 Logo，或想重新升級品牌</b></span></button></div></div><div class="q" data-i="1" hidden><p class="qn">QUESTION 02</p><h4>你的產品，放得進薪鼎的公版盒嗎？</h4><div class="op"><button type="button" data-v="std"><span class="dot"></span><span class="ot"><b>放得進，想從薪鼎的公版盒型裡挑</b><small>蛋黃酥、蛋塔、餅乾、蛋糕這類常見品項</small></span></button><button type="button" data-v="have"><span class="dot"></span><span class="ot"><b>我手上已有樣品盒，或尺寸很明確</b><small>想請你們比對公版盒型，或照尺寸製作</small></span></button><button type="button" data-v="unk"><span class="dot"></span><span class="ot"><b>不確定，想請你們幫我看看</b></span></button><button type="button" data-v="sp"><span class="dot"></span><span class="ot"><b>尺寸或形狀特殊，公版盒放不下</b><small>或需要固定、保護產品</small></span></button></div></div><div class="q" data-i="2" hidden><p class="qn">QUESTION 03</p><h4>這次的包裝預算，你比較想怎麼用？</h4><div class="op"><button type="button" data-v="l"><span class="dot"></span><span class="ot"><b>盡量省：用薪鼎公版盒，放上 Logo 就好</b></span></button><button type="button" data-v="h"><span class="dot"></span><span class="ot"><b>沿用公版盒型尺寸，省下開發刀模的費用</b><small>把預算花在專屬的盒面設計上</small></span></button><button type="button" data-v="f"><span class="dot"></span><span class="ot"><b>願意投資：從盒型結構到工藝都量身打造</b></span></button></div></div><div class="q" data-i="3" hidden><p class="qn">QUESTION 04</p><h4>盒面設計，你想怎麼處理？</h4><div class="op"><button type="button" data-v="stock"><span class="dot"></span><span class="ot"><b>用現成的公版設計，換上我的品牌標誌</b></span></button><button type="button" data-v="own"><span class="dot"></span><span class="ot"><b>要專屬設計，整個盒面都是我的品牌</b></span></button><button type="button" data-v="file"><span class="dot"></span><span class="ot"><b>我已經有設計稿了</b></span></button></div></div><div class="q" data-i="4" hidden><p class="qn">QUESTION 05</p><h4>這次預計的數量大約多少？</h4><p class="qnote">公版現貨盒依盒型每件 200–1,000 個起；下單生產與客製印刷，多數一次 1,000–2,000 個以上。</p><div class="op"><button type="button" data-v="qs"><span class="dot"></span><span class="ot"><b>1,000 個以下</b><small>適合公版現貨盒</small></span></button><button type="button" data-v="q1"><span class="dot"></span><span class="ot"><b>1,000–2,000 個</b></span></button><button type="button" data-v="q2"><span class="dot"></span><span class="ot"><b>2,000–5,000 個</b></span></button><button type="button" data-v="q3"><span class="dot"></span><span class="ot"><b>5,000 個以上</b></span></button><button type="button" data-v="q0"><span class="dot"></span><span class="ot"><b>還不確定</b></span></button></div></div><div class="q" data-i="5" hidden><p class="qn">QUESTION 06</p><h4>你希望什麼時候拿到盒子？</h4><p class="qnote">有明確的時間，我們才能幫你倒推設計與生產時程。</p><div class="op tm"></div></div><div class="q" data-i="6" hidden><p class="qn">QUESTION 07</p><h4>你希望這次的設計投資，為品牌帶來什麼？</h4><div class="op"><button type="button" data-v="now"><span class="dot"></span><span class="ot"><b>先滿足這次的包裝需求</b><small>控制預算，順利完成生產。</small></span></button><button type="button" data-v="ai"><span class="dot"></span><span class="ot"><b>同時建立品牌視覺與 AI 智慧資產</b><small>讓之後的新品、包裝與 AI 應用，都延續一致的品牌風格。</small></span></button></div></div></div>
         <div class="res" hidden>
           <p class="rl">✦ 你的專屬包裝建議</p>
           <h4 class="rt"></h4>
@@ -1277,7 +1297,15 @@
           <div class="dims"></div>
           <div class="ab" hidden></div>
           <div class="rtime"></div>
-          <div class="pat" hidden><p class="ph2">先挑挑看：薪鼎公版設計花色</p><div class="pg"><a href="/collections/設計系列-流盈金兔系列-副本/" target="_blank" rel="noopener"><img src="/assets/img/c/t-347267367070.webp" alt="相聚&amp;耀月同心" loading="lazy"><span>相聚&amp;耀月同心</span></a><a href="/collections/微光系列/" target="_blank" rel="noopener"><img src="/assets/img/c/t-327770308766.webp" alt="微光&amp;煙花讚月" loading="lazy"><span>微光&amp;煙花讚月</span></a><a href="/collections/花開富貴系列/" target="_blank" rel="noopener"><img src="/assets/img/c/t-327770177694.webp" alt="花開富貴" loading="lazy"><span>花開富貴</span></a><a href="/collections/星夢系列/" target="_blank" rel="noopener"><img src="/assets/img/c/t-304796106910.webp" alt="星夢系列" loading="lazy"><span>星夢系列</span></a></div><p class="pm"><a href="/collections/紙類包裝-設計系列款/" target="_blank" rel="noopener">看全部 37 個公版設計系列 →</a>　挑好喜歡的花色，傳到 LINE 給我們。</p></div>
+          <div class="pk" hidden>
+            <p class="ph2">照著建議，直接挑挑看</p>
+            <p class="pst"><b>1</b>選盒型</p>
+            <div class="pcat"></div>
+            <div class="pbox"></div>
+            <div class="pser" hidden><p class="pst"><b>2</b>選花色<small>這個盒型有的公版設計</small></p><div class="pg2"></div></div>
+            <div class="psum" hidden></div>
+            <p class="pm"><a href="/collections/紙類包裝-設計系列款/" target="_blank" rel="noopener">看全部 37 個公版設計系列 →</a></p>
+          </div>
           <div class="ra"><button type="button" class="btn go">查看我的推薦方案 ↓</button><a class="btn btn--ghost" data-ln="pkg" href="https://line.me/R/oaMessage/@476tyayj/?%E5%AE%A2%E8%A3%BD%E5%8C%96%E8%AB%AE%E8%A9%A2" target="_blank" rel="noopener">帶著測驗結果去 LINE 詢價</a></div>
           <button type="button" class="redo">重新回答</button>
         </div>
@@ -1300,7 +1328,7 @@
           <dl>
             <dt>可客製範圍</dt><dd>公版紙盒＋燙金 Logo 或品牌貼紙</dd>
             <dt>主要費用</dt><dd>公版盒＋燙金版費＋燙金加工</dd>
-            <dt>建議起訂量</dt><dd>小量即可，依盒型於 LINE 說明</dd>
+            <dt>建議起訂量</dt><dd>公版現貨盒依盒型每件 200–1,000 個起；下單生產款一次約 1,000–2,000 個以上</dd>
             <dt>預估交期</dt><dd>燙金加工約 1–2 個工作天（加工時間，整體交期依數量與檔期確認）</dd>
           </dl>
           <div class="more"><p>看更多案例</p><div class="th"><a href="/cases/mantou.html" title="饅頭君"><img src="/cases/covers/mantou.webp?v=3" alt="饅頭君" loading="lazy"></a><a href="/cases/danta.html" title="蛋塔男"><img src="/cases/covers/danta.webp?v=3" alt="蛋塔男" loading="lazy"></a><a href="/cases/fangzhou.html" title="方舟啟智教養院"><img src="/cases/covers/fangzhou.webp?v=3" alt="方舟啟智教養院" loading="lazy"></a><a class="all" href="/cases/#f=%E5%85%AC%E7%89%88%E7%9B%92%E5%9E%8B">更多<br>→</a></div></div>
@@ -1603,14 +1631,14 @@
   var PN={l:'輕客製',h:'半客製',f:'全客製'}, VN={a:'已有完整品牌 VI',b:'已有 Logo，但沒有完整 VI',c:'正在建立新品牌，或希望重新升級品牌'};
   var RB={a:'延續現有 VI',b:'＋ 品牌視覺優化',c:'＋ SIPM 2.0 智慧品牌建設'};
   var RM={a:'你的品牌基礎已經完整，這次包裝會延續現有 VI，把重點放在包裝本身。',b:'先把品牌色、字體與應用規則整理好，這次的包裝和之後的新品都會更一致。',c:'從品牌定位與 VI 開始建立，包裝會是品牌的第一個實體成果，之後的行銷與 AI 應用都能延續。',x:'還沒選品牌現況？回到 STEP 1，推薦會更精準。'};
-  var QZ=[{"lab": "品牌現況", "o": ["有完整的視覺規範：Logo、色彩、字體都有", "有 Logo，其他每次看感覺", "還沒有 Logo，或想重新升級品牌"], "v": ["a", "b", "c"]}, {"lab": "產品尺寸", "o": ["放得進，想從薪鼎的公版盒型裡挑", "我手上已有樣品盒，或尺寸很明確", "不確定，想請你們幫我看看", "尺寸或形狀特殊，公版盒放不下"], "v": ["std", "have", "unk", "sp"]}, {"lab": "預算方向", "o": ["盡量省：用薪鼎公版盒，放上 Logo 就好", "沿用公版盒型尺寸，省下開發刀模的費用", "願意投資：從盒型結構到工藝都量身打造"], "v": ["l", "h", "f"]}, {"lab": "盒面設計", "o": ["用現成的公版設計，換上我的品牌標誌", "要專屬設計，整個盒面都是我的品牌", "我已經有設計稿了"], "v": ["stock", "own", "file"]}, {"lab": "預計數量", "o": ["1,000–2,000 個", "2,000–5,000 個", "5,000 個以上", "還不確定"], "v": ["q1", "q2", "q3", "q0"]}, {"lab": "期望交貨", "o": [], "v": []}, {"lab": "設計投資", "o": ["先滿足這次的包裝需求", "同時建立品牌視覺與 AI 智慧資產"], "v": ["now", "ai"]}];
+  var QZ=[{"lab": "品牌現況", "o": ["有完整的視覺規範：Logo、色彩、字體都有", "有 Logo，其他每次看感覺", "還沒有 Logo，或想重新升級品牌"], "v": ["a", "b", "c"]}, {"lab": "產品尺寸", "o": ["放得進，想從薪鼎的公版盒型裡挑", "我手上已有樣品盒，或尺寸很明確", "不確定，想請你們幫我看看", "尺寸或形狀特殊，公版盒放不下"], "v": ["std", "have", "unk", "sp"]}, {"lab": "預算方向", "o": ["盡量省：用薪鼎公版盒，放上 Logo 就好", "沿用公版盒型尺寸，省下開發刀模的費用", "願意投資：從盒型結構到工藝都量身打造"], "v": ["l", "h", "f"]}, {"lab": "盒面設計", "o": ["用現成的公版設計，換上我的品牌標誌", "要專屬設計，整個盒面都是我的品牌", "我已經有設計稿了"], "v": ["stock", "own", "file"]}, {"lab": "預計數量", "o": ["1,000 個以下", "1,000–2,000 個", "2,000–5,000 個", "5,000 個以上", "還不確定"], "v": ["qs", "q1", "q2", "q3", "q0"]}, {"lab": "期望交貨", "o": [], "v": []}, {"lab": "設計投資", "o": ["先滿足這次的包裝需求", "同時建立品牌視覺與 AI 智慧資產"], "v": ["now", "ai"]}];
   var st={vi:null,plan:null,ans:null,fut:null}, opened=false, base=null;
-  try{var sv=JSON.parse(localStorage.getItem('cpdx')||'{}'); if(sv.vi in VN) st.vi=sv.vi; if(sv.plan in PN) st.plan=sv.plan; if(sv.ans) st.ans=sv.ans; if(sv.fut) st.fut=sv.fut;}catch(e){}
+  try{var sv=JSON.parse(localStorage.getItem('cpdx')||'{}'); if(sv.vi in VN) st.vi=sv.vi; if(sv.plan in PN) st.plan=sv.plan; if(sv.ans) st.ans=sv.ans; if(sv.fut) st.fut=sv.fut; if(sv.pick) st.pick=sv.pick;}catch(e){}
   var ln=$('a[data-ln]'); if(ln) base=ln.getAttribute('href').split('?')[0];
   function save(){try{localStorage.setItem('cpdx',JSON.stringify(st))}catch(e){}}
   function msg(kind){
     var t=kind==='brand'?'您好，我想諮詢 SHINE.IN 品牌設計與 AI 服務。':'您好，我想詢問紙類客製包裝。';
-    var FN={b:'品牌視覺規範',c:'SIPM 2.0 智慧品牌建設',ai:'AI 品牌資產轉譯',cp:'SIPM 2.0 品牌建設（值得進一步評估）'}; if(st.plan) t+='\n包裝方案：'+PN[st.plan]; if(FN[st.fut]) t+='\n品牌選配：'+FN[st.fut]; if(st.vi) t+='\n品牌現況：'+VN[st.vi]; if(st.ans){QZ.forEach(function(q,i){ if(i>0&&st.ans[i]!=null) t+='\n'+q.lab+'：'+q.o[st.ans[i]]; });} return t;
+    var FN={b:'品牌視覺規範',c:'SIPM 2.0 智慧品牌建設',ai:'AI 品牌資產轉譯',cp:'SIPM 2.0 品牌建設（值得進一步評估）'}; if(st.plan) t+='\n包裝方案：'+PN[st.plan]; if(FN[st.fut]) t+='\n品牌選配：'+FN[st.fut]; if(st.pick&&st.pick.b) t+='\n選擇盒型：'+st.pick.b+(st.pick.m?'（下單生產）':''); if(st.pick&&st.pick.s) t+='\n選擇花色：'+st.pick.s; if(st.vi) t+='\n品牌現況：'+VN[st.vi]; if(st.ans){QZ.forEach(function(q,i){ if(i>0&&st.ans[i]!=null) t+='\n'+q.lab+'：'+q.o[st.ans[i]]; });} return t;
   }
   function apply(){
     var vi=st.vi, p=st.plan, any=!!(vi||p), bk=st.fut||vi||'x';
@@ -1642,6 +1670,28 @@
   $$('[data-sipm]').forEach(function(b){ b.addEventListener('click',function(){ openSipm(); go($('#sipm')); }); });
   $$('a[href="#sipm"]').forEach(function(a){ a.addEventListener('click',openSipm); });
 
+
+  /* ---- 挑盒型＋花色 ---- */
+  var PKD=null, pkCat=null, pkAll=false, pkWant=false;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function pkShow(r){ var box=$('.pk',qz); var on=(r.plan==='l'||r.plan==='h'); box.hidden=!on; if(!on) return;
+    pkWant=(r.plan==='l'&&r.des==='stock'); $('.pst b',box).parentNode.lastChild.textContent='選盒型';
+    if(PKD) pkDraw(); else fetch('/assets/data/pickbox.json').then(function(x){return x.json();}).then(function(d){PKD=d; pkDraw();}).catch(function(){box.hidden=true;}); }
+  function pkDraw(){ var box=$('.pk',qz); if(!pkCat) pkCat=PKD[0].k; var sel=st.pick||{};
+    $('.pcat',box).innerHTML=PKD.map(function(c){return '<button type="button" data-c="'+c.k+'" class="'+(c.k===pkCat?'on':'')+'">'+esc(c.l)+'</button>';}).join('');
+    var cat=PKD.filter(function(c){return c.k===pkCat;})[0], list=pkAll?cat.b:cat.b.slice(0,8);
+    $('.pbox',box).innerHTML=list.map(function(b,i){return '<button type="button" data-i="'+cat.b.indexOf(b)+'" class="'+(sel.b===b.n&&!!sel.m===!!b.m?'on':'')+'"><img src="'+b.img+'" alt="" loading="lazy"><b>'+esc(b.n)+'</b><small class="'+(b.m?'mto':'')+'">'+(b.m?'下單生產｜一次約 1,000–2,000 個以上':(b.q?'現貨｜每件 '+esc(b.q.replace('/件','')):'現貨'))+'</small></button>';}).join('')
+      +(cat.b.length>8?'<button type="button" class="more" data-more>'+(pkAll?'收合':'顯示全部 '+cat.b.length+' 款')+'</button>':'');
+    var cur=null; cat.b.forEach(function(b){ if(sel.b===b.n&&!!sel.m===!!b.m) cur=b; });
+    var ser=$('.pser',box); ser.hidden=!(pkWant&&cur);
+    if(pkWant&&cur) $('.pg2',box).innerHTML=cur.s.map(function(x){return '<button type="button" data-s="'+esc(x.s)+'" data-u="'+x.u+'" class="'+(sel.s===x.s?'on':'')+'"><img src="'+x.img+'" alt="" loading="lazy"><span>'+esc(x.s)+'</span></button>';}).join('');
+    var sm=$('.psum',box); sm.hidden=!sel.b;
+    if(sel.b){ var u=sel.u||''; sm.innerHTML='<span>你選的</span><b>'+esc(sel.b)+(sel.m?'（下單生產）':'')+(sel.s?'｜'+esc(sel.s):'')+'</b>'+(u?'<a href="'+u+'" target="_blank" rel="noopener">看這款商品 ↗</a>':'')+'<em>已帶入下方 LINE 詢價訊息</em>'; }
+    $$('.pcat button',box).forEach(function(b){ b.onclick=function(){ pkCat=b.dataset.c; pkAll=false; pkDraw(); }; });
+    $$('.pbox button[data-i]',box).forEach(function(b){ b.onclick=function(){ var x=cat.b[+b.dataset.i]; st.pick={b:x.n,m:x.m,s:null,u:(x.s.length===1||!pkWant)?x.s[0].u:''}; if(x.s.length===1&&pkWant) st.pick.s=x.s[0].s; save(); apply(); pkDraw(); }; });
+    var mb=$('[data-more]',box); if(mb) mb.onclick=function(){ pkAll=!pkAll; pkDraw(); };
+    $$('.pg2 button',box).forEach(function(b){ b.onclick=function(){ st.pick.s=b.dataset.s; st.pick.u=b.dataset.u; save(); apply(); pkDraw(); }; });
+  }
   /* ---- quiz ---- */
   (function(){ var now=new Date(), d=new Date(now.getFullYear(),now.getMonth(),now.getDate()<=15?16:1); if(now.getDate()>15) d.setMonth(d.getMonth()+1);
     var o=[],v=[],box=document.querySelector('#quiz .op.tm');
@@ -1671,18 +1721,18 @@
     var res=$('.res',qz); res.hidden=!done;
     if(done){ var r=score(), own=r.des==='own';
       /* 模組一：包裝製造（GPT 文案） */
-      var M1={l:{h:'用最少的成本，做出品牌包裝。',d:'善用薪鼎現有的包裝與設計資源，不必重新開發盒型，就能讓產品擁有自己的品牌標誌。',t:'輕客製｜選公版盒型，省下刀模費',p:'直接使用薪鼎現成的公版盒，不必另外開刀模；再加上燙金 Logo 或品牌貼紙，就有自己的品牌包裝。'},
+      var M1={l:{h:'用更少的成本、更快的時間，打造品牌包裝。',d:'善用薪鼎現有的盒型與設計資源，不必所有事情都從零開始，就能打造兼具品牌特色與成本效益的包裝。',t:'輕客製｜善用公版盒型，節省刀模費',p:'運用現有盒型，搭配品牌標誌與加工工藝，降低開發成本，加快商品上市速度。'},
               h:{h:'沿用公版盒型，打造專屬品牌包裝。',d:'善用薪鼎現有的公版盒型與刀模資源，節省重新開發刀模的費用，讓預算更精準地投入品牌設計與包裝質感。',t:'半客製｜沿用公版盒型，省下刀模費',p:'使用薪鼎現成的公版盒型與刀模，不必重新開發；省下的預算，可以花在專屬的盒面設計與印刷工藝上。'},
               f:{h:'為你的產品量身打造，讓品牌從包裝開始與眾不同。',d:'從產品尺寸、保護需求到開盒體驗，為你規劃合適的包裝結構，減少產品與現有盒型不相容的問題。',t:'全客製｜為產品開發專屬盒型',p:'依產品尺寸與保護需求開發新刀模，整合盒型結構、紙塑搭配、材質與加工工藝，依實際需求控制開發成本。'}}[r.plan];
       var n1=[]; if(r.size==='have'&&r.plan!=='f') n1.push('你手上的樣品盒，需要先比對尺寸，才能確認是否有適合的成熟盒型。'); if(r.tight) n1.push('尺寸特殊需要專屬結構，評估時我們會一起找最省的做法。');
       $('.rt',res).textContent=M1.h; $('.rd',res).textContent=M1.d;
-      var A=(r.plan==='f')?'專屬結構':'公版盒型', B=r.file?'你的設計稿':(r.des==='stock'?(r.plan==='f'?'公版花色（需評估）':'公版設計'):'專屬盒面設計');
-      var parts=[A,B]; if(r.des==='stock'&&r.plan!=='f') parts.push('你的 Logo');
+      var A=(r.plan==='f')?'專屬結構':'公版盒型', B=r.file?'你的設計稿':(r.des==='stock'?(r.plan==='f'?'既有設計微調（需評估）':'既有設計微調'):'專屬盒面設計');
+      var parts=[A,B]; if(r.des==='stock'&&r.plan!=='f') parts.push('品牌 Logo');
       var opt=(r.fut==='c'||r.fut==='cp')?'SIPM 品牌建設':(r.fut==='ai'?'AI 品牌資產轉譯':'');
       $('.combo',res).innerHTML='<span class="lb">建議搭配</span>'+parts.map(function(x){return '<b>'+x+'</b>';}).join('<i>＋</i>')+(opt?'<i>＋</i><b class="op">'+opt+'<small>選配</small></b>':'');
       /* 模組二：本次設計需求（GPT 文案；新品牌那格為 Claude 補） */
       var M2= r.file?{k:'已有設計稿',t:'用你的設計稿，省下設計費',p:'確認你的設計稿符合生產規格後，即可安排打樣與生產，不必再支付設計費。'}
-            : r.des==='stock'?{k:'使用公版設計',t:'選公版設計，省下設計費',p:'從薪鼎現成的公版花色挑一款，換上你的品牌標誌與品名，不必另外支付設計費。'}
+            : r.des==='stock'?{k:'既有設計延伸',t:'選擇喜歡的公版設計，不必從頭再做',p:'薪鼎官網的包裝設計皆可作為選擇基礎，依品牌需求微調色彩、文字、標誌等細節，以較低的設計開發成本，打造更貼近自己品牌的包裝。',sm:'設計費依調整範圍另行評估。'}
             : ({a:{k:'已有完整品牌 VI',t:'延續你的品牌特色',p:'由薪穎依照現有品牌規範進行包裝設計，讓新品與原有商品維持一致的品牌形象。'},
                 b:{k:'只有 Logo，缺少完整視覺規範',t:'讓你的品牌從 Logo 走向一致的視覺形象',p:'由薪穎協助整理品牌色彩、字體與設計風格，再延伸到包裝應用。'},
                 c:{k:'新品牌或品牌升級',t:'從品牌樣子開始設計包裝',p:'由薪穎先建立 Logo 與品牌視覺，再延伸到包裝應用。'}})[r.vi];
@@ -1697,7 +1747,7 @@
       if(fk==='a'&&r.vi==='a'&&r.gl==='vis') m3={k:'已有完整品牌 VI',t:'延續現有的品牌規範即可',p:'你的品牌規範已經完整，這次包裝照著延續。之後想讓 AI 也做得出你的品牌樣子，再找薪穎規劃即可。'}; var off=(fk==='a'||fk==='n'), merged=(own&&r.vi==='b'&&fk==='b');
       var note=function(a){return a.length?'<p class="nt">'+a.join('<br>')+'</p>':'';};
       $('.dims',res).innerHTML='<div class="dm d0"><span>包裝製造｜薪鼎</span><b>'+M1.t+'</b><p>'+M1.p+'</p>'+note(n1)+'</div>'
-        +'<div class="dm d1"><span>本次設計需求｜'+M2.k+'</span><b>'+M2.t+'</b><p>'+M2.p+'</p>'+note(n2)+'</div>'
+        +'<div class="dm d1"><span>設計方案｜'+M2.k+'</span><b>'+M2.t+'</b><p>'+M2.p+'</p>'+(M2.sm?'<small>'+M2.sm+'</small>':'')+note(n2)+'</div>'
         +'<div class="dm d2'+(off?' off':'')+'"><span>長期品牌發展｜'+m3.k+(r.fut==='cp'?' <em>值得進一步評估</em>':'')+'</span><b>'+m3.t+'</b><p>'+m3.p+'</p>'+(m3.x||'')+(m3.f?'<div class="flw"><span>品牌 DNA</span><i>→</i><span>包裝</span><i>→</i><span>AI 品牌資產</span></div>':'')
         +(merged?'<p class="nt">可以和本次的品牌視覺整理一起規劃，延續同一套色彩、字體與設計風格。</p>':'')+(off?'':'<small>依品牌發展需求選配，非必要費用。</small>')+'</div>';
       var ab=$('.ab',res); ab.hidden=r.fut!=='cp';
@@ -1708,14 +1758,14 @@
       rt.innerHTML= warn ? '<b>⏱ 交期提醒</b><p>你希望 '+r.tmTxt+' 拿到盒子，時間較緊迫，建議優先與我們確認生產排程。</p>'
         : r.wk!==null ? '<p>你希望 '+r.tmTxt+' 拿到盒子，我們會依這個時間幫你倒推設計與生產時程。</p>'
         : '<p>還沒決定交貨時間也沒關係，確定後我們會幫你倒推設計與生產時程。</p>';
-      $('.pat',res).hidden=!(r.plan==='l'&&r.des==='stock'); return r; }
+      pkShow(r); return r; }
   }
   $$('.q',qz).forEach(function(q){ var i=+q.dataset.i; $$('button',q).forEach(function(b,j){ b.addEventListener('click',function(){
     ans[i]=j; ans.length=Math.max(ans.length,i+1);
     if(i<QZ.length-1){ qi=i+1; render(); } else { qi=QZ.length; st.ans=ans.slice(); var r=render(); st.vi=r.vi; st.plan=r.plan; st.fut=r.fut; opened=false; save(); apply(); }
   }); }); });
   $('.back',qz).addEventListener('click',function(){ if(ans.length>=QZ.length&&$('.res',qz).hidden===false){ qi=QZ.length-1; ans.length=QZ.length-1; } else if(qi>0){ qi--; ans.length=qi; } render(); });
-  $('.redo',qz).addEventListener('click',function(){ ans=[]; qi=0; st.ans=null; st.vi=null; st.plan=null; st.fut=null; opened=false; save(); render(); apply(); go(qz); });
+  $('.redo',qz).addEventListener('click',function(){ ans=[]; qi=0; st.ans=null; st.pick=null; st.vi=null; st.plan=null; st.fut=null; opened=false; save(); render(); apply(); go(qz); });
   $('.res .go',qz).addEventListener('click',function(){ go(document.querySelector('.cp-path:not([hidden])')||plan); });
   if(ans.length>=QZ.length) qi=QZ.length; render();
   apply();
