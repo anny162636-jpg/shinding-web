@@ -1696,7 +1696,7 @@
       +(cat.b.length>8?'<button type="button" class="more" data-more>'+(pkAll?'收合':'顯示全部 '+cat.b.length+' 款')+'</button>':'');
     var sm=$('.psum',box), has=sel.s||sel.b; sm.hidden=!has;
     if(has){ sm.innerHTML='<span>你選的</span><b>'+[sel.s?esc(sel.s):'',sel.b?esc(sel.b)+(sel.m?'（下單生產）':''):''].filter(Boolean).join(' ＋ ')+'</b>'
-      +(sel.su?'<a href="'+sel.su+'" target="_blank" rel="noopener">看這個花色 ↗</a>':'')+(sel.bu?'<a href="'+sel.bu+'" target="_blank" rel="noopener">看這個盒型 ↗</a>':'')+'<em>已帶入下方 LINE 詢價訊息</em>'; }
+      +(sel.su?'<a href="'+sel.su+'" data-back>看這個花色 →</a>':'')+(sel.bu?'<a href="'+sel.bu+'" data-back>看這個盒型 →</a>':'')+'<em>已帶入下方 LINE 詢價訊息</em>'; }
     $$('.pcat button',box).forEach(function(b){ b.onclick=function(){ pkCat=b.dataset.c; pkAll=false; pkDraw(); }; });
     $$('.pbox button[data-i]',box).forEach(function(b){ b.onclick=function(){ var x=cat.b[+b.dataset.i]; st.pick=st.pick||{}; st.pick.b=x.n; st.pick.m=x.m; st.pick.bu=x.s[0].u; save(); apply(); pkDraw(); }; });
     var mb=$('[data-more]',box); if(mb) mb.onclick=function(){ pkAll=!pkAll; pkDraw(); };
@@ -1781,6 +1781,9 @@
   $('.redo',qz).addEventListener('click',function(){ ans=[]; qi=0; st.ans=null; st.pick=null; st.vi=null; st.plan=null; st.fut=null; opened=false; save(); render(); apply(); go(qz); });
   $('.res .go',qz).addEventListener('click',function(){ if(ans.length>=QZ.length){ var r=score(); st.plan=r.plan; st.vi=r.vi; st.fut=r.fut; opened=false; save(); apply(); } go(document.querySelector('.cp-path:not([hidden])')||plan); });
   if(ans.length>=QZ.length) qi=QZ.length; render();
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('#quiz a[href]:not([href^="https://line"]), .cp-path a[href^="/"]'); if(a){ try{ sessionStorage.setItem('cpBack','1'); }catch(x){} } },true);
+  try{ if(sessionStorage.getItem('cpBack')==='1'){ sessionStorage.removeItem('cpBack'); if(ans.length>=QZ.length) setTimeout(function(){ $('.res',qz).scrollIntoView({block:'start'}); },150); } }catch(x){}
+  window.addEventListener('pageshow',function(ev){ if(ev.persisted){ try{ sessionStorage.removeItem('cpBack'); }catch(x){} } });
   apply();
 })();
 </script>
