@@ -1647,9 +1647,9 @@
   function score(){
     var a=ans, vi=QZ[0].v[a[0]], size=QZ[1].v[a[1]], bud=QZ[2].v[a[2]], des=QZ[3].v[a[3]], tm=QZ[5].v[a[5]], gl=QZ[6].v[a[6]];
     var plan = size==='sp' ? 'f' : bud==='f' ? 'f' : des==='stock' ? 'l' : (des==='own'||des==='file') ? 'h' : bud;
-    var fut = gl==='ai' ? (vi==='a'?'ai':'c') : gl==='vis' ? (vi==='a'?'a':'b') : (vi==='a'?'a':vi==='c'?'cp':'n');
+    var fut = gl==='ai' ? (vi==='a'?'ai':'c') : gl==='vis' ? (vi==='a'?'a':'c') : (vi==='a'?'a':vi==='c'?'cp':'n');
     var wk=null; if(tm&&tm!=='tbd'){ var t=new Date(tm+'T00:00:00'); wk=Math.round((t-new Date())/6048e5); }
-    return {plan:plan,vi:vi,fut:fut,des:des,size:size,file:des==='file',tight:size==='sp'&&bud==='l',tmTxt:QZ[5].o[a[5]],wk:wk};
+    return {plan:plan,vi:vi,fut:fut,des:des,size:size,gl:gl,file:des==='file',tight:size==='sp'&&bud==='l',tmTxt:QZ[5].o[a[5]],wk:wk};
   }
   function render(){
     var n=QZ.length, done=ans.length>=n && ans.every(function(x){return x!=null});
@@ -1680,7 +1680,7 @@
               ai:{k:'已有完整 VI，希望導入 AI',t:'AI SMART｜讓 AI 更懂你的品牌',p:'不必重新設計品牌，將既有的品牌規範轉化成 AI 可使用的規則與素材，讓你未來可以自主製作商品圖、社群與網站內容。'},
               b:{k:'希望長期維持品牌一致性',t:'建立可持續使用的品牌視覺規範',p:'讓未來每一次新品設計，都能延續既有的品牌風格，避免重複摸索與溝通。'},
               a:{k:'目前只有單次包裝需求',t:'依照現階段需求，精準配置預算',p:'先完成這次的包裝，未來有品牌升級需求時，再逐步規劃即可。'}};
-      M3.n=M3.a; var m3=M3[fk]; var off=(fk==='a'||fk==='n'), merged=(own&&r.vi==='b'&&fk==='b');
+      M3.n=M3.a; var m3=M3[fk]; if(fk==='c'&&r.gl==='vis') m3={k:'希望長期維持品牌一致性',t:M3.c.t,p:M3.c.p,f:1}; var off=(fk==='a'||fk==='n'), merged=(own&&r.vi==='b'&&fk==='b');
       var note=function(a){return a.length?'<p class="nt">'+a.join('<br>')+'</p>':'';};
       $('.dims',res).innerHTML='<div class="dm d0"><span>包裝製造｜薪鼎</span><b>'+M1.t+'</b><p>'+M1.p+'</p>'+note(n1)+'</div>'
         +'<div class="dm d1"><span>本次設計需求｜'+M2.k+'</span><b>'+M2.t+'</b><p>'+M2.p+'</p>'+note(n2)+'</div>'
