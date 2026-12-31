@@ -339,7 +339,7 @@
         <div class="op-sample-row">
           <button type="button" class="op-sample-btn" data-sample-add data-model="6規手提抽屜禮盒(M) (直立)_眾星捧月" data-url="/products/zhi-li-6ru-shou-ti-chou-ti-he-m-_zhong-xing-peng-yue-fu-ben/" data-img="/assets/img/p/8735841714334/1.webp"><span data-sample-label>加入樣品清單</span></button>
           <a class="op-sample-one" href="https://line.me/R/oaMessage/@476tyayj/" data-sample-one="6規手提抽屜禮盒(M) (直立)_眾星捧月" target="_blank" rel="noopener">只要這款，直接 LINE 申請</a>
-        </div>
+        </div><div class="op-sample-row" style="margin-top:10px"><button type="button" class="op-custom-btn" data-custom-add data-kind="box" data-model="6規手提抽屜禮盒(M) (直立)_眾星捧月" data-url="/products/zhi-li-6ru-shou-ti-chou-ti-he-m-_zhong-xing-peng-yue-fu-ben/" data-img="/assets/img/p/8735841714334/1.webp">想用這款做客製 ＋</button></div>
         <div class="op-tpl">
           <a class="pc-cta pc-cta--line" href="https://line.me/R/oaMessage/@476tyayj/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%E5%85%AC%E7%89%88%E5%A5%97%E7%89%88%E3%80%82%0A%E6%88%91%E9%81%B8%E7%9A%84%E6%98%AF%206%E8%A6%8F%E6%89%8B%E6%8F%90%E6%8A%BD%E5%B1%9C%E7%A6%AE%E7%9B%92(M)%20(%E7%9B%B4%E7%AB%8B)_%E7%9C%BE%E6%98%9F%E6%8D%A7%E6%9C%88%E3%80%82%0A%E5%85%A7%E5%BE%91%EF%BC%9A144*50*217(mm)%0A%E5%A4%96%E5%BE%91%EF%BC%9A167*55*240(mm)" target="_blank" rel="noopener">詢問此款能否套版 →</a>
           <p>「公版加 LOGO」是在現成盒上加貼紙或評估燙金，「公版套版」是沿用盒型、用自己的品牌圖文重新印製。</p>
@@ -452,6 +452,13 @@
 .sl-sec h3 { margin: 0; padding: 14px 18px 4px; font-size: 14px; color: var(--deep-blue); display: flex; justify-content: space-between; }
 .sl-sec h3 small { font-weight: 400; color: var(--ink-soft); }
 .sl-sec[hidden] { display: none; }
+.sl-cq { margin: 8px 18px 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--brand-purple) 8%, var(--white)); font-size: 13px; line-height: 1.6; }
+.sl-cq[hidden] { display: none; }
+.sl-cq b { display: block; color: var(--brand-purple); font-size: 14px; }
+.sl-cq a { color: var(--brand-purple); font-weight: 700; text-decoration: none; }
+.sl-list .sl-k { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; background: color-mix(in srgb, var(--brand-purple) 12%, var(--white)); color: var(--brand-purple); }
+.op-custom-btn { border: 0; cursor: pointer; font: inherit; padding: 10px 18px; border-radius: 999px; background: color-mix(in srgb, var(--brand-purple) 10%, var(--white)); color: var(--brand-purple); font-weight: 700; }
+.op-custom-btn.is-in { background: var(--brand-purple); color: var(--white); }
 .sl-sec + .sl-sec { border-top: 6px solid color-mix(in srgb, var(--ink) 5%, var(--white)); }
 .sl-qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
 .sl-qty button { width: 28px; height: 28px; font-size: 16px !important; color: var(--deep-blue) !important; }
@@ -477,6 +484,12 @@
 <div class="sl-panel" id="slPanel" hidden role="dialog" aria-label="我的清單">
   <div class="sl-head"><span>我的清單</span><button type="button" id="slClose" aria-label="關閉">×</button></div>
   <div style="overflow:auto">
+    <section class="sl-sec" id="slCustomSec" hidden>
+      <h3>客製包裝清單 <small>想用來做客製的花色、盒型</small></h3>
+      <div class="sl-cq" id="slCQ" hidden></div>
+      <ul class="sl-list" id="slCustom"></ul>
+      <div class="sl-foot"><p>按下去會打開薪鼎官方 LINE，你的包裝建議和收藏的花色、盒型都已列好，由專員協助評估與報價。</p><a class="sl-send" id="slCustomSend" href="#" target="_blank" rel="noopener">送到 LINE 詢問客製</a></div>
+    </section>
     <section class="sl-sec" id="slOrderSec" hidden>
       <h3>購物車 <small>單位：件（箱）</small></h3>
       <ul class="sl-list" id="slOrders"></ul>
@@ -497,7 +510,10 @@
   var LINE = 'https://line.me/R/oaMessage/@476tyayj/', mem = {};
   function load(k){ try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return mem[k] || []; } }
   function save(k, a){ mem[k] = a; try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} if (k === O) pushCart(); }
-  var S = 'sd-samples', O = 'sd-orders';
+  var S = 'sd-samples', O = 'sd-orders', C = 'sd-custom';
+  function cq(){ try { return { sum: localStorage.getItem('cpdx_sum') || '', msg: localStorage.getItem('cpdx_msg') || '' }; } catch (e) { return { sum: '', msg: '' }; } }
+  var KN = { design: '花色', box: '盒型' };
+  function customMsg(a){ var q = cq(), t = q.msg || '您好，我想詢問紙類客製包裝。'; if (a.length) t += '\n\n收藏的花色／盒型：\n' + a.map(function(x, i){ return (i + 1) + '. 〔' + (KN[x.k] || '') + '〕' + x.m; }).join('\n'); return t; }
   /* 購物車跟著帳號（2026-12-14）：會員登入後，購物車存到伺服器，換裝置也看得到。登入憑證＝localStorage 的 sd_member。 */
   var API = 'https://shinding-line.sd-design.workers.dev', pushT;
   function tok(){ try { return localStorage.getItem('sd_member') || ''; } catch (e) { return ''; } }
@@ -516,7 +532,12 @@
   function sampleMsg(a){ return '樣品申請\n想申請的樣品（每款一只）：\n' + a.map(function(x, i){ return (i + 1) + '. ' + x.m; }).join('\n') + '\n\n' + shipBlock(); }
   function orderMsg(a){ return '訂購\n' + a.map(function(x, i){ return (i + 1) + '. 〔' + (MAT[x.mat] || '紙盒') + (FOIL[x.foil] || '') + '〕' + x.m + '｜' + x.q + ' 件' + packTxt(x, x.q) + (x.liner ? '｜內襯：' + x.liner : ''); }).join('\n'); }
   function render(){
-    var s = load(S), o = load(O), n = s.length + o.length;
+    var s = load(S), o = load(O), c = load(C), q = cq(), n = s.length + o.length + c.length + (q.sum ? 1 : 0);
+    document.getElementById('slCustomSec').hidden = !(c.length || q.sum);
+    var cqEl = document.getElementById('slCQ'); cqEl.hidden = !q.sum; if (q.sum) cqEl.innerHTML = '<b>你的包裝建議</b>' + esc(q.sum) + '<br><a href="/custom-paper/#quiz">回到我的包裝建議 →</a>';
+    document.getElementById('slCustom').innerHTML = c.map(function(x, i){ return '<li><img src="' + esc(x.img || '') + '" alt=""><a href="' + esc(x.u) + '"><span class="sl-k">' + (KN[x.k] || '') + '</span>' + esc(x.m) + '</a><button type="button" data-crm="' + i + '">移除</button></li>'; }).join('');
+    document.getElementById('slCustomSend').href = LINE + '?' + encodeURIComponent(customMsg(c));
+    document.querySelectorAll('[data-custom-add]').forEach(function(b){ var on = c.some(function(x){ return x.m === b.dataset.model; }); b.classList.toggle('is-in', on); b.textContent = on ? '已加入客製清單 ✓' : b.dataset.label; });
     cnt.textContent = n; fab.hidden = !n; document.documentElement.classList.toggle('has-samples', !!n); if (!n) close();
     document.getElementById('slSampleSec').hidden = !s.length; document.getElementById('slOrderSec').hidden = !o.length;
     sList.innerHTML = s.map(function(x, i){ return '<li><img src="' + esc(x.img || '') + '" alt=""><a href="' + esc(x.u) + '">' + esc(x.m) + '</a><button type="button" data-rm="' + i + '">移除</button></li>'; }).join('');
@@ -533,10 +554,16 @@
   document.getElementById('slClose').addEventListener('click', close);
   panel.addEventListener('click', function(e){
     var b = e.target.closest('[data-rm]'); if (b) { var a = load(S); a.splice(Number(b.dataset.rm), 1); save(S, a); render(); return; }
+    b = e.target.closest('[data-crm]'); if (b) { var cc = load(C); cc.splice(Number(b.dataset.crm), 1); save(C, cc); render(); return; }
     b = e.target.closest('[data-orm]'); if (b) { var o = load(O); o.splice(Number(b.dataset.orm), 1); save(O, o); render(); return; }
     b = e.target.closest('[data-oq]'); if (b) { var o2 = load(O), it = o2[Number(b.dataset.oq)]; it.q = Math.max(1, it.q + Number(b.dataset.d)); save(O, o2); render(); }
   });
   panel.addEventListener('change', function(e){ var t = e.target.closest('[data-oi]'); if (!t) return; var o = load(O), it = o[Number(t.dataset.oi)]; it.q = Math.max(1, parseInt(t.value, 10) || 1); save(O, o); render(); });
+  document.querySelectorAll('[data-custom-add]').forEach(function(b){ b.dataset.label = b.textContent; b.addEventListener('click', function(){
+    var a = load(C); if (a.some(function(x){ return x.m === b.dataset.model; })) { open(); return; }
+    a.push({ k: b.dataset.kind, m: b.dataset.model, u: b.dataset.url, img: b.dataset.img }); save(C, a); render(); bump(); open();
+  }); });
+  window.sdListRender = function(){ render(); };
   document.querySelectorAll('[data-sample-add]').forEach(function(b){ b.addEventListener('click', function(){
     var a = load(S); if (a.some(function(x){ return x.m === b.dataset.model; })) { open(); return; }
     a.push({ m: b.dataset.model, u: b.dataset.url, img: b.dataset.img }); save(S, a); render(); bump();
