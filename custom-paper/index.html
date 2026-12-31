@@ -1201,6 +1201,11 @@
 .cp-quiz .dm .flw i{font-style:normal;color:#c48a1a;font-weight:700}
 .cp .sx{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--brand-purple);text-decoration:none}.cp .sx:hover{text-decoration:underline}
 .cp-path .bf .sx{margin:6px 0 0 4px}
+.cp-quiz .combo{margin:18px auto 0;max-width:620px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--brand-purple);background:#fff}
+.cp-quiz .combo .lb{width:100%;text-align:center;font-size:12.5px;font-weight:700;color:var(--brand-purple);letter-spacing:.08em}
+.cp-quiz .combo b{font-size:17px;padding:6px 14px;border-radius:9999px;background:var(--purple-10);color:var(--ink)}
+.cp-quiz .combo b.op{background:#fbf1e6;color:#8a4b12}.cp-quiz .combo b small{font-size:11px;margin-left:6px;font-weight:600;opacity:.8}
+.cp-quiz .combo i{font-style:normal;font-weight:800;color:var(--brand-purple)}
 </style>
 <div class="cp">
 
@@ -1267,6 +1272,7 @@
           <p class="rl">✦ 你的專屬包裝建議</p>
           <h4 class="rt"></h4>
           <p class="rd"></p>
+          <div class="combo"></div>
           <div class="dims"></div>
           <div class="ab" hidden></div>
           <div class="rtime"></div>
@@ -1669,6 +1675,10 @@
               f:{h:'為你的產品量身打造，讓品牌從包裝開始與眾不同。',d:'從產品尺寸、保護需求到開盒體驗，為你規劃合適的包裝結構，減少產品與現有盒型不相容的問題。',t:'全客製・專屬包裝開發',p:'整合盒型結構、紙塑搭配、材質與加工工藝，依實際需求控制開發成本。'}}[r.plan];
       var n1=[]; if(r.size==='have'&&r.plan!=='f') n1.push('你手上的樣品盒，需要先比對尺寸，才能確認是否有適合的成熟盒型。'); if(r.tight) n1.push('尺寸特殊需要專屬結構，評估時我們會一起找最省的做法。');
       $('.rt',res).textContent=M1.h; $('.rd',res).textContent=M1.d;
+      var A=(r.plan==='f')?'專屬結構':'公版盒型', B=r.file?'你的設計稿':(r.des==='stock'?(r.plan==='f'?'公版花色（需評估）':'公版設計'):'專屬盒面設計');
+      var parts=[A,B]; if(r.des==='stock'&&r.plan!=='f') parts.push('你的 Logo');
+      var opt=(r.fut==='c'||r.fut==='cp')?'SIPM 品牌建設':(r.fut==='ai'?'AI 品牌資產轉譯':'');
+      $('.combo',res).innerHTML='<span class="lb">建議搭配</span>'+parts.map(function(x){return '<b>'+x+'</b>';}).join('<i>＋</i>')+(opt?'<i>＋</i><b class="op">'+opt+'<small>選配</small></b>':'');
       /* 模組二：本次設計需求（GPT 文案；新品牌那格為 Claude 補） */
       var M2= r.file?{k:'已有設計稿',t:'不必重複支付設計費',p:'確認你的設計稿符合生產規格後，即可安排後續製作。'}
             : r.des==='stock'?{k:'使用公版設計',t:'善用現有設計，降低初期成本',p:'選擇合適的公版花色，加入你的品牌標誌，快速完成包裝。'}
