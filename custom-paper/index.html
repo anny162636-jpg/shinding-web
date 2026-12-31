@@ -1779,7 +1779,7 @@
   }); }); });
   $('.back',qz).addEventListener('click',function(){ if(ans.length>=QZ.length&&$('.res',qz).hidden===false){ qi=QZ.length-1; ans.length=QZ.length-1; } else if(qi>0){ qi--; ans.length=qi; } render(); });
   $('.redo',qz).addEventListener('click',function(){ ans=[]; qi=0; st.ans=null; st.pick=null; st.vi=null; st.plan=null; st.fut=null; opened=false; save(); render(); apply(); go(qz); });
-  $('.res .go',qz).addEventListener('click',function(){ go(document.querySelector('.cp-path:not([hidden])')||plan); });
+  $('.res .go',qz).addEventListener('click',function(){ if(ans.length>=QZ.length){ var r=score(); st.plan=r.plan; st.vi=r.vi; st.fut=r.fut; opened=false; save(); apply(); } go(document.querySelector('.cp-path:not([hidden])')||plan); });
   if(ans.length>=QZ.length) qi=QZ.length; render();
   apply();
 })();
