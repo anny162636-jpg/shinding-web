@@ -1194,6 +1194,7 @@
 .cp-quiz .rtime.warn{background:#fdf0ec;color:var(--ink);font-weight:400}
 .cp-quiz .ra{flex-direction:column;align-items:center}
 .cp-quiz .ra .btn{min-width:min(100%,420px);justify-content:center}
+.cp-quiz .dm .nt{margin:8px 0 0;font-size:13px;line-height:1.7;color:#8a4b12;background:rgba(230,177,130,.16);padding:6px 10px;border-radius:8px}
 </style>
 <div class="cp">
 
@@ -1644,7 +1645,7 @@
     var plan = size==='sp' ? 'f' : bud==='f' ? 'f' : des==='stock' ? 'l' : (des==='own'||des==='file') ? 'h' : bud;
     var fut = gl==='ai' ? (vi==='a'?'ai':'c') : gl==='vis' ? (vi==='a'?'a':'b') : (vi==='a'?'a':vi==='c'?'cp':'n');
     var wk=null; if(tm&&tm!=='tbd'){ var t=new Date(tm+'T00:00:00'); wk=Math.round((t-new Date())/6048e5); }
-    return {plan:plan,vi:vi,fut:fut,des:des,file:des==='file',tight:size==='sp'&&bud==='l',tmTxt:QZ[5].o[a[5]],wk:wk};
+    return {plan:plan,vi:vi,fut:fut,des:des,size:size,file:des==='file',tight:size==='sp'&&bud==='l',tmTxt:QZ[5].o[a[5]],wk:wk};
   }
   function render(){
     var n=QZ.length, done=ans.length>=n && ans.every(function(x){return x!=null});
@@ -1656,26 +1657,31 @@
     $$('.q',qz).forEach(function(q){ var i=+q.dataset.i; $$('button',q).forEach(function(b,j){ b.classList.toggle('sel',ans[i]===j); }); });
     var res=$('.res',qz); res.hidden=!done;
     if(done){ var r=score(), own=r.des==='own';
-      var H={l:['不用花大錢，也能讓產品一眼就有品牌感。','用薪鼎現成的公版盒，加上你的 Logo，省下開發與設計費用，最快做出品牌包裝。'],
-             h:['不用重新開發盒型，也能擁有專屬品牌包裝。', r.file?'善用薪鼎現有的盒型，省下不必要的開發費用，直接使用你的設計稿製作專屬包裝。':'善用薪鼎現有的盒型，省下不必要的開發費用，把預算花在專屬的包裝設計上。'],
-             f:['為你的產品，量身打造專屬包裝。', r.file?'從盒型結構開始開發，解決特殊尺寸與保護需求，直接使用你的設計稿生產。':'從盒型結構開始開發，解決特殊尺寸與保護需求，讓產品被好好呈現。']}[r.plan];
-      if(r.fut==='cp'&&r.plan==='l') H=['聰明起步，為品牌的未來打好基礎。','現階段可以善用公版包裝降低生產成本，同時依照你的品牌發展需求，規劃適合的品牌建設方向。'];
-      $('.rt',res).textContent=H[0]; $('.rd',res).textContent=H[1];
-      var C1={l:['推薦輕客製，用最少的預算起步','使用薪鼎公版盒型，加上燙金 Logo 或品牌貼紙，不需要開發費。'],h:['推薦半客製，節省開發成本','沿用現有盒型，搭配你的專屬印刷設計，不必從零開發。'],f:['推薦全客製，為產品量身開發','依產品尺寸與保護需求開發專屬盒型，從打樣到量產一次完成。']}[r.plan];
-      if(r.tight) C1=[C1[0],C1[1]+'評估時我們會一起找最省的做法。'];
-      var C2= r.file?['','已有設計稿，不必重複支付設計費','確認設計稿符合生產規格後，即可安排打樣與生產。']
-            : r.des==='stock'?['','用公版設計，不必另外付設計費','從薪鼎現成的公版花色挑一款，換上你的 Logo 與品名即可。']
-            : r.fut==='n'?['｜薪穎 SHINE.IN','設計專屬盒面，先滿足這次需求','以你現有的素材設計包裝，控制預算、順利生產。']
-            : ({a:['｜薪穎 SHINE.IN','延續你的品牌風格，設計專屬盒面','依照你現有的品牌規範設計包裝，不必重新整理品牌。'],b:['｜薪穎 SHINE.IN','以你的 Logo 為基礎，設計專屬盒面','順便整理品牌色與字體，讓這次的包裝更一致、更有質感。'],c:['｜薪穎 SHINE.IN','從品牌樣子開始，設計專屬盒面','先建立 Logo 與品牌視覺，再延伸到包裝，一次做對。']})[r.vi];
-      var C3={a:['先把這次做好，之後隨時可以延伸','這次專注在包裝本身。之後想讓新品與行銷風格更一致，再找我們規劃就好。'],n:['先把這次做好，之後隨時可以延伸','這次專注在包裝本身。之後想讓新品與行銷風格更一致，再找我們規劃就好。'],
-             b:['讓下一次設計，不必重新開始','建議逐步建立品牌視覺規範，讓未來的新品、包裝與 AI 行銷素材，都能延續一致的品牌風格。'],
-             c:['從這次包裝開始，建立完整品牌','透過 SIPM 2.0 一起規劃品牌定位、VI 與 AI 智慧資產，之後每一次設計都在累積品牌價值。'],
-             cp:['品牌正在起步，值得一起規劃','由於你正在建立或升級品牌，建議在預算允許的情況下，同步規劃品牌定位、VI 與 AI 智慧資產，讓未來的包裝與行銷設計都能累積長期價值。'],
-             ai:['讓 AI 也做得出你的品牌樣子','把現有 VI 整理成 AI 能理解的品牌規則與素材，之後的商品圖、社群與網站都能自己延伸。']}[r.fut];
-      var off=(r.fut==='a'||r.fut==='n');
-      $('.dims',res).innerHTML='<div class="dm d0"><span>包裝製造｜薪鼎 SENIOR DEED</span><b>'+C1[0]+'</b><p>'+C1[1]+'</p></div>'
-        +'<div class="dm d1"><span>本次設計需求'+C2[0]+'</span><b>'+C2[1]+'</b><p>'+C2[2]+'</p></div>'
-        +'<div class="dm d2'+(off?' off':'')+'"><span>長期品牌發展｜薪穎 SHINE.IN'+(r.fut==='cp'?' <em>值得進一步評估</em>':'')+'</span><b>'+C3[0]+'</b><p>'+C3[1]+'</p>'+(off?'':'<small>依品牌發展需求選配，非必要費用。</small>')+'</div>';
+      /* 模組一：包裝製造（GPT 文案） */
+      var M1={l:{h:'用更少的成本，讓產品更有品牌感。',d:'善用薪鼎現有的包裝與設計資源，不必重新開發盒型，就能讓產品擁有自己的品牌標誌。',t:'輕客製・低成本快速起步',p:'公版包裝搭配 Logo、燙金或品牌貼紙，減少初期開發費用與庫存壓力。'},
+              h:{h:'保留成熟盒型，打造屬於你的品牌樣貌。',d:'利用薪鼎現有的盒型與生產資源，省下不必要的結構開發費用，取得具有品牌特色的專屬包裝。',t:'半客製・兼顧質感與成本',p:'沿用成熟盒型，搭配專屬印刷與工藝，讓預算發揮更大的效益。'},
+              f:{h:'讓包裝真正符合你的產品需求。',d:'從產品尺寸、保護需求到開盒體驗，為你規劃合適的包裝結構，減少產品與現有盒型不相容的問題。',t:'全客製・專屬包裝開發',p:'整合盒型結構、紙塑搭配、材質與加工工藝，依實際需求控制開發成本。'}}[r.plan];
+      var n1=[]; if(r.size==='have'&&r.plan!=='f') n1.push('你手上的樣品盒，需要先比對尺寸，才能確認是否有適合的成熟盒型。'); if(r.tight) n1.push('尺寸特殊需要專屬結構，評估時我們會一起找最省的做法。');
+      $('.rt',res).textContent=M1.h; $('.rd',res).textContent=M1.d;
+      /* 模組二：本次設計需求（GPT 文案；新品牌那格為 Claude 補） */
+      var M2= r.file?{k:'已有設計稿',t:'不必重複支付設計費',p:'確認你的設計稿符合生產規格後，即可安排後續製作。'}
+            : r.des==='stock'?{k:'使用公版設計',t:'善用現有設計，降低初期成本',p:'選擇合適的公版花色，加入你的品牌標誌，快速完成包裝。'}
+            : ({a:{k:'已有完整品牌 VI',t:'延續你的品牌特色',p:'由薪穎依照現有品牌規範進行包裝設計，讓新品與原有商品維持一致的品牌形象。'},
+                b:{k:'只有 Logo，缺少完整視覺規範',t:'讓你的品牌從 Logo 走向一致的視覺形象',p:'由薪穎協助整理品牌色彩、字體與設計風格，再延伸到包裝應用。'},
+                c:{k:'新品牌或品牌升級',t:'從品牌樣子開始設計包裝',p:'由薪穎先建立 Logo 與品牌視覺，再延伸到包裝應用。'}})[r.vi];
+      var n2=[]; if(r.plan==='f'&&r.des==='stock') n2.push('公版花色是否適用於新開發的盒型，需在評估時確認。'); if(r.plan==='f'&&r.file) n2.push('已有設計稿可省去部分視覺設計工作，但結構開發仍需依產品評估。');
+      /* 模組三：長期品牌發展（GPT 文案） */
+      var fk=(r.fut==='cp')?'c':r.fut;
+      var M3={c:{k:'新品牌或品牌升級',t:'SIPM 2.0｜為品牌建立長期成長的基礎',p:'從品牌定位、VI 到 AI 智慧資產，讓這次的設計成果持續運用在未來的新品、包裝與行銷。'},
+              ai:{k:'已有完整 VI，希望導入 AI',t:'AI SMART｜讓 AI 更懂你的品牌',p:'不必重新設計品牌，將既有的品牌規範轉化成 AI 可使用的規則與素材，讓你未來可以自主製作商品圖、社群與網站內容。'},
+              b:{k:'希望長期維持品牌一致性',t:'建立可持續使用的品牌視覺規範',p:'讓未來每一次新品設計，都能延續既有的品牌風格，避免重複摸索與溝通。'},
+              a:{k:'目前只有單次包裝需求',t:'依照現階段需求，精準配置預算',p:'先完成這次的包裝，未來有品牌升級需求時，再逐步規劃即可。'}};
+      M3.n=M3.a; var m3=M3[fk]; var off=(fk==='a'||fk==='n'), merged=(own&&r.vi==='b'&&fk==='b');
+      var note=function(a){return a.length?'<p class="nt">'+a.join('<br>')+'</p>':'';};
+      $('.dims',res).innerHTML='<div class="dm d0"><span>包裝製造｜薪鼎</span><b>'+M1.t+'</b><p>'+M1.p+'</p>'+note(n1)+'</div>'
+        +'<div class="dm d1"><span>本次設計需求｜'+M2.k+'</span><b>'+M2.t+'</b><p>'+M2.p+'</p>'+note(n2)+'</div>'
+        +'<div class="dm d2'+(off?' off':'')+'"><span>長期品牌發展｜'+m3.k+(r.fut==='cp'?' <em>值得進一步評估</em>':'')+'</span><b>'+m3.t+'</b><p>'+m3.p+'</p>'
+        +(merged?'<p class="nt">會和本次的品牌視覺整理一起規劃，不必分開支付兩筆費用。</p>':'')+((off||merged)?'':'<small>依品牌發展需求選配，非必要費用。</small>')+'</div>';
       var ab=$('.ab',res); ab.hidden=r.fut!=='cp';
       if(r.fut==='cp') ab.innerHTML='<p class="abh">也可以這樣選：兩種發展方向</p><table><thead><tr><th></th><th>方案 A：低成本起步</th><th class="b">方案 B：長期品牌建設</th></tr></thead><tbody><tr><th>包裝生產</th><td>'+PN[r.plan]+'</td><td class="b">'+PN[r.plan]+'</td></tr><tr><th>品牌設計</th><td>'+(r.des==='stock'?'公版套用 Logo':r.file?'使用你的設計稿':'專屬包裝設計')+'</td><td class="b">SIPM 品牌建設</td></tr><tr><th>優勢</th><td>降低初期支出</td><td class="b">累積長期品牌資產</td></tr><tr><th>適合</th><td>短期市場測試</td><td class="b">長期經營品牌</td></tr></tbody></table><p class="abn">兩種方案的包裝生產成本都可以維持在'+PN[r.plan]+'的範圍，差別在於品牌建設的投入。</p><button type="button" class="btn btn--ghost" data-sipm2>看 SIPM 2.0 品牌建設 ↓</button>';
       var sb=$('[data-sipm2]',res); if(sb) sb.addEventListener('click',function(){ opened=true; apply(); go($('#sipm')); });
