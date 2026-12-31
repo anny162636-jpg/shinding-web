@@ -1195,10 +1195,10 @@
 .cp-quiz .ra{flex-direction:column;align-items:center}
 .cp-quiz .ra .btn{min-width:min(100%,420px);justify-content:center}
 .cp-quiz .dm .nt{margin:8px 0 0;font-size:13px;line-height:1.7;color:#8a4b12;background:rgba(230,177,130,.16);padding:6px 10px;border-radius:8px}
-.cp-quiz .dm .flw{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.cp-quiz .dm .flw li{font-size:13px;font-weight:700;padding:5px 12px;border-radius:9999px;background:#fff;border:1.5px solid #E6B182;color:#8a4b12}
-.cp-quiz .dm .flw li:last-child{background:#8a4b12;border-color:#8a4b12;color:#fff}
-.cp-quiz .dm .flw li+li::before{content:"→";margin:0 8px 0 -2px;color:#c48a1a}
+.cp-quiz .dm .flw{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.cp-quiz .dm .flw span{font-size:13px;font-weight:700;padding:5px 12px;border-radius:9999px;background:#fff;border:1.5px solid #E6B182;color:#8a4b12}
+.cp-quiz .dm .flw span:last-child{background:#8a4b12;border-color:#8a4b12;color:#fff}
+.cp-quiz .dm .flw i{font-style:normal;color:#c48a1a;font-weight:700}
 </style>
 <div class="cp">
 
@@ -1684,8 +1684,8 @@
       var note=function(a){return a.length?'<p class="nt">'+a.join('<br>')+'</p>':'';};
       $('.dims',res).innerHTML='<div class="dm d0"><span>包裝製造｜薪鼎</span><b>'+M1.t+'</b><p>'+M1.p+'</p>'+note(n1)+'</div>'
         +'<div class="dm d1"><span>本次設計需求｜'+M2.k+'</span><b>'+M2.t+'</b><p>'+M2.p+'</p>'+note(n2)+'</div>'
-        +'<div class="dm d2'+(off?' off':'')+'"><span>長期品牌發展｜'+m3.k+(r.fut==='cp'?' <em>值得進一步評估</em>':'')+'</span><b>'+m3.t+'</b><p>'+m3.p+'</p>'+(m3.f?'<ol class="flw"><li>品牌 DNA</li><li>包裝</li><li>AI 品牌資產</li></ol>':'')
-        +(merged?'<p class="nt">會和本次的品牌視覺整理一起規劃，不必分開支付兩筆費用。</p>':'')+((off||merged)?'':'<small>依品牌發展需求選配，非必要費用。</small>')+'</div>';
+        +'<div class="dm d2'+(off?' off':'')+'"><span>長期品牌發展｜'+m3.k+(r.fut==='cp'?' <em>值得進一步評估</em>':'')+'</span><b>'+m3.t+'</b><p>'+m3.p+'</p>'+(m3.f?'<div class="flw"><span>品牌 DNA</span><i>→</i><span>包裝</span><i>→</i><span>AI 品牌資產</span></div>':'')
+        +(merged?'<p class="nt">可以和本次的品牌視覺整理一起規劃，延續同一套色彩、字體與設計風格。</p>':'')+(off?'':'<small>依品牌發展需求選配，非必要費用。</small>')+'</div>';
       var ab=$('.ab',res); ab.hidden=r.fut!=='cp';
       if(r.fut==='cp') ab.innerHTML='<p class="abh">也可以這樣選：兩種發展方向</p><table><thead><tr><th></th><th>方案 A：低成本起步</th><th class="b">方案 B：長期品牌建設</th></tr></thead><tbody><tr><th>包裝生產</th><td>'+PN[r.plan]+'</td><td class="b">'+PN[r.plan]+'</td></tr><tr><th>品牌設計</th><td>'+(r.des==='stock'?'公版套用 Logo':r.file?'使用你的設計稿':'專屬包裝設計')+'</td><td class="b">SIPM 品牌建設</td></tr><tr><th>優勢</th><td>降低初期支出</td><td class="b">累積長期品牌資產</td></tr><tr><th>適合</th><td>短期市場測試</td><td class="b">長期經營品牌</td></tr></tbody></table><p class="abn">兩種方案的包裝生產成本都可以維持在'+PN[r.plan]+'的範圍，差別在於品牌建設的投入。</p><button type="button" class="btn btn--ghost" data-sipm2>看 SIPM 2.0 品牌建設 ↓</button>';
       var sb=$('[data-sipm2]',res); if(sb) sb.addEventListener('click',function(){ opened=true; apply(); go($('#sipm')); });
